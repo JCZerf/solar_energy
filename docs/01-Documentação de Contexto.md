@@ -3,11 +3,15 @@
 Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
 
 ## Problema
-Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
+Segundo Martins F et al 2004, o Brasil, é considerado um país localizado na sua
+maior parte na região intertropical, o qual possui grande potencial de energia solar
+durante todo ano.
 
-Descreva também o contexto em que essa aplicação será usada, se  houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de  fato existir, pois ainda não é a hora de apresentar requisitos  detalhados ou projetos.
+Com o passar dos anos, pessoas e empresas tem interesse em investir em energia solar, mas muitas vezes tem dificuldades de onde começar a procurar por uma empresa que ofereça os serviços.
 
-Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thinking, que permite um olhar de ponta a ponta para o problema.
+Em algumas regiões, os clientes não sabem quais empresas atendem aquele local, o que acaba restringindo suas escolhas, alguns por desconfiança, acabam ficando inseguros sobre a reputação da empresa, e ficam com medo do serviço não ser exatamente o que foi prometido.
+
+Consequentemente, há uma dificuldade maior na comparação de orçamentos e de qualidade de produtos utilizados pelas empresas, até mesmo uma dificuldade para ter acesso a avaliações de clientes.
 
 > **Links Úteis**:
 > - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
@@ -16,9 +20,7 @@ Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thin
 
 ## Objetivos
 
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. 
-
-Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
+O projeto busca resolver esses problemas criando uma plataforma onde as empresas de energia solar possam se cadastrar, dando ao usuário uma transparência em relação a tudo que ele precisa saber sobre a empresa, com relação a preço, feedback de clientes e qualidade de serviço.
  
 > **Links Úteis**:
 > - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
