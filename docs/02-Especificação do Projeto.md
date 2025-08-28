@@ -13,7 +13,8 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 ---
 
 <img width="1920" height="1080" alt="2" src="https://github.com/user-attachments/assets/c85b204a-f54b-491d-afcd-5a6ddd05147e" />
----
+___
+
 <img width="1920" height="1080" alt="3" src="https://github.com/user-attachments/assets/2c5c248f-f720-4cbb-a243-4e02886bb100" />
 ---
 <img width="1920" height="1080" alt="4" src="https://github.com/user-attachments/assets/51dc5b7d-89ac-4158-a7b4-941787ab5ddc" />
