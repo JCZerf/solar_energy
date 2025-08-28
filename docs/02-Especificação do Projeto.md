@@ -1,7 +1,5 @@
 # Especificações do Projeto
 
-<span style="color:red">Pré-requisitos: <a href="1-Documentação de Contexto.md"> Documentação de Contexto</a></span>
-
 ## Personas
 
 <img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/8ed2d8ee-3bb3-4501-a4d7-b90909e5ff3c" />
@@ -50,20 +48,19 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |ID      | Descrição do Requisito                                                                                  | Prioridade |
 |--------|--------------------------------------------------------------------------------------------------------|-----------|
 |RF-001  | A aplicação deve permitir que o usuário pesquise empresas de energia solar por localização.            | ALTA      |
-|RF-002  | A aplicação deve exibir o perfil detalhado das empresas, incluindo avaliações e área de atendimento.   | ALTA      |
-|RF-003  | A aplicação deve permitir que o usuário solicite orçamentos para aluguel ou instalação de energia solar.| ALTA      |
+|RF-002  | A aplicação deve exibir o perfil detalhado das empresas.   | ALTA      |
+|RF-003  | A aplicação deve exibir as avaliações e área de atendimento das empresas | MÉDIA      |
 |RF-004  | A aplicação deve permitir a comparação de orçamentos recebidos de diferentes empresas.                 | ALTA      |
-|RF-005  | A aplicação deve permitir que o usuário avalie e comente sobre as empresas após a contratação.         | MÉDIA     |
+|RF-005  | A aplicação deve permitir que o usuário visualize, avalie e comente sobre as empresas após a contratação.         | MÉDIA     |
 |RF-006  | A aplicação deve permitir que empresas cadastrem e atualizem seu perfil e área de atendimento.         | ALTA      |
 |RF-007  | A aplicação deve permitir que empresas respondam solicitações de orçamento e enviem propostas.         | ALTA      |
-|RF-008  | A aplicação deve disponibilizar um simulador de economia para aluguel e instalação de energia solar.   | ALTA      |
-|RF-009  | A aplicação deve permitir que o usuário visualize o tempo estimado de retorno do investimento.         | MÉDIA     |
-|RF-010  | A aplicação deve permitir que empresas acompanhem métricas de leads e desempenho em um painel próprio. | MÉDIA     |
-|RF-011  | A aplicação deve permitir que administradores moderem avaliações e verifiquem documentos das empresas. | MÉDIA     |
-|RF-012  | A aplicação deve integrar mapas/geolocalização para exibir cobertura das empresas e facilitar buscas.  | ALTA      |
-|RF-013  | A aplicação deve permitir a recuperação de senha para usuários e empresas.                             | MÉDIA     |
-|RF-014  | A aplicação deve permitir que o usuário visualize o histórico de solicitações de orçamento realizadas. | MÉDIA     |
-|RF-015  | A aplicação deve permitir que usuários e empresas recebam notificações sobre o status das solicitações.| MÉDIA     |
+|RF-008  | A aplicação deve permitir que o usuário visualize o tempo estimado de retorno do investimento.         | MÉDIA     |
+|RF-009  | A aplicação deve permitir que administradores moderem avaliações e verifiquem documentos das empresas. | MÉDIA     |
+|RF-010  | A aplicação deve integrar mapas/geolocalização para exibir cobertura das empresas e facilitar buscas.  | ALTA      |
+|RF-011  | A aplicação deve permitir a recuperação de senha para usuários e empresas.                             | MÉDIA     |
+|RF-012  | A aplicação deve permitir que o usuário visualize o histórico de solicitações de orçamento realizadas. | MÉDIA     |
+|RF-013  | A aplicação deve permitir que usuários e empresas recebam notificações sobre o status das solicitações.| MÉDIA     |
+| RF-014 | A aplicação deve permitir a geração de relatório mensal da empresa, exibindo a quantidade de leads recebidos, leads convertidos e taxa de conversão. | ALTA |
 
 ---
 
@@ -71,7 +68,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID       | Descrição do Requisito                                                                 | Prioridade |
 |---------|---------------------------------------------------------------------------------------|-----------|
-|RNF-001  | A aplicação deve ser responsiva, adaptando-se a diferentes tamanhos de tela e dispositivos. | MÉDIA     |
+|RNF-001  | A aplicação deve ser responsiva, adaptando-se a diferentes tamanhos de tela e dispositivos. | ALTA     |
 |RNF-002  | A aplicação deve processar requisições do usuário em no máximo 3 segundos.             | BAIXA     |
 |RNF-003  | A aplicação deve estar disponível 99% do tempo, exceto em períodos programados de manutenção. | ALTA      |
 |RNF-004  | A aplicação deve garantir a privacidade dos dados dos usuários, seguindo a LGPD.       | ALTA      |
@@ -82,11 +79,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RNF-009  | A aplicação deve apresentar mensagens de erro claras e orientativas ao usuário.         | MÉDIA     |
 |RNF-010  | O sistema deve armazenar dados de forma segura, utilizando criptografia para informações sensíveis. | ALTA      |
 |RNF-011  | O tempo de carregamento das páginas não deve exceder 2 segundos em conexões banda larga.| MÉDIA     |
-|RNF-012  | A aplicação deve ser desenvolvida utilizando apenas tecnologias front-end, sem backend próprio. | ALTA      |
-|RNF-013  | A aplicação deve ser acessível conforme as diretrizes WCAG, garantindo uso por pessoas com deficiência. | MÉDIA     |
-|RNF-014  | A aplicação deve possuir testes automatizados para as principais funcionalidades.      | MÉDIA     |
-|RNF-015  | A aplicação deve apresentar política de cookies e consentimento de dados, conforme LGPD.| ALTA      |
-|RNF-016  | A aplicação deve fornecer documentação de uso para usuários e empresas.                | BAIXA     |
+|RNF-012  | A aplicação deve possuir testes automatizados para as principais funcionalidades.      | BAIXA     |
 
 
 ## Restrições
