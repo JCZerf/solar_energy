@@ -42,7 +42,7 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | João | Me conectar rapidamente apenas com empresas confiáveis | Contratar energia solar sem gastar tempo ou correr riscos de problemas futuros |
 | Lucas | Receber apenas leads qualificados e realmente interessados | focar meu tempo e energia em oportunidades que têm chance real de fechamento |
 | Lucas| Acessar um painel que mostre em tempo real os resultados do marketing | Acompanhar leads, custos por contato e taxas de conversão, otimizando meus investimentos |
-| Helena | Receber apenas leads qualificados e realmente interessados | poder focar meu tempo e energia em oportunidades que têm chance real de fechamento |
+| Helena | Receber apenas leads qualificados e realmente interessados | Poder focar meu tempo e energia em oportunidades que têm chance real de fechamento |
 | Helena | Assinar pacotes de leads com possibilidade de desconto e acompanhar resultados | Otimizar investimentos e planejar a expansão da base de clientes para outras regiões de forma previsível
 
 ## Requisitos
