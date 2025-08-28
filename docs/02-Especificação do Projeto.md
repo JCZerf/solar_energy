@@ -107,61 +107,8 @@ Enumere as restrições à sua solução. Lembre-se de que as restrições geral
 
 ## Diagrama de Casos de Uso
 
-@startuml
-left to right direction
 
-actor Cliente
-actor "Empresa de\nEnergia Solar" as Empresa
-actor "Administrador" as Admin
-actor "Mapas/Geolocalização" as Mapas
-
-rectangle "Plataforma Energia Solar" {
-  (Pesquisar empresas) as Pesq
-  (Visualizar perfil) as Perfil
-  (Solicitar orçamento) as Orc
-  (Comparar orçamentos) as Comparar
-  (Aceitar proposta) as Aceitar
-  (Avaliar empresa) as Avaliar
-
-  (Cadastro/Perfil da empresa) as CadEmp
-  (Definir área de atendimento) as Area
-  (Responder solicitações) as Responder
-  (Enviar proposta) as Proposta
-  (Atualizar status do projeto) as Status
-
-  (Verificar documentos) as Verificar
-  (Moderar avaliações) as Moderar
-
-  (Geocodificar/Calcular cobertura) as Geo
-}
-
-' Cliente
-Cliente --> Pesq
-Cliente --> Perfil
-Cliente --> Orc
-Cliente --> Comparar
-Cliente --> Aceitar
-Cliente --> Avaliar
-
-' Empresa
-Empresa --> CadEmp
-Empresa --> Area
-Empresa --> Responder
-Empresa --> Proposta
-Empresa --> Status
-
-' Admin
-Admin --> Verificar
-Admin --> Moderar
-
-' Sistema externo
-Mapas --> Geo
-
-' Relações principais
-Pesq .> Geo : <<include>>
-Comparar .> Perfil : <<include>>
-
-@enduml
+<img width="533" height="750" alt="diagrama" src="https://github.com/user-attachments/assets/de127b60-a9d7-4bce-8a07-fa07e0e0456b" />
 
 
 > **Links Úteis**:
