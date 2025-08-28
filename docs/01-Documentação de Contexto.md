@@ -1,6 +1,10 @@
 # Introdução
 
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
+A crescente demanda por energia limpa e renovável, aliada ao potencial solar do Brasil, cria um cenário favorável para soluções digitais que facilitem o acesso da população a esse mercado. Apesar da atratividade, muitos consumidores ainda enfrentam dificuldades em encontrar empresas confiáveis, comparar custos e benefícios, e fechar contratos de forma segura.  
+
+Do lado das empresas, há desafios em captar clientes digitalmente de forma eficiente e com baixo custo. Nesse contexto, este projeto propõe o desenvolvimento de uma plataforma web que conecta consumidores e empresas do setor de energia solar, com foco no modelo de **aluguel de energia solar** (sem necessidade de instalação de painéis) e, de forma secundária, na instalação tradicional.  
+
+A plataforma visa aumentar a transparência, melhorar a experiência do usuário e gerar oportunidades de negócio qualificadas para as empresas.  
 
 ## Problema
 Segundo Martins F et al 2004, o Brasil, é considerado um país localizado na sua
