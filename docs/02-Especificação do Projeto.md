@@ -26,9 +26,6 @@ ___
 
 <img width="1920" height="1080" alt="5" src="https://github.com/user-attachments/assets/5f37989c-8e08-45f7-8d5c-b52138e9037e" />
 
-___
-
-
 ---
 
 ## Histórias de Usuários
@@ -37,10 +34,16 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Mariana| acessar informações claras sobre aluguel de energia solar| entender os benefícios e escolher a opção que caiba no meu orçamento|
-|Mariana| Ter um mecanismo eficiente e rápido de comunicação|contratar o serviço sem correr riscos ou perder tempo|
-
-
+| Mariana | Acessar informações claras sobre aluguel de energia solar| Entender os benefícios e escolher a opção que caiba no meu orçamento|
+| Mariana | Encontrar empresas confiáveis de forma rápida |Contratar o serviço sem correr riscos ou perder tempo|
+| Carlos | Visualizar de forma clara e comparativa as diferenças entre aluguel e instalação de energia solar| Entender qual opção traz o melhor equilíbrio entre economia e impacto ambiental
+| Carlos | Encontrar empresas que atuem na minha região e ofereçam energia limpa de forma transparente | Poder contratar um serviço sustentável com confiança e praticidade
+| João | Visualizar de forma clara a economia e o tempo de retorno de uma solução de energia solar | Decidir se vale mais a pena alugar a energia ou parcelar a instalação
+| João | Me conectar rapidamente apenas com empresas confiáveis | Contratar energia solar sem gastar tempo ou correr riscos de problemas futuros |
+| Lucas | Receber apenas leads qualificados e realmente interessados | focar meu tempo e energia em oportunidades que têm chance real de fechamento |
+| Lucas| Acessar um painel que mostre em tempo real os resultados do marketing | Acompanhar leads, custos por contato e taxas de conversão, otimizando meus investimentos |
+| Helena | Receber apenas leads qualificados e realmente interessados | poder focar meu tempo e energia em oportunidades que têm chance real de fechamento |
+| Helena | Assinar pacotes de leads com possibilidade de desconto e acompanhar resultados | Otimizar investimentos e planejar a expansão da base de clientes para outras regiões de forma previsível
 
 ## Requisitos
 
