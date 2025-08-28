@@ -19,7 +19,15 @@ Consequentemente, há uma dificuldade maior na comparação de orçamentos e de 
 
 ## Objetivos
 
-O projeto busca resolver esses problemas criando uma plataforma onde as empresas de energia solar possam se cadastrar, dando ao usuário uma transparência em relação a tudo que ele precisa saber sobre a empresa, com relação a preço, feedback de clientes e qualidade de serviço.
+**Objetivo geral:**  
+Criar uma plataforma web que conecte consumidores e empresas de energia solar, com foco no aluguel de energia solar e, em segundo plano, na instalação de painéis, aumentando a transparência e a confiança no processo de contratação.  
+
+**Objetivos específicos:**  
+- Oferecer ao consumidor um simulador de economia em ambos os modelos (aluguel e instalação).  
+- Disponibilizar uma busca de empresas por localização e concessionária de energia.  
+- Facilitar a comunicação inicial entre cliente e empresa dentro da plataforma.  
+- Fornecer às empresas um painel para gerenciamento de leads e métricas de desempenho.  
+- Implementar modelo de monetização via CPL (custo por lead).  
 
 ## Justificativa
 
