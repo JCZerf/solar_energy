@@ -17,33 +17,28 @@ Em algumas regiões, os clientes não sabem quais empresas atendem aquele local,
 
 Consequentemente, há uma dificuldade maior na comparação de orçamentos e de qualidade de produtos utilizados pelas empresas, até mesmo uma dificuldade para ter acesso a avaliações de clientes.
 
-> **Links Úteis**:
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
-
 ## Objetivos
 
 O projeto busca resolver esses problemas criando uma plataforma onde as empresas de energia solar possam se cadastrar, dando ao usuário uma transparência em relação a tudo que ele precisa saber sobre a empresa, com relação a preço, feedback de clientes e qualidade de serviço.
- 
-> **Links Úteis**:
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
 
 ## Justificativa
 
-Explique de forma clara a relevância da aplicação escolhida, justificando os objetivos específicos e os aspectos do software que serão aprofundados, e quantifique o impacto do problema com dados concretos (números, percentuais, indicadores) obtidos por bases oficiais ou outras fontes confiáveis, sempre citadas no padrão ABNT (no formato [Numérico] ou (AUTOR, ANO)).
+A transição para fontes de energia limpa é um desafio global, e o Brasil possui condições privilegiadas para liderar esse movimento. No entanto, barreiras de confiança, acesso à informação e custos iniciais dificultam a adoção em larga escala.  
 
-**Relacione o problema aos Objetivos de Desenvolvimento Sustentável (ODS), indicando quais ODS e subobjetivos são atendidos e descrevendo como o projeto contribui para cada um deles, garantindo coerência entre o impacto mensurado e as metas selecionadas.**
+Ao criar uma plataforma que centraliza informações, garante transparência e conecta clientes a empresas de forma estruturada, o projeto contribui diretamente para a popularização da energia solar.  
 
-> **Links Úteis**:
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+Além disso, o projeto se alinha aos **Objetivos de Desenvolvimento Sustentável (ODS)** da ONU, especialmente:  
+- **ODS 7 – Energia Acessível e Limpa:** promoção do acesso à energia renovável de forma prática e acessível.  
+- **ODS 9 – Indústria, Inovação e Infraestrutura:** incentivo à digitalização e inovação no setor de energia.  
+- **ODS 12 – Consumo e Produção Responsáveis:** fomento à adoção de soluções sustentáveis por parte de consumidores e empresas.  
+
+O impacto esperado é a ampliação do mercado de energia solar no Brasil, com benefícios tanto para consumidores quanto para empresas.  
+
 
 ## Público-Alvo
 
-Descreva quem serão as pessoas que usarão a sua aplicação indicando os diferentes perfis. O objetivo aqui não é definir quem serão os clientes ou quais serão os papéis dos usuários na aplicação. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações hierárquicas, etc.
+O público-alvo da aplicação é composto por:  
 
-> **Links Úteis**:
-> - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
-> - [Como definir o público alvo](https://exame.com/pme/5-dicas-essenciais-para-definir-o-publico-alvo-do-seu-negocio/)
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
+- **Consumidores residenciais e empresariais**: pessoas ou organizações interessadas em reduzir custos de energia e adotar soluções mais sustentáveis, com diferentes níveis de conhecimento sobre energia solar.  
+- **Empresas do setor de energia solar**: instaladoras, locadoras e integradoras de sistemas que buscam aumentar sua base de clientes e melhorar sua captação digital.  
+- **Administradores da plataforma**: responsáveis pela gestão de cadastros, leads e pagamentos dentro do sistema.  
