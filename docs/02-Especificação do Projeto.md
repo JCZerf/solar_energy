@@ -93,27 +93,19 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 O projeto está restrito pelos itens apresentados na tabela a seguir.
 
-|ID| Restrição                                             |
-|--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+|ID| Restrição                                                                                   |
+|--|--------------------------------------------------------------------------------------------|
+|01| O projeto deverá ser entregue até o final do semestre                                      |
+|02| O desenvolvimento deve utilizar o padrão arquitetural MVC (Model-View-Controller)          |
+|03| As tecnologias permitidas para o desenvolvimento são: HTML, CSS, JavaScript, C#, .NET, Visual Studio, Bootstrap e SQL Server |
+|04| Não é permitido o uso de frameworks ou linguagens de backend diferentes de C#/.NET         |
+|05| O banco de dados deve ser obrigatoriamente o SQL Server                                    |
+|06| O frontend deve ser desenvolvido utilizando HTML, CSS, JavaScript e Bootstrap              |
+|07| O projeto deve ser desenvolvido e gerenciado utilizando o Visual Studio                    |
 
-
-Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
-
-> **Links Úteis**:
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
 
 ## Diagrama de Casos de Uso
 
 
 <img width="533" height="750" alt="diagrama" src="https://github.com/user-attachments/assets/de127b60-a9d7-4bce-8a07-fa07e0e0456b" />
 
-
-> **Links Úteis**:
-> - [Criando Casos de Uso](https://www.ibm.com/docs/pt-br/elm/6.0?topic=requirements-creating-use-cases)
-> - [Como Criar Diagrama de Caso de Uso: Tutorial Passo a Passo](https://gitmind.com/pt/fazer-diagrama-de-caso-uso.html/)
-> - [Lucidchart](https://www.lucidchart.com/)
-> - [Astah](https://astah.net/)
-> - [Diagrams](https://app.diagrams.net/)
