@@ -1,23 +1,27 @@
-# TÍTULO DO PROJETO
+# Solar Energy
 
-`CURSO`
+`Análise e desenvolvimento de sistemas`
 
-`DISCIPLINA`
+`Projeto: Desenvolvimento de uma Aplicação Interativa`
 
-`SEMESTRE`
+`Eixo 2 - Segundo Semestre`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+Este projeto tem como objetivo conectar usuários e empresas do setor de energia solar, facilitando o acesso a informações, serviços e orçamentos.
+A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procurar empresas confiáveis que atendam sua região, promovendo comparação de propostas, transparência e segurança no processo de contratação.
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* José Carlos Miranda Leite
+* Juliano Barros Alvim
+* Savio Araujo Feitosa
+* Hellen Oliveira Ferreira
+* Igor José de Oliveira Araújo
+* Guilherme Lodron
+
 
 ## Orientador
 
-* Nome completo do professor
+* Neil Paiva Tizzo
 
 ## Instruções de Instalação, Execução e Acesso
 
