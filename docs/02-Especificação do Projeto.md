@@ -99,7 +99,7 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 ## Diagrama de Casos de Uso
 
+<img width="932" height="653" alt="diagrama" src="https://github.com/user-attachments/assets/039fa522-ad02-46b1-8f1f-e637cd7a6b39" />
 
-<img width="851" height="731" alt="Solar Energy" src="https://github.com/user-attachments/assets/f0334469-5e59-4eaa-aaaa-4a9908501baa" />
 
 
