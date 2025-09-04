@@ -99,7 +99,8 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 ## Diagrama de Casos de Uso
 
-<img width="932" height="653" alt="diagrama" src="https://github.com/user-attachments/assets/039fa522-ad02-46b1-8f1f-e637cd7a6b39" />
+
+<img width="993" height="710" alt="diagrama" src="https://github.com/user-attachments/assets/4f28204b-0d97-4dbc-9ef1-94dee940b38e" />
 
 
 
