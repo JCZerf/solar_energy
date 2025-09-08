@@ -1,11 +1,13 @@
 
 # Projeto de Interface
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
+A interação do usuário na plataforma ocorre por meio de uma navegação simples e intuitiva, estruturada em fluxos que correspondem diretamente aos requisitos e histórias de usuário levantados.  
 
-Visão geral da interação do usuário pelas telas do sistema e protótipo interativo das telas com as funcionalidades que fazem parte do sistema (wireframes).
+- **Usuário (Cliente)**: acessa o simulador de economia, solicita orçamentos, compara propostas, avalia empresas e acompanha o histórico de solicitações.  
+- **Empresa (Parceiro)**: recebe leads de potenciais clientes, responde com propostas, gerencia seu perfil, acompanha relatórios de desempenho e conversão.  
+- **Administrador**: modera avaliações, valida documentos, gerencia planos CPL e supervisiona o funcionamento da plataforma.  
 
- Apresente as principais interfaces da plataforma. Discuta como ela foi elaborada de forma a atender os requisitos funcionais, não funcionais e histórias de usuário abordados nas <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a>.
+Cada ator interage com telas específicas, mas dentro de uma identidade visual unificada e responsiva.
 
 ## Diagrama de Fluxo
 
