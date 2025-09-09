@@ -21,6 +21,9 @@ Descrição: O fluxo detalha as etapas de login do usuário, podendo criar uma n
 
 Descrição: O fluxo detalha funções das configurações, podendo utilizar modo escuro, ativar notificações, mudar a senha e excluir a conta.
 
+![Cadastro de Empresa](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-grupo-1-solar-energy/raw/main/docs/img/cadastrodeempresa.jpg)
+
+Descrição: Fluxo mostrando os caminhos para que uma empresa possa ser cadastrada.
 
 ## Wireframes
 
