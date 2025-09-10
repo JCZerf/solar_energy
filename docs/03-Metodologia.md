@@ -42,8 +42,11 @@ Discuta como a configuração do projeto foi feita na ferramenta de versionament
 Desta forma, a equipe está organizada da seguinte maneira:
 
 Scrum Master: José Carlos Miranda Leite
+
 Product Owner: Juliano Barros Alvim
+
 Equipe de Desenvolvimento: José Carlos Miranda Leite, Hellen Oliveira Ferreira, Juliano Barros Alvim, Sávio Araújo Feitosa, Igor José de Oliveira Araújo, Guilherme Lodron
+
 Equipe de Design: Sávio Araújo Feitosa
 
 ### Processo
