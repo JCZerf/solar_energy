@@ -46,9 +46,15 @@ Equipe de Design: Sávio Araújo Feitosa
 Para organização e distribuição das tarefas do projeto, a equipe está utilizando o GitHub, estruturado com as seguintes listas:
 
 Itens Pendentes: recebe as tarefas a serem trabalhadas e representa o Product Backlog. Todas as atividades identificadas no decorrer do projeto também devem ser incorporadas a esta lista.
+
 Em andamento: Esta lista representa o Sprint Backlog. Este é o Sprint atual que estamos trabalhando.
+
 Em análise: Quando uma tarefa tiver sido iniciada, ela é movida para cá.
+
 Concluído: nesta lista são colocadas as tarefas que passaram pelos testes e controle de qualidade e estão prontos para ser entregues ao usuário. Não há mais edições ou revisões necessárias, ele está agendado e pronto para a ação.
+
+Quadro do Jira
+<img width="1352" height="906" alt="image" src="https://github.com/user-attachments/assets/2fdf1b22-9ff7-4dc4-8805-295a89b5d320" />
 
 ### Ferramentas
 
