@@ -1,9 +1,10 @@
 
 # Metodologia
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
+A metodologia ágil escolhida para o desenvolvimento deste projeto foi o SCRUM.
 
-Descreva aqui a metodologia de trabalho do grupo para atacar o problema. Definições sobre os ambiente de trabalho utilizados pela  equipe para desenvolver o projeto. Abrange a relação de ambientes utilizados, a estrutura para gestão do código fonte, além da definição do processo e ferramenta através dos quais a equipe se organiza (Gestão de Times).
+O SCRUM é um framework ágil para gerenciamento de projetos que organiza o trabalho em ciclos curtos e iterativos chamados sprints.
+O foco é entregar valor contínuo, adaptando-se às mudanças e mantendo sempre a transparência no processo.
 
 ## Controle de Versão
 
