@@ -25,7 +25,7 @@ Descrição: O fluxo detalha funções das configurações, podendo utilizar mod
 
 Descrição: Fluxo mostrando os caminhos para que uma empresa possa ser cadastrada.
 
-![procurarempresas](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-grupo-1-solar-energy/raw/598efb9c095b235e2d0801dfd1f8b3dd96dae8f0/docs/img/procurarempresas.png)
+![procurarempresas](img/procurarempresas.png)
 
 Descrição: O fluxo detalha como o usuário procurará por empresas que atendam em sua região.
 
