@@ -25,7 +25,7 @@ Descrição: O fluxo detalha funções das configurações, podendo utilizar mod
 
 Descrição: Fluxo mostrando os caminhos para que uma empresa possa ser cadastrada.
 
-![procurarempresas](img/procurarempresas.png)
+![Buscar Empresas](img/procurarempresas.png)
 
 Descrição: O fluxo detalha como o usuário procurará por empresas que atendam em sua região.
 
