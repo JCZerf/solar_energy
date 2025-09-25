@@ -13,15 +13,15 @@ Cada ator interage com telas específicas, mas dentro de uma identidade visual u
 
 A confecção do diagrama foi feito usando o Canva.
 
-![User Flow](img/User%20Flow.png)
+![User Flow Configuracoes](img/UserFlowCONFIGURACOES.png)
 
 Descrição: O fluxo detalha as etapas de login do usuário, podendo criar uma nova conta, entrar em uma existente ou recuperar senha caso tenha esquecido.
 
-![Segunda tela](img/Segunda%20tela.png)
+![User Flow Login](img/UserFlowLOGIN.png)
 
 Descrição: O fluxo detalha funções das configurações, podendo utilizar modo escuro, ativar notificações, mudar a senha e excluir a conta.
 
-![Imagem do WhatsApp de 2025-09-18 à(s) 18 52 12_4a0ae20e](https://github.com/user-attachments/assets/ed3c0789-46f2-42ce-b1a9-932134603092)
+![Cadastro de Empresas](img/CadastroDeEmpresas.png)
 
 Descrição: Fluxo mostrando os caminhos para que uma empresa possa ser cadastrada.
 
