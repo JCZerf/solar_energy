@@ -6,12 +6,12 @@ Um plano de teste de usabilidade deverá conter:
 
 ## Definição do(s) objetivo(s)
 
-Antes de iniciar os testes, é essencial definir o que se deseja avaliar na usabilidade do sistema. 
-Alguns exemplos de objetivos são:
-- Verificar se os usuários conseguem concluir tarefas essenciais sem dificuldades.
-- Identificar barreiras na navegação e interação com o sistema.
-- Avaliar a eficiência e a satisfação do usuário ao utilizar a interface.
-- Testar a acessibilidade para diferentes perfis de usuários.
+- Verificar se os usuários conseguem encontrar empresas de energia solar com facilidade, utilizando pesquisa, filtros e localização.
+- Avaliar se as empresas conseguem se cadastrar e gerenciar seus perfis de forma intuitiva.
+- Identificar barreiras na navegação, como dificuldades em acessar informações, alterar configurações ou enviar avaliações.
+- Avaliar a eficiência e clareza da interface, garantindo que as ações sejam concluídas em poucos passos.
+- Testar a acessibilidade e usabilidade para diferentes perfis de usuários, desde clientes sem conhecimento técnico até representantes de empresas.
+- Medir a satisfação do usuário quanto à experiência geral no uso do sistema.
 
 ## Seleção dos participantes
 
@@ -28,34 +28,96 @@ Ideal: Entre 8 e 12 para maior diversidade.
 
 ## Definição de cenários de teste
 
-Os cenários representam tarefas reais que os usuários executam no sistema. Neste projeto, cada grupo deverá definir, no mínimo, **CINCO cenários para a aplicação** e cada cenário deve incluir:
+Cenário 1: Pesquisa de empresas próximas
 
-- Objetivo: O que será avaliado.
-- Contexto: A situação que leva o usuário a interagir com o sistema.
-- Tarefa: A ação que o usuário deve realizar.
-- Critério de sucesso: Como determinar se a tarefa foi concluída corretamente.
+Objetivo: Avaliar a facilidade do usuário em encontrar empresas de energia solar próximas à sua localização.
 
-**Exemplo: Cenário 1**
+Contexto: O usuário deseja instalar energia solar em sua residência e quer buscar empresas que atendam na sua cidade.
 
-**Objetivo:** Avaliar a facilidade e eficiência do usuário em pesquisar, adicionar um produto ao carrinho e finalizar a compra sem dificuldades.
+Tarefas:
 
-**Contexto:** O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.
+- Acessar o site.
+- Informar sua localização (CEP ou cidade).
+- Usar o filtro “Localização” para visualizar apenas empresas próximas.
+- Selecionar uma empresa da lista.
 
-**Tarefa(s):** 
-- Acessar o site e localizar a barra de pesquisa.
-- Pesquisar por "notebook" e utilizar os filtros para refinar a busca (exemplo: marca, preço, processador).
-- Escolher um dos notebooks listados e acessar a página do produto.
-- Adicionar o produto ao carrinho.
-- Finalizar a compra, preenchendo os dados de pagamento e endereço de entrega.
-- Confirmar a transação e verificar a tela de pedido concluído.
+Critérios de Sucesso:
 
-**Critério(s) de Sucesso(s):**
-- O usuário consegue encontrar e filtrar os produtos sem dificuldades.
-- O produto é adicionado ao carrinho corretamente.
-- O usuário consegue preencher as informações de pagamento e entrega sem erros.
-- A compra é finalizada com sucesso, e o usuário visualiza a confirmação do pedido.
-- Todo o processo ocorre em menos de 5 minutos, sem necessidade de assistência.
+- O sistema exibe empresas cadastradas que atendem na região informada.
+- O usuário consegue acessar os detalhes da empresa selecionada sem dificuldades.
 
+Cenário 2: Alteração de configurações do perfil
+
+Objetivo: Verificar se o usuário consegue acessar e modificar suas configurações de conta sem dificuldades.
+
+Contexto: O usuário já possui cadastro no site e deseja atualizar suas informações pessoais e preferências.
+
+Tarefas:
+
+- Fazer login no sistema.
+- Acessar o menu de configurações do perfil.
+- Alterar dados como nome, e-mail ou senha.
+- Salvar as alterações.
+ 
+Critérios de Sucesso:
+
+- O sistema confirma que os dados foram alterados.
+- O login e demais funcionalidades continuam funcionando corretamente após a alteração.
+
+Cenário 3: Cadastro de uma nova empresa
+
+Objetivo: Avaliar a facilidade de cadastro de uma empresa de energia solar no sistema.
+
+Contexto: Um representante de uma empresa deseja registrar sua empresa para atrair novos clientes.
+
+Tarefas:
+
+- Acessar a área de cadastro de empresas.
+- Preencher os dados obrigatórios (nome, endereço, CNPJ, serviços oferecidos).
+- Enviar os dados para validação.
+
+Critérios de Sucesso:
+
+- O cadastro é concluído sem erros.
+- A empresa aparece na listagem após aprovação.
+
+
+Cenário 4: Avaliação de empresa
+
+Objetivo: Avaliar a usabilidade do recurso de feedback para clientes.
+
+Contexto: O usuário contratou uma empresa de energia solar e deseja avaliar a experiência.
+
+Tarefas:
+
+- Localizar a empresa na plataforma.
+- Selecionar a opção “Avaliar empresa”.
+- Inserir nota e comentário sobre o serviço.
+- Enviar avaliação.
+ 
+Critérios de Sucesso:
+
+- A avaliação é registrada corretamente.
+- A nota e o comentário ficam visíveis no perfil da empresa.
+
+Cenário 5: Filtro avançado de serviços
+
+Objetivo: Testar se o usuário consegue utilizar filtros avançados para refinar a busca por empresas.
+
+Contexto: O usuário procura empresas que oferecem financiamento e têm certificação específica.
+
+Tarefas:
+
+- Acessar a barra de filtros.
+- Selecionar opções avançadas (ex.: “Oferece financiamento”, “Certificação XYZ”).
+- Aplicar os filtros.
+- Verificar se a lista de empresas corresponde aos critérios.
+
+Critérios de Sucesso:
+
+- O sistema exibe somente empresas que atendem aos filtros escolhidos.
+- O usuário consegue aplicar mais de um filtro simultaneamente sem erros.
+ 
 ## Métodos de coleta de dados
 
 Os dados coletados devem ajudar a entender a experiência dos usuários e os dados podem ser coletados por observação direta incluindo métricas quantitativas (quantidade de cliques, número de erros, tempo gasto para cada tarefa etc.), métricas qualitativas (dificuldades, comentários etc.) e questionários pós-teste (A interface foi fácil de entender? Você encontrou dificuldades em alguma etapa? O que poderia ser melhorado?)
