@@ -17,7 +17,7 @@ A aplicação será hospedada em ambiente cloud com alta disponibilidade, garant
 
 ## Diagrama de Classes
 
-![Diagrama de Classes](img/diagrama-classes-uml.png)
+<img width="2120" height="1684" alt="Diagramas de Classe UML Exemplo (1)" src="https://github.com/user-attachments/assets/7c9c32c4-4195-469e-96a1-c44fa7c3ddd6" />
 
 O diagrama de classes ilustra graficamente como será a estrutura do software, e como cada uma das classes da sua estrutura estarão interligadas. Essas classes servem de modelo para materializar os objetos que executarão na memória.
 
