@@ -51,6 +51,5 @@ Por exemplo:
 | CT-014 | RF-014 | Validar relatório mensal de desempenho | 1) Selecionar mês 2) Abrir relatório | KPIs corretos (leads, convertidos, taxa); exportação se existir |
 | CT-015 | RF-015 | Validar gerenciamento de leads (CPL) | 1) Criar lead 2) Atribuir a empresa 3) Alterar status | Lead visível no painel; permissões respeitadas |
 | CT-016 | RF-016 | Validar gerenciamento de planos e usuários | 1) Criar plano 2) Suspender e restaurar usuário | Regras aplicadas; notificações disparadas |
-| CT-017 | RF-017 | Validar cálculo de cobertura geográfica | 1) Executar cálculo para endereço 2) Conferir lista | Empresas dentro do endereço identificadas corretamente |
-| CT-018 | RF-018 | Validar envio de proposta detalhada | 1) Preencher formulário completo (anexos?) 2) Enviar | Proposta salva; anexos validados; cliente pode visualizar/baixar |
-| CT-019 | RF-019 | Validar comparação com dados inválidos | 1) Incluir proposta com valor negativo 2) Tentar comparar | Erro validado; comparação não é executada |
+| CT-017 | RF-018 | Validar envio de proposta detalhada | 1) Preencher formulário completo (anexos?) 2) Enviar | Proposta salva; anexos validados; cliente pode visualizar/baixar |
+| CT-018 | RF-019 | Validar comparação com dados inválidos | 1) Incluir proposta com valor negativo 2) Tentar comparar | Erro validado; comparação não é executada |
