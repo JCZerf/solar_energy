@@ -81,7 +81,63 @@ O diagrama garante a integridade dos dados e facilita a implementação das regr
 
 ![Modelo ER](img/ER%20FINAL.png)
 
-O diagrama de classes, o modelo entidade-relacionamento e o projeto físico do banco foram desenvolvidos de forma sequencial e integrada.
+O Modelo Entidade-Relacionamento (ER) representa a estrutura conceitual do banco de dados da plataforma Solar Energy, ilustrando as entidades principais, seus atributos e os relacionamentos entre elas. O modelo foi desenvolvido seguindo as melhores práticas de modelagem de dados e está alinhado com o diagrama de classes.
+
+### **Entidades Principais:**
+
+#### **USUARIO**
+- **Atributos**: ID_USUARIO (PK), NOME, E_MAIL, SENHA, DATA_CADASTRO, TIPO_USUARIO
+- **Função**: Entidade base que centraliza informações comuns a todos os tipos de usuários
+
+#### **EMPRESA** 
+- **Atributos**: ID_EMPRESA (PK), ID_USUARIO (FK), RAZÃO_SOCIAL, CNPJ, SITE, TELEFONE, CIDADE, ESTADO, LOGO_URL
+- **Função**: Armazena dados específicos das empresas parceiras
+
+#### **CONSUMIDOR**
+- **Atributos**: ID_CONSUMIDOR (PK), ID_USUARIO (FK), TELEFONE, ENDEREÇO, CATEGORIA_DE_ENERGIA
+- **Função**: Mantém informações específicas dos consumidores finais
+
+#### **LEAD**
+- **Atributos**: ID_LEAD (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), DATA_CRIAÇÃO, STATUS, URGÊNCIA_INICIAL, VALOR_PREV
+- **Função**: Gerencia os leads gerados na plataforma
+
+#### **AVALIAÇÃO**
+- **Atributos**: ID_AVALIAÇÃO (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), NOTA, COMENTÁRIO, DATA_AVALIAÇÃO
+- **Função**: Sistema de feedback e avaliações
+
+#### **SIMULAÇÃO**
+- **Atributos**: ID_SIMULAÇÃO (PK), ID_CONSUMIDOR (FK), TIPO_SIMULAÇÃO, CONSUMO_KWH_MÊS, CUSTO_ENERGIA_MÂS, ECONOMIA_ESTIMADA, INVESTIMENTO_INICIAL, DATA_SIMULAÇÃO  
+- **Função**: Armazena dados das simulações de economia energética
+
+#### **EMPRESA_SERVICO**
+- **Atributos**: ID_EMPRESA_SERVICO (PK), ID_EMPRESA (FK), ID_SERVIÇO (FK), PREÇO_MÉDIO
+- **Função**: Relaciona empresas com os serviços oferecidos
+
+#### **SERVIÇO**
+- **Atributos**: ID_SERVIÇO (PK), NOME_DO_SERVIÇO, DESCRIÇÃO
+- **Função**: Cataloga os tipos de serviços de energia solar disponíveis
+
+### **Relacionamentos e Cardinalidades:**
+
+- **USUARIO → EMPRESA**: 1:1 (Um usuário pode ser uma empresa)
+- **USUARIO → CONSUMIDOR**: 1:1 (Um usuário pode ser um consumidor)
+- **EMPRESA → LEAD**: 1:N (Uma empresa pode receber múltiplos leads)
+- **CONSUMIDOR → LEAD**: 1:N (Um consumidor pode gerar múltiplos leads)
+- **CONSUMIDOR → AVALIAÇÃO**: 1:N (Um consumidor pode fazer múltiplas avaliações)
+- **EMPRESA → AVALIAÇÃO**: 1:N (Uma empresa pode receber múltiplas avaliações)
+- **CONSUMIDOR → SIMULAÇÃO**: 1:N (Um consumidor pode fazer múltiplas simulações)
+- **EMPRESA → EMPRESA_SERVICO**: 1:N (Uma empresa pode oferecer múltiplos serviços)
+- **SERVIÇO → EMPRESA_SERVICO**: 1:N (Um serviço pode ser oferecido por múltiplas empresas)
+
+### **Características do Modelo:**
+
+- **Normalização**: O modelo segue as formas normais para evitar redundâncias
+- **Integridade Referencial**: Todas as chaves estrangeiras garantem consistência dos dados
+- **Escalabilidade**: Estrutura permite crescimento da base de dados
+- **Flexibilidade**: Suporta diferentes tipos de usuário e serviços
+- **Rastreabilidade**: Histórico completo de interações e atividades
+
+O diagrama de classes, o modelo entidade-relacionamento e o projeto físico do banco foram desenvolvidos de forma sequencial e integrada, garantindo coerência total entre as camadas conceitual, lógica e física do sistema.
 
 ## Projeto da Base de Dados
 
