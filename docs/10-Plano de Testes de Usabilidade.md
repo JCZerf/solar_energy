@@ -386,14 +386,90 @@ Critérios de Sucesso:
  
 ## Métodos de coleta de dados
 
-Os dados coletados devem ajudar a entender a experiência dos usuários e os dados podem ser coletados por observação direta incluindo métricas quantitativas (quantidade de cliques, número de erros, tempo gasto para cada tarefa etc.), métricas qualitativas (dificuldades, comentários etc.) e questionários pós-teste (A interface foi fácil de entender? Você encontrou dificuldades em alguma etapa? O que poderia ser melhorado?)
+2.1 Materiais/Instrumentos
 
-Para cada voluntário do teste, é fundamental coletar e apresentar todos os dados/métricas previamente definidos, mas não se esqueça: atendendo à LGPD (Lei Geral de Proteção de Dados), nenhum dado sensível, que permita identificar o voluntário, deverá ser apresentado).
 
-As referências abaixo irão auxiliá-lo na geração do artefato "Plano de Testes de Usabilidade".
+•	Roteiro do moderador 
 
-> **Links Úteis**:
-> - [Teste De Usabilidade: O Que É e Como Fazer Passo a Passo (neilpatel.com)](https://neilpatel.com/br/blog/teste-de-usabilidade/)
-> - [Teste de usabilidade: tudo o que você precisa saber! | by Jon Vieira | Aela.io | Medium](https://medium.com/aela/teste-de-usabilidade-o-que-voc%C3%AA-precisa-saber-39a36343d9a6/)
-> - [Planejando testes de usabilidade: o que (e o que não) fazer | iMasters](https://imasters.com.br/design-ux/planejando-testes-de-usabilidade-o-que-e-o-que-nao-fazer/)
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+•	Planilha de observação 
+
+•	Gravação de tela e áudio 
+
+•	Questionários: SUS ou UMUX Lite, Satisfação geral e 2 perguntas abertas.
+
+
+2.2 Roteiro do Moderador 
+
+Abertura 
+
+Instrua: “Estamos testando o sistema, não você. Pense em voz alta.”
+
+
+Tarefas 
+
+
+1.	Pesquisar empresas próximas por CEP/cidade e abrir detalhes.
+   
+3.	Alterar configurações do perfil (nome/e mail/senha).
+   
+5.	Cadastrar nova empresa (nome/endereço/CNPJ/serviços).
+
+7.	Avaliar empresa (nota + comentário).
+   
+9.	Aplicar filtros avançados (financiamento + certificação).
+
+
+Após cada tarefa: aplicar pós tarefa (dificuldade 1–5) e registrar comentários relevantes.
+
+
+Encerramento (5–10 min)
+
+•	Aplicar SUS ou UMUX Lite + Satisfação geral (0–10).
+
+•	Coletar respostas abertas: “O que mais ajudou?” e “O que mais atrapalhou?”.
+
+•	Informar próximos passos e entregar o incentivo.
+
+
+2.3 Métricas Definidas
+
+
+Quantitativas (por tarefa)
+
+•	Taxa de sucesso: Concluiu (S/Não/Assistido).
+
+•	Tempo por tarefa:
+
+•	Cliques (contagem).
+
+•	Erros (sistema, navegação, conteúdo).
+
+•	Retrabalho (refez passos?).
+
+
+Qualitativas
+
+•	Dificuldades observadas e comentários em voz alta.
+
+•	Severidade do problema: 1=baixa, 2=média, 3=alta, 4=crítica.
+
+
+2.4 Questionários 
+
+
+<img width="863" height="220" alt="image" src="https://github.com/user-attachments/assets/c03b6cc6-93c9-435b-a47a-e2c44ed103a4" />
+
+
+
+Pós tarefa
+
+
+•	“Quão difícil foi completar esta tarefa?” (1 muito fácil – 5 muito difícil) + campo Por quê?
+Pós teste — SUS 
+
+ 
+Satisfação Geral
+•	“Quão satisfeito(a) você ficou com a experiência?” (0–10)
+•	“Você usaria esta plataforma novamente?” (Sim/Não/Depende — por quê?)
+•	Abertas: “O que mais ajudou?” / “O que mais atrapalhou?”
+
