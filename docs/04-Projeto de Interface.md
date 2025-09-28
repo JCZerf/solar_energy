@@ -35,7 +35,7 @@ Os wireframes foram desenvolvidos utilizando o Figma, seguindo os princípios de
 
 ### Tela 1 - Login
 
-img
+<img width="1135" height="779" alt="Captura de Tela (32)" src="https://github.com/user-attachments/assets/8186031e-60aa-4919-a7d4-18656212ac5f" />
 
 **Descrição:** Interface de autenticação do sistema com design moderno e clean. Apresenta fundo em gradiente azul escuro com painel central contendo:
 
@@ -50,7 +50,7 @@ img
 
 ### Tela 2 - Cadastro
 
-img
+<img width="1154" height="787" alt="Captura de Tela (34)" src="https://github.com/user-attachments/assets/d418ed7e-1a99-4582-b700-f9156ca7fd8f" />
 
 **Descrição:** Formulário de registro para novos usuários com campos organizados de forma clara:
 
@@ -65,7 +65,7 @@ img
 
 ### Tela 3 - Busca de Empresas
 
-img
+<img width="1188" height="823" alt="Captura de Tela (35)" src="https://github.com/user-attachments/assets/919db625-85d5-40d4-9490-4e3b82986891" />
 
 **Descrição:** Interface de pesquisa e listagem de empresas parceiras com recursos avançados:
 
@@ -83,7 +83,7 @@ img
 
 ### Tela 4 - Perfil de Empresa
 
-img
+<img width="1134" height="781" alt="Captura de Tela (36)" src="https://github.com/user-attachments/assets/06f92edd-b47a-4180-80e1-54117465bc23" />
 
 **Descrição:** Página detalhada da empresa com informações completas:
 
@@ -100,7 +100,7 @@ img
 
 ### Tela 5 - Perfil de Usuário
 
-img
+<img width="990" height="693" alt="Captura de Tela (37)" src="https://github.com/user-attachments/assets/ebd510e5-828d-4c33-82c7-e8f9b6ef4313" />
 
 **Descrição:** Área pessoal do usuário para gerenciamento de conta e informações:
 
@@ -116,7 +116,7 @@ img
 
 ### Tela 6 - Leads
 
-img
+<img width="1037" height="711" alt="Captura de Tela (38)" src="https://github.com/user-attachments/assets/04eba345-0e77-472d-a0ad-706b5bf6c6e0" />
 
 **Descrição:** Dashboard para empresas visualizarem e gerenciarem leads recebidos:
 
@@ -133,7 +133,7 @@ img
 
 ### Tela 7 - Dashboard Usuário
 
-img
+<img width="1032" height="713" alt="Captura de Tela (39)" src="https://github.com/user-attachments/assets/6cd192a9-76e0-47fb-83fb-eeef0317f274" />
 
 **Descrição:** Painel principal do usuário com informações relevantes e acesso rápido:
 
@@ -151,7 +151,7 @@ img
 
 ### Tela 8 - Dashboard Empresa
 
-img
+<img width="1046" height="714" alt="Captura de Tela (40)" src="https://github.com/user-attachments/assets/6df3995a-01a6-4a21-b1e5-3c88fc5f6a01" />
 
 **Descrição:** Painel de controle para empresas parceiras com métricas e informações:
 
@@ -169,7 +169,7 @@ img
 
 ### Tela 9 - Dashboard Admin
 
-img
+<img width="1034" height="724" alt="Captura de Tela (41)" src="https://github.com/user-attachments/assets/a92b6be3-8d1c-48dd-a15c-1de3c50e5ef6" />
 
 **Descrição:** Painel administrativo com visão completa do sistema:
 
@@ -186,7 +186,7 @@ img
 
 ### Tela 10 - Gerenciamento de Empresas
 
-img
+<img width="925" height="635" alt="Captura de Tela (42)" src="https://github.com/user-attachments/assets/7056dcbc-614d-4976-9cac-64017f4501b8" />
 
 **Descrição:** Interface administrativa para gestão de empresas parceiras:
 
@@ -202,7 +202,7 @@ img
 
 ### Tela 11 - Gerenciamento de Leads
 
-img
+<img width="931" height="651" alt="Captura de Tela (43)" src="https://github.com/user-attachments/assets/a2844f99-2c0c-449a-ac71-9ffaa5556a84" />
 
 **Descrição:** Painel para monitoramento e gestão de todos os leads da plataforma:
 
@@ -218,7 +218,7 @@ img
 
 ### Tela 12 - Relatórios
 
-img
+<img width="914" height="636" alt="Captura de Tela (44)" src="https://github.com/user-attachments/assets/82b3da8f-934b-4c2d-abab-e77456bb61ee" />
 
 **Descrição:** Central de relatórios com dashboards analíticos completos:
 
