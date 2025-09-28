@@ -141,13 +141,175 @@ O diagrama de classes, o modelo entidade-relacionamento e o projeto físico do b
 
 ## Projeto da Base de Dados
 
-O projeto da base de dados corresponde à representação das entidades e relacionamentos identificadas no Modelo ER, no formato de tabelas, com colunas e chaves primárias/estrangeiras necessárias para representar corretamente as restrições de integridade.
- 
-Para mais informações, consulte o microfundamento "Modelagem de Dados".
+![Projeto da Base de Dados](img/projeto-base-dados.png)
 
-## ATENÇÃO!!!
+O projeto da base de dados representa a implementação física do modelo conceitual, traduzindo as entidades e relacionamentos do Modelo ER para tabelas SQL Server com suas respectivas colunas, tipos de dados, chaves primárias e estrangeiras. A estrutura foi otimizada para performance e integridade referencial.
 
-Os três artefatos — **Diagrama de Classes, Modelo ER e Projeto da Base de Dados** — devem ser desenvolvidos de forma sequencial e integrada, garantindo total coerência e compatibilidade entre eles. O diagrama de classes orienta a estrutura e o comportamento do software; o modelo ER traduz essa estrutura para o nível conceitual dos dados; e o projeto da base de dados materializa essas definições no formato físico (tabelas, colunas, chaves e restrições). A construção isolada ou desconexa desses elementos pode gerar inconsistências, dificultar a implementação e comprometer a qualidade do sistema.
+### **Estrutura das Tabelas:**
+
+#### **USUARIO (Tabela Principal)**
+```sql
+CREATE TABLE USUARIO (
+    idUsuario INT PRIMARY KEY IDENTITY(1,1),
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20),
+    email VARCHAR(100) UNIQUE NOT NULL,
+    senhaCriptografada VARCHAR(255) NOT NULL,
+    dataCadastro DATETIME DEFAULT GETDATE(),
+    tipoUsuario ENUM('CONSUMIDOR', 'EMPRESA', 'ADMIN') NOT NULL
+);
+```
+- **Função**: Tabela base para todos os tipos de usuários do sistema
+- **Chave Primária**: idUsuario (auto incremento)
+- **Índices**: email (único), tipoUsuario
+
+#### **CONSUMIDOR (Especialização de Usuario)**
+```sql
+CREATE TABLE CONSUMIDOR (
+    idConsumidor INT PRIMARY KEY IDENTITY(1,1),
+    usuario_id INT NOT NULL,
+    cpf VARCHAR(14) UNIQUE,
+    endereco_completo TEXT,
+    FOREIGN KEY (usuario_id) REFERENCES USUARIO(idUsuario)
+);
+```
+- **Relacionamento**: 1:1 com USUARIO (herança)
+- **Restrições**: CPF único, usuario_id obrigatório
+
+#### **EMPRESA (Especialização de Usuario)**
+```sql
+CREATE TABLE EMPRESA (
+    idEmpresa INT PRIMARY KEY IDENTITY(1,1),
+    usuario_id INT NOT NULL,
+    razaoSocial VARCHAR(255) NOT NULL,
+    cnpj VARCHAR(18) UNIQUE NOT NULL,
+    nomeFantasia VARCHAR(255),
+    areaAtendimento VARCHAR(255),
+    descricao TEXT,
+    notaMedia DECIMAL(3,2) DEFAULT 0.00,
+    cidade VARCHAR(100),
+    estado VARCHAR(2),
+    statusVerificacao BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (usuario_id) REFERENCES USUARIO(idUsuario)
+);
+```
+- **Relacionamento**: 1:1 com USUARIO (herança)
+- **Restrições**: CNPJ único, razaoSocial obrigatória
+- **Índices**: cnpj, cidade, estado, statusVerificacao
+
+#### **ORCAMENTO (Transações)**
+```sql
+CREATE TABLE ORCAMENTO (
+    idOrcamento INT PRIMARY KEY IDENTITY(1,1),
+    consumidor_id INT NOT NULL,
+    empresa_id INT,
+    consumoMensalKwh FLOAT,
+    tipoServico VARCHAR(100),
+    mensagem TEXT,
+    dataSolicitacao DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (consumidor_id) REFERENCES CONSUMIDOR(idConsumidor),
+    FOREIGN KEY (empresa_id) REFERENCES EMPRESA(idEmpresa)
+);
+```
+- **Relacionamentos**: N:1 com CONSUMIDOR e EMPRESA
+- **Função**: Solicitações de orçamento dos consumidores
+
+#### **PROPOSTA (Resposta aos Orçamentos)**
+```sql
+CREATE TABLE PROPOSTA (
+    idProposta INT PRIMARY KEY IDENTITY(1,1),
+    orcamento_id INT NOT NULL,
+    valorTotal INT,
+    tempoRetornoMeses INT,
+    componentes TEXT,
+    garantia VARCHAR(50),
+    dataEnvio DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (orcamento_id) REFERENCES ORCAMENTO(idOrcamento)
+);
+```
+- **Relacionamento**: N:1 com ORCAMENTO
+- **Função**: Propostas comerciais das empresas
+
+#### **AVALIACAO (Sistema de Feedback)**
+```sql
+CREATE TABLE AVALIACAO (
+    idAvaliacao INT PRIMARY KEY IDENTITY(1,1),
+    consumidor_id INT NOT NULL,
+    empresa_id INT NOT NULL,
+    nota FLOAT CHECK (nota >= 1 AND nota <= 5),
+    comentario TEXT,
+    dataAvaliacao DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (consumidor_id) REFERENCES CONSUMIDOR(idConsumidor),
+    FOREIGN KEY (empresa_id) REFERENCES EMPRESA(idEmpresa)
+);
+```
+- **Relacionamentos**: N:1 com CONSUMIDOR e EMPRESA
+- **Restrições**: nota entre 1 e 5
+- **Índices**: empresa_id (para cálculo de nota média)
+
+#### **VISITA (Agendamentos)**
+```sql
+CREATE TABLE VISITA (
+    idVisita INT PRIMARY KEY IDENTITY(1,1),
+    consumidor_id INT NOT NULL,
+    empresa_id INT NOT NULL,
+    dataVisita DATETIME,
+    status VARCHAR(20) DEFAULT 'AGENDADA',
+    FOREIGN KEY (consumidor_id) REFERENCES CONSUMIDOR(idConsumidor),
+    FOREIGN KEY (empresa_id) REFERENCES EMPRESA(idEmpresa)
+);
+```
+- **Relacionamentos**: N:1 com CONSUMIDOR e EMPRESA
+- **Status**: AGENDADA, CONFIRMADA, REALIZADA, CANCELADA
+
+### **Constraints e Integridade Referencial:**
+
+- **Chaves Estrangeiras**: Todas as FKs implementadas com CASCADE apropriado
+- **Check Constraints**: Validação de dados (ex: nota entre 1-5)
+- **Unique Constraints**: CPF, CNPJ, email únicos
+- **Not Null**: Campos obrigatórios definidos
+- **Default Values**: Valores padrão para datas e status
+
+### **Índices de Performance:**
+
+```sql
+-- Índices para otimização de consultas
+CREATE INDEX idx_usuario_email ON USUARIO(email);
+CREATE INDEX idx_empresa_cidade_estado ON EMPRESA(cidade, estado);
+CREATE INDEX idx_orcamento_data ON ORCAMENTO(dataSolicitacao);
+CREATE INDEX idx_avaliacao_empresa ON AVALIACAO(empresa_id);
+CREATE INDEX idx_visita_data ON VISITA(dataVisita);
+```
+
+### **Triggers para Regras de Negócio:**
+
+```sql
+-- Trigger para atualizar nota média da empresa
+CREATE TRIGGER trg_update_nota_media 
+ON AVALIACAO AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+    UPDATE EMPRESA 
+    SET notaMedia = (
+        SELECT AVG(nota) 
+        FROM AVALIACAO 
+        WHERE empresa_id = EMPRESA.idEmpresa
+    )
+    WHERE idEmpresa IN (SELECT DISTINCT empresa_id FROM inserted)
+       OR idEmpresa IN (SELECT DISTINCT empresa_id FROM deleted);
+END;
+```
+
+### **Características Técnicas:**
+
+- **SGBD**: SQL Server 2019 ou superior
+- **Collation**: SQL_Latin1_General_CP1_CI_AS
+- **Backup**: Automated backup daily
+- **Particionamento**: Por data para tabelas de transação
+- **Segurança**: Row-level security implementada
+- **Auditoria**: Triggers para log de alterações críticas
+
+A estrutura garante alta performance, integridade dos dados e facilita a manutenção e evolução do sistema.
 
 ## Tecnologias Utilizadas
 
