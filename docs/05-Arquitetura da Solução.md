@@ -17,12 +17,65 @@ A aplicação será hospedada em ambiente cloud com alta disponibilidade, garant
 
 ## Diagrama de Classes
 
+![Diagrama de Classes](img/diagrama-classes-uml.png)
+
 O diagrama de classes ilustra graficamente como será a estrutura do software, e como cada uma das classes da sua estrutura estarão interligadas. Essas classes servem de modelo para materializar os objetos que executarão na memória.
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Classes”.
+O diagrama representa a estrutura orientada a objetos do sistema Solar Energy, ilustrando as entidades principais, seus atributos, métodos e relacionamentos. O modelo segue os princípios da UML e está alinhado com o padrão MVC adotado no projeto.
 
-> - [Diagramas de Classes - Documentação da IBM](https://www.ibm.com/docs/pt-br/rational-soft-arch/9.6.1?topic=diagrams-class)
-> - [O que é um diagrama de classe UML? | Lucidchart](https://www.lucidchart.com/pages/pt/o-que-e-diagrama-de-classe-uml)
+### **Classes Principais e Estrutura:**
+
+#### **Usuario (Classe Base)**
+- **Atributos**: idUsuario, nome, telefone, email, senhaCriptografada, dataCadastro, tipoUsuario
+- **Métodos**: login(), recuperarSenha(), atualizarPerfil(), gerenciarEmpresas(), gerenciarPlanos(), gerenciarLeads()
+- **Função**: Classe abstrata que serve como base para os diferentes tipos de usuários do sistema
+
+#### **Consumidor (Herança de Usuario)**
+- **Atributos**: cpf, endereco
+- **Métodos**: buscarEmpresas(), solicitarOrcamento(), agendarVisita(), visualizarHistorico()
+- **Função**: Representa os clientes finais que buscam soluções de energia solar
+
+#### **Empresa (Herança de Usuario)**
+- **Atributos**: razaoSocial, cnpj, nomeFantasia, areaAtendimento, descricao, notaMedia, cidade, estado, statusVerificacao, planoCPL
+- **Métodos**: cadastrarPerfil(), atualizarPerfil(), receberSolicitacaoOrcamento(), registrarVisita(), enviarProposta(), receberAvaliacao(), responderAvaliacao(), gerarRelatorio()
+- **Função**: Empresas parceiras que oferecem serviços de energia solar
+
+#### **Orcamento**
+- **Atributos**: idOrcamento, consumoMensalKwh, tipoServico, mensagem, dataSolicitacao
+- **Função**: Gerencia as solicitações de orçamento dos consumidores
+
+#### **Proposta**
+- **Atributos**: idProposta, valorTotal, tempoRetornoMeses, componentes, garantia, dataEnvio
+- **Função**: Representa as propostas comerciais enviadas pelas empresas
+
+#### **Avaliacao**
+- **Atributos**: idAvaliacao, nota, comentario, dataAvaliacao
+- **Métodos**: criarAvaliacao(), editarAvaliacao(), deletarAvaliacao()
+- **Função**: Sistema de avaliações e feedback das empresas
+
+#### **Visita**
+- **Atributos**: idVisita, dataVisita, status
+- **Métodos**: agendarVisita(), cancelarVisita(), atualizarStatus()
+- **Função**: Gerenciamento de visitas técnicas agendadas
+
+### **Relacionamentos e Cardinalidades:**
+
+- **Usuario ← Consumidor/Empresa**: Herança (Generalização)
+- **Consumidor → Orcamento**: 1 para N (Um consumidor pode fazer múltiplos orçamentos)
+- **Orcamento → Proposta**: 1 para N (Um orçamento pode receber múltiplas propostas)
+- **Consumidor → Avaliacao**: 1 para N (Um consumidor pode avaliar múltiplas empresas)
+- **Empresa → Avaliacao**: 1 para N (Uma empresa pode receber múltiplas avaliações)
+- **Consumidor → Visita**: 1 para N (Um consumidor pode agendar múltiplas visitas)
+- **Empresa → Visita**: 1 para N (Uma empresa pode realizar múltiplas visitas)
+
+### **Padrões de Design Aplicados:**
+
+- **Herança**: Classe Usuario como superclasse para Consumidor e Empresa
+- **Composição**: Relacionamentos entre as entidades principais
+- **Encapsulamento**: Atributos privados com métodos de acesso controlado
+- **Polimorfismo**: Comportamentos específicos para cada tipo de usuário
+
+O diagrama garante a integridade dos dados e facilita a implementação das regras de negócio, servindo como base para o desenvolvimento das camadas Model no padrão MVC.
 
 ## Modelo ER (Projeto Conceitual)
 
