@@ -23,37 +23,62 @@ Modalidade: Remoto com gravação de tela/áudio (ou presencial, se disponível)
 
 
 1.2 Critérios de Inclusão
-•	Idade ≥ 18 anos.
-•	Consegue participar via videoconferência com compartilhamento de tela e áudio.
-•	Para clientes: pretende instalar ou já pesquisou energia solar nos últimos 12 meses.
-•	Para empresas: atua em empresa do setor (vendas/instalação/serviços), com CNPJ válido (para ambiente de teste usar dados fictícios).
+•	Idade ≥ 18 anos;
+
+•	Consegue participar via videoconferência com compartilhamento de tela e áudio;
+
+•	Para clientes: pretende instalar ou já pesquisou energia solar nos últimos 12 meses;
+
+•	Para empresas: atua em empresa do setor (vendas/instalação/serviços), com CNPJ válido (para ambiente de teste usar dados fictícios);
+
 •	Diversidade de regiões/CEPs para testar geolocalização.
 
+
 1.3 Critérios de Exclusão
-•	Trabalhar no Produto da equipe do projeto ou concorrentes diretos.
-•	Ter participado de um teste de usabilidade do mesmo produto nas últimas 8 semanas.
+•	Trabalhar no Produto da equipe do projeto ou concorrentes diretos;
+
+•	Ter participado de um teste de usabilidade do mesmo produto nas últimas 8 semanas;
+
 •	Conexão/áudio inadequados que inviabilizem a sessão.
 
+
 1.4 Canais de Recrutamento
-•	Clientes: redes sociais, grupos locais, lista de espera/newsletter, indicação de clientes reais (mediante consentimento).
-•	Empresas: associações do setor, parceiros, grupos de integradores, LinkedIn.
+•	Clientes: redes sociais, grupos locais, lista de espera/newsletter, indicação de clientes reais (mediante consentimento);
+
+•	Empresas: associações do setor, parceiros, grupos de integradores, LinkedIn;
+
 •	Universidades/coworkings para ampliar diversidade tecnológica.
+
 
 1.5 Questionário de Triagem
 Seção 0 — Consentimento e LGPD (Obrigatória)
 1.	Termo de consentimento (Caixas de seleção – Obrigatória)
-[ ] Participo voluntariamente.
-[ ] Autorizo gravação de tela/áudio apenas para pesquisa.
-[ ] Meus dados serão anonimizados nos relatórios.
-[ ] Posso solicitar exclusão a qualquer momento.
-2.	Você trabalha na equipe deste produto ou em concorrente direto? (Múltipla escolha – Obrigatória)
+   
+[ ] Participo voluntariamente
+
+[ ] Autorizo gravação de tela/áudio apenas para pesquisa
+
+[ ] Meus dados serão anonimizados nos relatórios
+
+[ ] Posso solicitar exclusão a qualquer momento
+
+
+3.	Você trabalha na equipe deste produto ou em concorrente direto? (Múltipla escolha – Obrigatória)
+   
 ( ) Não
+
 ( ) Sim, na equipe do produto → Encerrar formulário
+
 ( ) Sim, em concorrente direto → Encerrar formulário
-3.	Você participou de teste deste produto nos últimos 2 meses? (Múltipla escolha – Obrigatória)
+
+
+5.	Você participou de teste deste produto nos últimos 2 meses? (Múltipla escolha – Obrigatória)
+   
 ( ) Não
+
 ( ) Sim → Encerrar formulário
-________________________________________
+
+
 Seção 1 — Perfil Comum (Obrigatória)
 4) Cidade/Estado (Resposta curta – Obrigatória)
 5.	Dispositivo que você mais usa para navegar (Múltipla escolha – Obrigatória)
