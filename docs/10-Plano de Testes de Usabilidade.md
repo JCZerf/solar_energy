@@ -15,16 +15,133 @@ Um plano de teste de usabilidade deverá conter:
 
 ## Seleção dos participantes
 
-Para garantir que o teste reflita o uso real do sistema, escolha participantes representativos do público-alvo.
+Projeto: Plataforma para busca, cadastro e avaliação de empresas de energia solar
+Escopo de teste: Pesquisa/filtragem, perfil do usuário, cadastro de empresa, avaliações e filtros avançados
+Modalidade: Remoto com gravação de tela/áudio (ou presencial, se disponível)
 
-**Critérios para selecionar participantes:**
-- Perfis variados (experientes e iniciantes no sistema).
-- Diferentes níveis de familiaridade com tecnologia.
-- Pessoas com necessidades especiais (se aplicável).
+<img width="571" height="413" alt="image" src="https://github.com/user-attachments/assets/e6bd99c2-48ed-4546-9694-800f55fa1034" />
 
-**Quantidade recomendada:**
-Mínimo: 5 participantes.
-Ideal: Entre 8 e 12 para maior diversidade.
+1.2 Critérios de Inclusão
+•	Idade ≥ 18 anos.
+•	Consegue participar via videoconferência com compartilhamento de tela e áudio.
+•	Para clientes: pretende instalar ou já pesquisou energia solar nos últimos 12 meses.
+•	Para empresas: atua em empresa do setor (vendas/instalação/serviços), com CNPJ válido (para ambiente de teste usar dados fictícios).
+•	Diversidade de regiões/CEPs para testar geolocalização.
+
+1.3 Critérios de Exclusão
+•	Trabalhar no Produto da equipe do projeto ou concorrentes diretos.
+•	Ter participado de um teste de usabilidade do mesmo produto nas últimas 8 semanas.
+•	Conexão/áudio inadequados que inviabilizem a sessão.
+
+1.4 Canais de Recrutamento
+•	Clientes: redes sociais, grupos locais, lista de espera/newsletter, indicação de clientes reais (mediante consentimento).
+•	Empresas: associações do setor, parceiros, grupos de integradores, LinkedIn.
+•	Universidades/coworkings para ampliar diversidade tecnológica.
+
+1.5 Questionário de Triagem
+Seção 0 — Consentimento e LGPD (Obrigatória)
+1.	Termo de consentimento (Caixas de seleção – Obrigatória)
+[ ] Participo voluntariamente.
+[ ] Autorizo gravação de tela/áudio apenas para pesquisa.
+[ ] Meus dados serão anonimizados nos relatórios.
+[ ] Posso solicitar exclusão a qualquer momento.
+2.	Você trabalha na equipe deste produto ou em concorrente direto? (Múltipla escolha – Obrigatória)
+( ) Não
+( ) Sim, na equipe do produto → Encerrar formulário
+( ) Sim, em concorrente direto → Encerrar formulário
+3.	Você participou de teste deste produto nos últimos 2 meses? (Múltipla escolha – Obrigatória)
+( ) Não
+( ) Sim → Encerrar formulário
+________________________________________
+Seção 1 — Perfil Comum (Obrigatória)
+4) Cidade/Estado (Resposta curta – Obrigatória)
+5.	Dispositivo que você mais usa para navegar (Múltipla escolha – Obrigatória)
+( ) Smartphone
+( ) Notebook
+( ) Desktop
+( ) Tablet
+( ) Outro: ____
+6.	Nível de familiaridade com tecnologia (Escala 1–5 – Obrigatória)
+1 2 3 4 5
+7.	Você utiliza recursos de acessibilidade? (Caixas de seleção – Opcional)
+[ ] Leitor de tela
+[ ] Alto contraste
+[ ] Navegação por teclado
+[ ] Legendas/transcrição
+[ ] Ajustes para daltonismo
+[ ] Outro: ____
+[ ] Não utilizo
+8.	Qual caminho te representa melhor? (Múltipla escolha – Obrigatória)
+( ) Sou Cliente buscando empresas → Ir para Seção 2 — Cliente
+( ) Represento uma Empresa do setor → Ir para Seção 3 — Empresa
+________________________________________
+Seção 2 — Cliente (apenas se “Cliente”)
+9) Pretende instalar energia solar nos próximos 12 meses? (Múltipla escolha – Obrigatória)
+( ) Sim, nos próximos 3 meses
+( ) Sim, entre 3 e 12 meses
+( ) Não tenho previsão
+( ) Apenas pesquisando
+10.	Já usou plataforma para buscar empresas de energia solar? (Múltipla escolha – Obrigatória)
+( ) Nunca
+( ) 1–2 vezes
+( ) Frequentemente
+11.	Já solicitou orçamento para instalação? (Múltipla escolha – Obrigatória)
+( ) Sim
+( ) Não
+12.	Onde pretende instalar? (Múltipla escolha – Opcional)
+( ) Casa
+( ) Apartamento
+( ) Empresa/Comercial
+( ) Área rural
+( ) Outro: ____
+13.	Disponibilidade para sessão remota (45–60 min) (Caixas de seleção – Obrigatória)
+[ ] Manhã (dias úteis)
+[ ] Tarde (dias úteis)
+[ ] Noite (dias úteis)
+[ ] Sábado (manhã)
+[ ] Sábado (tarde)
+14.	Dispositivo que usará no teste (Múltipla escolha – Obrigatória)
+( ) Smartphone
+( ) Notebook
+( ) Desktop
+( ) Tablet
+________________________________________
+Seção 3 — Empresa (apenas se “Empresa”)
+15) Seu papel na empresa (Múltipla escolha – Obrigatória)
+( ) Proprietário(a)/Sócio(a)
+( ) Gerente/Coordenador(a)
+( ) Vendas/Comercial
+( ) Técnico/Engenharia
+( ) Marketing
+( ) Outro: ____
+16.	Porte da empresa (Múltipla escolha – Obrigatória)
+( ) MEI
+( ) ME
+( ) EPP
+( ) Médio porte
+( ) Grande porte
+17.	Já se cadastrou em marketplaces/plataformas de leads? (Múltipla escolha – Obrigatória)
+( ) Nunca
+( ) Algumas vezes
+( ) Frequentemente
+18.	A empresa possui site ou página ativa? (Múltipla escolha – Opcional)
+( ) Sim
+( ) Não
+19.	Tempo de operação da empresa (Múltipla escolha – Opcional)
+( ) < 1 ano
+( ) 1–3 anos
+( ) 3–5 anos
+( ) > 5 anos
+20.	Consegue usar CNPJ/dados fictícios de teste durante a sessão? (Múltipla escolha – Obrigatória)
+( ) Sim
+( ) Não, preciso de orientação prévia
+21.	Disponibilidade para sessão remota (45–60 min) (Caixas de seleção – Obrigatória)
+[ ] Manhã (dias úteis)
+[ ] Tarde (dias úteis)
+[ ] Noite (dias úteis)
+[ ] Sábado (manhã)
+[ ] Sábado (tarde)
+
 
 ## Definição de cenários de teste
 
