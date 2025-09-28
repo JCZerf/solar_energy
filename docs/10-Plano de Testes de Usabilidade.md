@@ -19,7 +19,8 @@ Projeto: Plataforma para busca, cadastro e avaliação de empresas de energia so
 Escopo de teste: Pesquisa/filtragem, perfil do usuário, cadastro de empresa, avaliações e filtros avançados
 Modalidade: Remoto com gravação de tela/áudio (ou presencial, se disponível)
 
-<img width="571" height="413" alt="image" src="https://github.com/user-attachments/assets/e6bd99c2-48ed-4546-9694-800f55fa1034" />
+<img width="996" height="161" alt="image" src="https://github.com/user-attachments/assets/141cb302-3b4f-4e64-9a5b-bcd102e75e1a" />
+
 
 1.2 Critérios de Inclusão
 •	Idade ≥ 18 anos.
