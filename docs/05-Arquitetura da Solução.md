@@ -2,7 +2,18 @@
 
 <span style="color:red">Pré-requisitos: <a href="3-Projeto de Interface.md"> Projeto de Interface</a></span>
 
-Definição de como o software é estruturado em termos dos componentes que fazem parte da solução e do ambiente de hospedagem da aplicação.
+A arquitetura da solução Solar Energy é baseada no padrão MVC (Model-View-Controller) e estruturada em camadas para facilitar a manutenção e escalabilidade. O sistema é composto por uma aplicação web responsiva que conecta consumidores de energia solar com empresas especializadas, gerenciada por administradores através de painéis de controle.
+
+**Componentes principais:**
+- **Frontend**: Interface web responsiva desenvolvida em HTML5, CSS3, JavaScript e Bootstrap
+- **Backend**: API REST desenvolvida em C# com .NET Framework seguindo arquitetura MVC
+- **Banco de Dados**: SQL Server para persistência de dados dos usuários, empresas, orçamentos e avaliações
+- **Sistema de Autenticação**: Gerenciamento seguro de sessões e permissões por perfil de usuário
+- **Módulo de Geolocalização**: Integração com APIs de mapas para busca de empresas por região
+- **Sistema de Notificações**: Comunicação automatizada entre consumidores e empresas
+- **Painel Administrativo**: Interface para moderação, relatórios e gestão de leads CPL
+
+A aplicação será hospedada em ambiente cloud com alta disponibilidade, garantindo performance e segurança dos dados conforme LGPD.
 
 ## Diagrama de Classes
 
@@ -31,17 +42,83 @@ Os três artefatos — **Diagrama de Classes, Modelo ER e Projeto da Base de Dad
 
 ## Tecnologias Utilizadas
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
+A solução Solar Energy será desenvolvida utilizando um stack tecnológico robusto e moderno, seguindo as restrições do projeto e boas práticas de desenvolvimento web.
 
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+### **Frontend (Camada de Apresentação)**
+- **HTML5**: Estruturação semântica das páginas web
+- **CSS3**: Estilização e layout responsivo
+- **JavaScript (ES6+)**: Interatividade e manipulação do DOM
+- **Bootstrap 5**: Framework CSS para responsividade e componentes visuais
+- **jQuery**: Biblioteca para manipulação de elementos e requisições AJAX
+
+### **Backend (Camada de Aplicação)**
+- **C#**: Linguagem de programação principal
+- **.NET Framework**: Plataforma de desenvolvimento
+- **ASP.NET MVC**: Framework web seguindo padrão Model-View-Controller
+- **Entity Framework**: ORM para acesso aos dados
+- **ASP.NET Web API**: Criação de APIs RESTful
+- **AutoMapper**: Mapeamento entre objetos de domínio e DTOs
+
+### **Banco de Dados**
+- **SQL Server**: Sistema de gerenciamento de banco de dados relacional
+- **SQL Server Management Studio (SSMS)**: Ferramenta de administração do banco
+
+### **Ferramentas de Desenvolvimento**
+- **Visual Studio**: IDE principal para desenvolvimento
+- **Git**: Controle de versão
+- **GitHub**: Hospedagem do repositório e colaboração
+- **Postman**: Testes de APIs REST
+- **SQL Server Profiler**: Monitoramento de consultas
+
+### **APIs e Serviços Externos**
+- **Google Maps API**: Geolocalização e mapas interativos
+- **ViaCEP API**: Consulta de endereços por CEP
+- **SendGrid/SMTP**: Envio de emails e notificações
+
+### **Segurança e Autenticação**
+- **ASP.NET Identity**: Sistema de autenticação e autorização
+- **BCrypt**: Criptografia de senhas
+- **JWT (JSON Web Tokens)**: Tokens de autenticação para APIs
+- **HTTPS/SSL**: Comunicação segura
+
+### **Ferramentas de Gestão**
+- **Figma**: Prototipagem e design das interfaces
+- **Slack**: Comunicação da equipe
+- **GitHub Projects**: Gerenciamento de tarefas
+- **Canva**: Criação de diagramas de fluxo
+
+### **Arquitetura e Fluxo de Dados**
+
+
+**Fluxo de Interação do Usuario:**
+
+1. **Camada de Apresentação (Frontend)**
+   - Usuario acessa via navegador web
+   - Interface responsiva renderizada com HTML/CSS/Bootstrap
+   - JavaScript gerencia interações e validações
+
+2. **Camada de Aplicação (Backend)**
+   - Requisições HTTP processadas pelos Controllers MVC
+   - Regras de negócio implementadas nos Services
+   - Validação de dados e autorização de acesso
+
+3. **Camada de Dados**
+   - Entity Framework converte operações em consultas SQL
+   - SQL Server armazena e recupera dados
+   - Triggers e procedures para operações complexas
+
+4. **Serviços Externos**
+   - Google Maps API para geolocalização
+   - APIs de email para notificações
+   - Integração via HTTP/REST
+
+**Exemplo de Fluxo - Busca de Empresas:**
+```
+Usuario → Interface Web → Controller (C#) → Service Layer → 
+Entity Framework → SQL Server → Retorno dos dados → 
+JSON Response → JavaScript → Renderização na tela
+```
 
 ## Hospedagem
 
-Explique como a hospedagem e o lançamento da plataforma foi feita.
-
-> **Links Úteis**:
->
-> - [Website com GitHub Pages](https://pages.github.com/)
-> - [Programação colaborativa com Repl.it](https://repl.it/)
-> - [Getting Started with Heroku](https://devcenter.heroku.com/start)
-> - [Publicando Seu Site No Heroku](http://pythonclub.com.br/publicando-seu-hello-world-no-heroku.html)
+*Em desenvolvimento*
