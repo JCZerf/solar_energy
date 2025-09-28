@@ -23,6 +23,8 @@ Modalidade: Remoto com gravação de tela/áudio (ou presencial, se disponível)
 
 
 1.2 Critérios de Inclusão
+
+
 •	Idade ≥ 18 anos;
 
 •	Consegue participar via videoconferência com compartilhamento de tela e áudio;
@@ -35,6 +37,8 @@ Modalidade: Remoto com gravação de tela/áudio (ou presencial, se disponível)
 
 
 1.3 Critérios de Exclusão
+
+
 •	Trabalhar no Produto da equipe do projeto ou concorrentes diretos;
 
 •	Ter participado de um teste de usabilidade do mesmo produto nas últimas 8 semanas;
@@ -43,27 +47,30 @@ Modalidade: Remoto com gravação de tela/áudio (ou presencial, se disponível)
 
 
 1.4 Canais de Recrutamento
+
+
 •	Clientes: redes sociais, grupos locais, lista de espera/newsletter, indicação de clientes reais (mediante consentimento);
 
 •	Empresas: associações do setor, parceiros, grupos de integradores, LinkedIn;
 
 •	Universidades/coworkings para ampliar diversidade tecnológica.
 
-
 1.5 Questionário de Triagem
+
 Seção 0 — Consentimento e LGPD (Obrigatória)
+
+
 1.	Termo de consentimento (Caixas de seleção – Obrigatória)
    
-[ ] Participo voluntariamente
+[ ] Participo voluntariamente.
 
-[ ] Autorizo gravação de tela/áudio apenas para pesquisa
+[ ] Autorizo gravação de tela/áudio apenas para pesquisa.
 
-[ ] Meus dados serão anonimizados nos relatórios
+[ ] Meus dados serão anonimizados nos relatórios.
 
-[ ] Posso solicitar exclusão a qualquer momento
+[ ] Posso solicitar exclusão a qualquer momento.
 
-
-3.	Você trabalha na equipe deste produto ou em concorrente direto? (Múltipla escolha – Obrigatória)
+2.	Você trabalha na equipe deste produto ou em concorrente direto? (Múltipla escolha – Obrigatória)
    
 ( ) Não
 
@@ -72,7 +79,7 @@ Seção 0 — Consentimento e LGPD (Obrigatória)
 ( ) Sim, em concorrente direto → Encerrar formulário
 
 
-5.	Você participou de teste deste produto nos últimos 2 meses? (Múltipla escolha – Obrigatória)
+3.	Você participou de teste deste produto nos últimos 2 meses? (Múltipla escolha – Obrigatória)
    
 ( ) Não
 
@@ -80,93 +87,209 @@ Seção 0 — Consentimento e LGPD (Obrigatória)
 
 
 Seção 1 — Perfil Comum (Obrigatória)
+
+
 4) Cidade/Estado (Resposta curta – Obrigatória)
+   
 5.	Dispositivo que você mais usa para navegar (Múltipla escolha – Obrigatória)
+
+   
 ( ) Smartphone
+
 ( ) Notebook
+
 ( ) Desktop
+
 ( ) Tablet
+
 ( ) Outro: ____
+
+
 6.	Nível de familiaridade com tecnologia (Escala 1–5 – Obrigatória)
+   
 1 2 3 4 5
+
+
 7.	Você utiliza recursos de acessibilidade? (Caixas de seleção – Opcional)
+
+   
 [ ] Leitor de tela
+
 [ ] Alto contraste
+
 [ ] Navegação por teclado
+
 [ ] Legendas/transcrição
+
 [ ] Ajustes para daltonismo
+
 [ ] Outro: ____
+
 [ ] Não utilizo
+
+
 8.	Qual caminho te representa melhor? (Múltipla escolha – Obrigatória)
+
+   
 ( ) Sou Cliente buscando empresas → Ir para Seção 2 — Cliente
+
 ( ) Represento uma Empresa do setor → Ir para Seção 3 — Empresa
-________________________________________
+
+
 Seção 2 — Cliente (apenas se “Cliente”)
+
+
 9) Pretende instalar energia solar nos próximos 12 meses? (Múltipla escolha – Obrigatória)
+    
 ( ) Sim, nos próximos 3 meses
+
 ( ) Sim, entre 3 e 12 meses
+
 ( ) Não tenho previsão
+
 ( ) Apenas pesquisando
+
+
 10.	Já usou plataforma para buscar empresas de energia solar? (Múltipla escolha – Obrigatória)
+
+    
 ( ) Nunca
+
 ( ) 1–2 vezes
+
 ( ) Frequentemente
+
+
 11.	Já solicitou orçamento para instalação? (Múltipla escolha – Obrigatória)
+    
 ( ) Sim
+
 ( ) Não
+
+
 12.	Onde pretende instalar? (Múltipla escolha – Opcional)
+
+    
 ( ) Casa
+
 ( ) Apartamento
+
 ( ) Empresa/Comercial
+
 ( ) Área rural
+
 ( ) Outro: ____
+
+
 13.	Disponibilidade para sessão remota (45–60 min) (Caixas de seleção – Obrigatória)
+
+    
 [ ] Manhã (dias úteis)
+
 [ ] Tarde (dias úteis)
+
 [ ] Noite (dias úteis)
+
 [ ] Sábado (manhã)
+
 [ ] Sábado (tarde)
+
+
 14.	Dispositivo que usará no teste (Múltipla escolha – Obrigatória)
+
+    
 ( ) Smartphone
+
 ( ) Notebook
+
 ( ) Desktop
+
 ( ) Tablet
-________________________________________
+
+
 Seção 3 — Empresa (apenas se “Empresa”)
+
+
 15) Seu papel na empresa (Múltipla escolha – Obrigatória)
+
+    
 ( ) Proprietário(a)/Sócio(a)
+
 ( ) Gerente/Coordenador(a)
+
 ( ) Vendas/Comercial
+
 ( ) Técnico/Engenharia
+
 ( ) Marketing
+
 ( ) Outro: ____
+
+
 16.	Porte da empresa (Múltipla escolha – Obrigatória)
+
+    
 ( ) MEI
+
 ( ) ME
+
 ( ) EPP
+
 ( ) Médio porte
+
 ( ) Grande porte
+
+
 17.	Já se cadastrou em marketplaces/plataformas de leads? (Múltipla escolha – Obrigatória)
+
+    
 ( ) Nunca
+
 ( ) Algumas vezes
+
 ( ) Frequentemente
+
+
 18.	A empresa possui site ou página ativa? (Múltipla escolha – Opcional)
+    
 ( ) Sim
+
 ( ) Não
+
+
 19.	Tempo de operação da empresa (Múltipla escolha – Opcional)
+
+
 ( ) < 1 ano
+
 ( ) 1–3 anos
+
 ( ) 3–5 anos
+
 ( ) > 5 anos
+
+
 20.	Consegue usar CNPJ/dados fictícios de teste durante a sessão? (Múltipla escolha – Obrigatória)
+
+    
 ( ) Sim
+
 ( ) Não, preciso de orientação prévia
+
+
 21.	Disponibilidade para sessão remota (45–60 min) (Caixas de seleção – Obrigatória)
+    
+    
 [ ] Manhã (dias úteis)
+
 [ ] Tarde (dias úteis)
+
 [ ] Noite (dias úteis)
+
 [ ] Sábado (manhã)
+
 [ ] Sábado (tarde)
+
 
 
 ## Definição de cenários de teste
