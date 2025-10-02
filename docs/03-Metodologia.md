@@ -53,7 +53,7 @@ Em análise: Quando uma tarefa tiver sido iniciada, ela é movida para cá.
 Concluído: nesta lista são colocadas as tarefas que passaram pelos testes e controle de qualidade e estão prontos para ser entregues ao usuário. Não há mais edições ou revisões necessárias, ele está agendado e pronto para a ação.
 
 Quadro do Jira
-<img width="1352" height="906" alt="image" src="https://github.com/user-attachments/assets/2fdf1b22-9ff7-4dc4-8805-295a89b5d320" />
+<img width="1917" height="1080" alt="Captura de Tela (46)" src="https://github.com/user-attachments/assets/2651db73-53ed-4d45-b168-84e4bead19b1" />
 
 ### Ferramentas
 
