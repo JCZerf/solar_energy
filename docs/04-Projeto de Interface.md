@@ -15,27 +15,32 @@ A confecção do diagrama foi feito usando o Canva.
 
 ![User Flow Configuracoes](img/UserFlowConfig1.png)
 
-
+Descrição: Diagrama mostrando o uso das configurações, como ativar notificações, aplicar modo escuro e alterar senha. Swinlanes aplicadas para usuário e sistema.
 
 ![User Flow Login](img/UserFlowCadastros1.png)
 
-
+Descrição: Diagrama mostrando como realizar o login ou cadastro, podendo selecionar entre empresa e cliente, também com swinlanes para usuário e sistema.
 
 ![Cadastro](img/UserFlowCEP1.png)
 
-
+Descrição: Diagrama mostrando como encontrar empresas que atuam na sua região pesquisando pelo seu CEP. Também com swinlanes para usuário e sistema.
 
 ![Buscar Empresas](img/UserFlowAvaliacao1.png)
 
-
+Descrição: Diagrama mostrando a solicitação de orçamento do cliente para empresas. Utilizando swinlanes para usuário, empresa e sistema.
 
 ![Administrador](img/UserFlowADMAvaliacao1.png)
 
+Descrição: Diagrama mostrando como administrador pode aprovar ou rejeitar avaliações. Utilizando swinlanes para administrador e sistema.
 
 ![Administrador](img/UserFlowADM1.png)
 
+Descrição: Diagrama mostrando como administrador aprova ou recusa cadastros de empresas baseado nos documentos enviados. Utilizando swinlanes para administrador e sistema.
 
 ![Administrador](img/UserFlowSimulador1.png)
+
+Descrição: Diagrama mostrando como o usuário pode simular o tempo estimado para retorno de ivestimento. Utilizando swinlanes para usuário e sistema.
+
 
 ## Wireframes
 
