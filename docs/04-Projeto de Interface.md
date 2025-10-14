@@ -17,7 +17,7 @@ A confecção do diagrama foi feito usando o Canva.
 
 
 
-![User Flow Login](img/UserFlowCadastros.png)
+![User Flow Login](img/UserFlowCadastros1.png)
 
 
 
