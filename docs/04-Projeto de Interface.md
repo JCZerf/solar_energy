@@ -13,21 +13,29 @@ Cada ator interage com telas específicas, mas dentro de uma identidade visual u
 
 A confecção do diagrama foi feito usando o Canva.
 
-![User Flow Configuracoes](img/UserFlowCONFIGURACOES.png)
+![User Flow Configuracoes](img/UserFlowConfig.png)
 
-Descrição: O fluxo detalha as etapas de login do usuário, podendo criar uma nova conta, entrar em uma existente ou recuperar senha caso tenha esquecido.
 
-![User Flow Login](img/UserFlowLOGIN.png)
 
-Descrição: O fluxo detalha funções das configurações, podendo utilizar modo escuro, ativar notificações, mudar a senha e excluir a conta.
+![User Flow Login](img/UserFlowCadastros.png)
 
-![Cadastro de Empresas](img/CadastroDeEmpresas.png)
 
-Descrição: Fluxo mostrando os caminhos para que uma empresa possa ser cadastrada.
 
-![Buscar Empresas](img/procurarempresas.png)
+![Cadastro](img/UserFlowCEP.png)
 
-Descrição: O fluxo detalha como o usuário procurará por empresas que atendam em sua região.
+
+
+![Buscar Empresas](img/UserFlowAvaliacao.png)
+
+
+
+![Administrador](img/UserFlowADMAvaliacao.png)
+
+
+![Administrador](img/UserFlowADM.png)
+
+
+![Administrador](img/UserFlowSimulador.png)
 
 ## Wireframes
 
