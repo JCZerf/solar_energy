@@ -13,7 +13,7 @@ Cada ator interage com telas específicas, mas dentro de uma identidade visual u
 
 A confecção do diagrama foi feito usando o Canva.
 
-![User Flow Configuracoes](img/UserFlowConfig.png)
+![User Flow Configuracoes](img/UserFlowConfig1.png)
 
 
 
@@ -21,21 +21,21 @@ A confecção do diagrama foi feito usando o Canva.
 
 
 
-![Cadastro](img/UserFlowCEP.png)
+![Cadastro](img/UserFlowCEP1.png)
 
 
 
-![Buscar Empresas](img/UserFlowAvaliacao.png)
+![Buscar Empresas](img/UserFlowAvaliacao1.png)
 
 
 
-![Administrador](img/UserFlowADMAvaliacao.png)
+![Administrador](img/UserFlowADMAvaliacao1.png)
 
 
-![Administrador](img/UserFlowADM.png)
+![Administrador](img/UserFlowADM1.png)
 
 
-![Administrador](img/UserFlowSimulador.png)
+![Administrador](img/UserFlowSimulador1.png)
 
 ## Wireframes
 
