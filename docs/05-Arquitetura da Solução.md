@@ -30,6 +30,11 @@ O diagrama representa a estrutura orientada a objetos do sistema Solar Energy, i
 - **Métodos**: login(), recuperarSenha(), atualizarPerfil(), gerenciarEmpresas(), gerenciarPlanos(), gerenciarLeads()
 - **Função**: Classe abstrata que serve como base para os diferentes tipos de usuários do sistema
 
+#### **Administrador (Herança de Usuario)**
+- **Atributos**: nivelAcesso
+- **Métodos**: moderarAvaliacao(), gerenciarUsuarios(), gerenciarSistema()
+- **Função**: Responsável pela moderação, administração do sistema e gestão de conteúdos
+
 #### **Consumidor (Herança de Usuario)**
 - **Atributos**: cpf, endereco
 - **Métodos**: buscarEmpresas(), solicitarOrcamento(), agendarVisita(), visualizarHistorico()
@@ -39,6 +44,21 @@ O diagrama representa a estrutura orientada a objetos do sistema Solar Energy, i
 - **Atributos**: razaoSocial, cnpj, nomeFantasia, areaAtendimento, descricao, notaMedia, cidade, estado, statusVerificacao, planoCPL
 - **Métodos**: cadastrarPerfil(), atualizarPerfil(), receberSolicitacaoOrcamento(), registrarVisita(), enviarProposta(), receberAvaliacao(), responderAvaliacao(), gerarRelatorio()
 - **Função**: Empresas parceiras que oferecem serviços de energia solar
+
+**PlanoCPL**
+- **Atributos**: idPlano, nome, preco, capacidadeMaximaLeads, descricao
+- **Métodos**: verificarDisponibilidade(), atualizarPlano()
+- **Função**: Define os planos de aquisição de leads para as empresas
+
+**Lead (Custo por Lead - CPL)**
+- **Atributos**: idLead, status, valorPrevisto, dataCriacao
+- **Métodos**: atualizarStatus(), calcularValor()
+- **Função**: Representa os leads gerados no sistema CPL, conectando consumidores e empresas
+
+**Simulacao**
+- **Atributos**: idSimulacao, tipoSistema, consumoKwh, economiaEstimada, investimentoInicial, dataSimulacao
+- **Métodos**: gerarSimulacao(), compararResultados()
+- **Função**: Simulador de economia e investimento em energia solar para consumidores
 
 #### **Orcamento**
 - **Atributos**: idOrcamento, consumoMensalKwh, tipoServico, mensagem, dataSolicitacao
@@ -67,6 +87,11 @@ O diagrama representa a estrutura orientada a objetos do sistema Solar Energy, i
 - **Empresa → Avaliacao**: 1 para N (Uma empresa pode receber múltiplas avaliações)
 - **Consumidor → Visita**: 1 para N (Um consumidor pode agendar múltiplas visitas)
 - **Empresa → Visita**: 1 para N (Uma empresa pode realizar múltiplas visitas)
+- **Administrador → Avaliacao**: 1 para N (Moderação de avaliações)
+- **Consumidor → Lead**: 1 para N (Geração de leads)
+- **Empresa → Lead**: 1 para N (Recepção de leads)
+- **Empresa → PlanoCPL**: 1 para 1 (Associação ao plano CPL)
+- **Consumidor → Simulacao**: 1 para N (Realização de simulações)
 
 ### **Padrões de Design Aplicados:**
 
@@ -106,7 +131,7 @@ O Modelo Entidade-Relacionamento (ER) representa a estrutura conceitual do banco
 - **Função**: Sistema de feedback e avaliações
 
 #### **SIMULAÇÃO**
-- **Atributos**: ID_SIMULAÇÃO (PK), ID_CONSUMIDOR (FK), TIPO_SIMULAÇÃO, CONSUMO_KWH_MÊS, CUSTO_ENERGIA_MÂS, ECONOMIA_ESTIMADA, INVESTIMENTO_INICIAL, DATA_SIMULAÇÃO  
+- **Atributos**: ID_SIMULAÇÃO (PK), ID_CONSUMIDOR (FK), TIPO_SIMULAÇÃO, CONSUMO_KWH_MÊS, CUSTO_ENERGIA_MES, ECONOMIA_ESTIMADA, INVESTIMENTO_INICIAL, DATA_SIMULAÇÃO  
 - **Função**: Armazena dados das simulações de economia energética
 
 #### **EMPRESA_SERVICO**
@@ -128,6 +153,7 @@ O Modelo Entidade-Relacionamento (ER) representa a estrutura conceitual do banco
 - **CONSUMIDOR → SIMULAÇÃO**: 1:N (Um consumidor pode fazer múltiplas simulações)
 - **EMPRESA → EMPRESA_SERVICO**: 1:N (Uma empresa pode oferecer múltiplos serviços)
 - **SERVIÇO → EMPRESA_SERVICO**: 1:N (Um serviço pode ser oferecido por múltiplas empresas)
+
 
 ### **Características do Modelo:**
 
