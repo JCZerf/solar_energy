@@ -114,25 +114,49 @@ O Modelo Entidade-Relacionamento (ER) representa a estrutura conceitual do banco
 - **Atributos**: ID_USUARIO (PK), NOME, E_MAIL, SENHA, DATA_CADASTRO, TIPO_USUARIO
 - **Função**: Entidade base que centraliza informações comuns a todos os tipos de usuários
 
+#### **ADMINISTRADOR**
+- **Atributos**: ID_USUARIO (PK/FK), NIVEL_ACESSO, DATA_ATRIBUICAO
+- **Função**: Especialização de usuário responsável pela moderação e administração do sistema
+
 #### **EMPRESA** 
-- **Atributos**: ID_EMPRESA (PK), ID_USUARIO (FK), RAZÃO_SOCIAL, CNPJ, SITE, TELEFONE, CIDADE, ESTADO, LOGO_URL
+- **Atributos**: ID_EMPRESA (PK), ID_USUARIO (FK), RAZÃO_SOCIAL, CNPJ, SITE, TELEFONE, CIDADE, ESTADO, LOGO_URL, STATUS_VERIFICACAO, NOTA_MEDIA
 - **Função**: Armazena dados específicos das empresas parceiras
 
 #### **CONSUMIDOR**
-- **Atributos**: ID_CONSUMIDOR (PK), ID_USUARIO (FK), TELEFONE, ENDEREÇO, CATEGORIA_DE_ENERGIA
+- **Atributos**: ID_CONSUMIDOR (PK), ID_USUARIO (FK), CPF, TELEFONE, ENDEREÇO, CATEGORIA_DE_ENERGIA
 - **Função**: Mantém informações específicas dos consumidores finais
 
+#### **ORCAMENTO**
+- **Atributos**: ID_ORCAMENTO (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), CONSUMO_MENSAL_KWH, TIPO_SERVICO, MENSAGEM, DATA_SOLICITACAO, STATUS
+- **Função**: Solicitações de orçamento feitas pelos consumidores às empresas
+
+#### **PROPOSTA**
+- **Atributos**: ID_PROPOSTA (PK), ID_ORCAMENTO (FK), VALOR_TOTAL, TEMPO_RETORNO_MESES, COMPONENTES, GARANTIA, DATA_ENVIO, STATUS
+- **Função**: Propostas comerciais enviadas pelas empresas em resposta aos orçamentos
+
+#### **VISITA**
+- **Atributos**: ID_VISITA (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), ID_ORCAMENTO (FK), DATA_VISITA, STATUS, OBSERVACOES
+- **Função**: Agendamento de visitas técnicas entre consumidores e empresas
+
 #### **LEAD**
-- **Atributos**: ID_LEAD (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), DATA_CRIAÇÃO, STATUS, URGÊNCIA_INICIAL, VALOR_PREV
-- **Função**: Gerencia os leads gerados na plataforma
+- **Atributos**: ID_LEAD (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), ID_SIMULACAO (FK), DATA_CRIAÇÃO, STATUS, URGÊNCIA_INICIAL, VALOR_PREV
+- **Função**: Gerencia os leads gerados na plataforma através do sistema CPL
 
 #### **AVALIAÇÃO**
-- **Atributos**: ID_AVALIAÇÃO (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), NOTA, COMENTÁRIO, DATA_AVALIAÇÃO
-- **Função**: Sistema de feedback e avaliações
+- **Atributos**: ID_AVALIAÇÃO (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), ID_PROPOSTA (FK), NOTA, COMENTÁRIO, DATA_AVALIAÇÃO
+- **Função**: Sistema de feedback e avaliações das empresas pelos consumidores
 
 #### **SIMULAÇÃO**
-- **Atributos**: ID_SIMULAÇÃO (PK), ID_CONSUMIDOR (FK), TIPO_SIMULAÇÃO, CONSUMO_KWH_MÊS, CUSTO_ENERGIA_MES, ECONOMIA_ESTIMADA, INVESTIMENTO_INICIAL, DATA_SIMULAÇÃO  
-- **Função**: Armazena dados das simulações de economia energética
+- **Atributos**: ID_SIMULAÇÃO (PK), ID_CONSUMIDOR (FK), ID_EMPRESA (FK), TIPO_SIMULAÇÃO, CONSUMO_KWH_MÊS, CUSTO_ENERGIA_MES, ECONOMIA_ESTIMADA, INVESTIMENTO_INICIAL, DATA_SIMULAÇÃO  
+- **Função**: Armazena dados das simulações de economia energética com vínculo opcional à empresa
+
+#### **PLANO_CPL**
+- **Atributos**: ID_PLANO (PK), ID_EMPRESA (FK), NOME, PRECO, CAPACIDADE_MAXIMA_LEADS, STATUS, DATA_CONTRATACAO
+- **Função**: Planos de aquisição de leads contratados pelas empresas
+
+#### **MODERACAO**
+- **Atributos**: ID_MODERACAO (PK), ID_ADMIN (FK), ID_AVALIACAO (FK), STATUS_MODERACAO, DATA_MODERACAO, OBSERVACOES
+- **Função**: Controle de moderação de avaliações pelos administradores
 
 #### **EMPRESA_SERVICO**
 - **Atributos**: ID_EMPRESA_SERVICO (PK), ID_EMPRESA (FK), ID_SERVIÇO (FK), PREÇO_MÉDIO
@@ -144,24 +168,85 @@ O Modelo Entidade-Relacionamento (ER) representa a estrutura conceitual do banco
 
 ### **Relacionamentos e Cardinalidades:**
 
+#### **Relacionamentos de Herança/Especialização:**
+- **USUARIO → ADMINISTRADOR**: 1:1 (Um usuário pode ser um administrador)
 - **USUARIO → EMPRESA**: 1:1 (Um usuário pode ser uma empresa)
 - **USUARIO → CONSUMIDOR**: 1:1 (Um usuário pode ser um consumidor)
-- **EMPRESA → LEAD**: 1:N (Uma empresa pode receber múltiplos leads)
+
+#### **Fluxo Principal de Negócio:**
+- **CONSUMIDOR → ORCAMENTO**: 1:N (Um consumidor pode solicitar múltiplos orçamentos)
+- **EMPRESA → ORCAMENTO**: 1:N (Uma empresa pode receber múltiplos orçamentos)
+- **ORCAMENTO → PROPOSTA**: 1:N (Um orçamento pode receber múltiplas propostas)
+- **PROPOSTA → VISITA**: 1:0..1 (Uma proposta pode gerar uma visita técnica)
+- **PROPOSTA → AVALIAÇÃO**: 1:0..1 (Uma proposta pode ser avaliada pelo consumidor)
+
+#### **Sistema de Simulação e Leads:**
+- **CONSUMIDOR → SIMULAÇÃO**: 1:N (Um consumidor pode fazer múltiplas simulações)
+- **EMPRESA → SIMULAÇÃO**: 1:N (Uma empresa pode estar associada a múltiplas simulações - quando há interesse)
+- **SIMULAÇÃO → LEAD**: 1:0..1 (Uma simulação pode gerar um lead)
 - **CONSUMIDOR → LEAD**: 1:N (Um consumidor pode gerar múltiplos leads)
+- **EMPRESA → LEAD**: 1:N (Uma empresa pode receber múltiplos leads)
+
+#### **Sistema de Avaliação e Moderação:**
 - **CONSUMIDOR → AVALIAÇÃO**: 1:N (Um consumidor pode fazer múltiplas avaliações)
 - **EMPRESA → AVALIAÇÃO**: 1:N (Uma empresa pode receber múltiplas avaliações)
-- **CONSUMIDOR → SIMULAÇÃO**: 1:N (Um consumidor pode fazer múltiplas simulações)
+- **ADMINISTRADOR → MODERACAO**: 1:N (Um administrador pode moderar múltiplas avaliações)
+- **AVALIAÇÃO → MODERACAO**: 1:0..1 (Uma avaliação pode ser moderada)
+
+#### **Sistema CPL e Serviços:**
+- **EMPRESA → PLANO_CPL**: 1:0..1 (Uma empresa pode ter um plano CPL ativo)
 - **EMPRESA → EMPRESA_SERVICO**: 1:N (Uma empresa pode oferecer múltiplos serviços)
 - **SERVIÇO → EMPRESA_SERVICO**: 1:N (Um serviço pode ser oferecido por múltiplas empresas)
 
+#### **Relacionamentos de Rastreabilidade:**
+- **ORCAMENTO → VISITA**: 1:0..N (Um orçamento pode gerar múltiplas visitas)
+- **CONSUMIDOR → VISITA**: 1:N (Um consumidor pode agendar múltiplas visitas)
+- **EMPRESA → VISITA**: 1:N (Uma empresa pode realizar múltiplas visitas)
 
-### **Características do Modelo:**
+### **Fluxos de Processo no Modelo ER:**
 
+#### **Fluxo 1: Simulação → Lead → Orçamento**
+1. **CONSUMIDOR** realiza **SIMULAÇÃO** (com ou sem empresa específica)
+2. **SIMULAÇÃO** pode gerar **LEAD** para empresas interessadas
+3. **LEAD** pode evoluir para **ORCAMENTO** formal
+4. **ORCAMENTO** recebe **PROPOSTAS** das empresas
+
+#### **Fluxo 2: Orçamento → Proposta → Visita/Avaliação**
+1. **CONSUMIDOR** solicita **ORCAMENTO** diretamente à **EMPRESA**
+2. **EMPRESA** envia **PROPOSTA** em resposta ao **ORCAMENTO**
+3. **PROPOSTA** pode gerar **VISITA** técnica
+4. **CONSUMIDOR** pode criar **AVALIAÇÃO** baseada na **PROPOSTA**
+
+#### **Fluxo 3: Moderação de Conteúdo**
+1. **CONSUMIDOR** publica **AVALIAÇÃO** sobre **EMPRESA**
+2. **ADMINISTRADOR** pode criar **MODERACAO** para revisar a **AVALIAÇÃO**
+3. **MODERACAO** define se a **AVALIAÇÃO** é aprovada ou rejeitada
+
+#### **Fluxo 4: Sistema CPL (Custo por Lead)**
+1. **EMPRESA** contrata **PLANO_CPL**
+2. **SIMULAÇÕES** e interesse geram **LEADS** para a **EMPRESA**
+3. **LEADS** são distribuídos conforme capacidade do **PLANO_CPL**
+
+
+### **Características do Modelo Corrigido:**
+
+- **Completude**: Todas as entidades dos casos de uso estão representadas (ORCAMENTO, PROPOSTA, ADMINISTRADOR, MODERACAO)
+- **Fluxo de Processo**: Cardinalidades refletem corretamente o fluxo Consumidor → Orçamento → Proposta → Visita/Avaliação
+- **Rastreabilidade**: Vínculos entre SIMULAÇÃO e EMPRESA permitem geração de leads qualificados
+- **Moderação**: Sistema completo de moderação com entidade ADMINISTRADOR e MODERACAO
 - **Normalização**: O modelo segue as formas normais para evitar redundâncias
 - **Integridade Referencial**: Todas as chaves estrangeiras garantem consistência dos dados
 - **Escalabilidade**: Estrutura permite crescimento da base de dados
-- **Flexibilidade**: Suporta diferentes tipos de usuário e serviços
-- **Rastreabilidade**: Histórico completo de interações e atividades
+- **Flexibilidade**: Suporta diferentes tipos de usuário, serviços e fluxos de processo
+- **Sistema CPL**: Integração completa do sistema de Custo por Lead com controle de capacidade
+
+### **Validações do Modelo:**
+
+✅ **Entidades Obrigatórias**: ORCAMENTO, PROPOSTA, ADMINISTRADOR incluídas
+✅ **Cardinalidades Corretas**: Fluxo Consumidor → Orcamento → Proposta → Visita/Avaliação
+✅ **Vínculo Simulação-Empresa**: Simulações podem gerar leads direcionados
+✅ **Sistema de Moderação**: Administradores podem moderar avaliações
+✅ **Rastreabilidade Completa**: Todos os relacionamentos necessários mapeados
 
 O diagrama de classes, o modelo entidade-relacionamento e o projeto físico do banco foram desenvolvidos de forma sequencial e integrada, garantindo coerência total entre as camadas conceitual, lógica e física do sistema.
 
