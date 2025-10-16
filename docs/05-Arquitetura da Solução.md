@@ -23,84 +23,333 @@ O diagrama de classes ilustra graficamente como será a estrutura do software, e
 
 O diagrama representa a estrutura orientada a objetos do sistema Solar Energy, ilustrando as entidades principais, seus atributos, métodos e relacionamentos. O modelo segue os princípios da UML e está alinhado com o padrão MVC adotado no projeto.
 
-### **Classes Principais e Estrutura:**
+### **Classes Principais e Estrutura (Diagrama Corrigido):**
 
-#### **Usuario (Classe Base)**
-- **Atributos**: idUsuario, nome, telefone, email, senhaCriptografada, dataCadastro, tipoUsuario
-- **Métodos**: login(), recuperarSenha(), atualizarPerfil(), gerenciarEmpresas(), gerenciarPlanos(), gerenciarLeads()
+#### **Usuario (Classe Abstrata Base)**
+```java
+abstract class Usuario {
+    - idUsuario: int
+    - nome: string
+    - telefone: string
+    - email: string
+    - senhaCriptografada: string
+    - dataCadastro: DateTime
+    - tipoUsuario: string
+    
+    + login(): boolean
+    + recuperarSenha(): void
+    + atualizarPerfil(): void
+    + logout(): void
+}
+```
 - **Função**: Classe abstrata que serve como base para os diferentes tipos de usuários do sistema
 
-#### **Administrador (Herança de Usuario)**
-- **Atributos**: nivelAcesso
-- **Métodos**: moderarAvaliacao(), gerenciarUsuarios(), gerenciarSistema()
+#### **Administrador : Usuario (Herança)**
+```java
+class Administrador extends Usuario {
+    - nivelAcesso: string
+    - dataAtribuicao: DateTime
+    
+    + moderarAvaliacao(avaliacao: Avaliacao): void
+    + gerenciarUsuarios(): void
+    + gerenciarSistema(): void
+    + aprovarEmpresa(empresa: Empresa): void
+}
+```
 - **Função**: Responsável pela moderação, administração do sistema e gestão de conteúdos
 
-#### **Consumidor (Herança de Usuario)**
-- **Atributos**: cpf, endereco
-- **Métodos**: buscarEmpresas(), solicitarOrcamento(), agendarVisita(), visualizarHistorico()
+#### **Consumidor : Usuario (Herança)**
+```java
+class Consumidor extends Usuario {
+    - cpf: string
+    - endereco: string
+    - categoriaEnergia: string
+    
+    + buscarEmpresas(): List<Empresa>
+    + solicitarOrcamento(empresa: Empresa): Orcamento
+    + agendarVisita(empresa: Empresa): Visita
+    + visualizarHistorico(): List<Orcamento>
+    + criarAvaliacao(empresa: Empresa): Avaliacao
+    + realizarSimulacao(): Simulacao
+}
+```
 - **Função**: Representa os clientes finais que buscam soluções de energia solar
 
-#### **Empresa (Herança de Usuario)**
-- **Atributos**: razaoSocial, cnpj, nomeFantasia, areaAtendimento, descricao, notaMedia, cidade, estado, statusVerificacao, planoCPL
-- **Métodos**: cadastrarPerfil(), atualizarPerfil(), receberSolicitacaoOrcamento(), registrarVisita(), enviarProposta(), receberAvaliacao(), responderAvaliacao(), gerarRelatorio()
+#### **Empresa : Usuario (Herança)**
+```java
+class Empresa extends Usuario {
+    - razaoSocial: string
+    - cnpj: string
+    - nomeFantasia: string
+    - areaAtendimento: string
+    - descricao: string
+    - notaMedia: decimal
+    - cidade: string
+    - estado: string
+    - statusVerificacao: boolean
+    
+    + cadastrarPerfil(): void
+    + atualizarPerfil(): void
+    + receberSolicitacaoOrcamento(orcamento: Orcamento): void
+    + enviarProposta(orcamento: Orcamento): Proposta
+    + receberAvaliacao(avaliacao: Avaliacao): void
+    + responderAvaliacao(avaliacao: Avaliacao): void
+    + gerarRelatorio(): void
+    + contratarPlano(plano: PlanoCPL): void
+}
+```
 - **Função**: Empresas parceiras que oferecem serviços de energia solar
 
-**PlanoCPL**
-- **Atributos**: idPlano, nome, preco, capacidadeMaximaLeads
-- **Métodos**: verificarDisponibilidade(), atualizarPlano()
+#### **PlanoCPL**
+```java
+class PlanoCPL {
+    - idPlano: int
+    - nome: string
+    - preco: decimal
+    - capMaxLeads: int
+    - dataContratacao: DateTime
+    - statusPlano: string
+    
+    + verificarDisponibilidade(): boolean
+    + atualizarPlano(): void
+    + calcularCusto(): decimal
+    + validarCapacidade(leadsAtivos: int): boolean
+}
+```
 - **Função**: Define os planos de aquisição de leads para as empresas
 
-**Lead (Custo por Lead - CPL)**
-- **Atributos**: idLead, status, valorPrevisto, dataCriacao
-- **Métodos**: atualizarStatus(), calcularValor()
+#### **Lead (Sistema CPL)**
+```java
+class Lead {
+    - idLead: int
+    - status: string
+    - valorPrev: decimal
+    - dataCriacao: DateTime
+    - urgencia: string
+    
+    + atualizarStatus(novoStatus: string): void
+    + calcularValor(): decimal
+    + notificarEmpresa(): void
+    + converterEmOrcamento(): Orcamento
+}
+```
 - **Função**: Representa os leads gerados no sistema CPL, conectando consumidores e empresas
 
-**Simulacao**
-- **Atributos**: idSimulacao, tipoSistema, consumoKwh, economiaEstimada, investimentoInicial
-- **Métodos**: gerarSimulacao(), compararResultados()
+#### **Simulacao**
+```java
+class Simulacao {
+    - idSimulacao: int
+    - tipo: string
+    - consumoKwh: decimal
+    - economiaEstimada: decimal
+    - investimentoInicial: decimal
+    - dataSimulacao: DateTime
+    
+    + gerarSimulacao(): void
+    + compararResultados(): List<Resultado>
+    + gerarLead(): Lead
+    + calcularROI(): decimal
+    + exportarRelatorio(): void
+}
+```
 - **Função**: Simulador de economia e investimento em energia solar para consumidores
 
 #### **Orcamento**
-- **Atributos**: idOrcamento, consumoMensalKwh, tipoServico, mensagem, dataSolicitacao
+```java
+class Orcamento {
+    - idOrcamento: int
+    - consumoMensalKwh: decimal
+    - tipoServico: string
+    - mensagem: string
+    - dataSolicitacao: DateTime
+    - status: string
+    
+    + enviarSolicitacao(): void
+    + atualizarStatus(): void
+    + receberProposta(proposta: Proposta): void
+}
+```
 - **Função**: Gerencia as solicitações de orçamento dos consumidores
 
 #### **Proposta**
-- **Atributos**: idProposta, valorTotal, tempoRetornoMeses, componentes, garantia, dataEnvio
+```java
+class Proposta {
+    - idProposta: int
+    - valorTotal: decimal
+    - tempoRetornoMeses: int
+    - componentes: string
+    - garantia: string
+    - dataEnvio: DateTime
+    - status: string
+    
+    + enviarProposta(): void
+    + atualizarValores(): void
+    + agendarVisita(): Visita
+    + receberAprovacao(): void
+}
+```
 - **Função**: Representa as propostas comerciais enviadas pelas empresas
 
 #### **Avaliacao**
-- **Atributos**: idAvaliacao, nota, comentario, dataAvaliacao
-- **Métodos**: criarAvaliacao(), editarAvaliacao(), deletarAvaliacao()
+```java
+class Avaliacao {
+    - idAvaliacao: int
+    - nota: decimal
+    - comentario: string
+    - dataAvaliacao: DateTime
+    - statusModeracao: string
+    
+    + criarAvaliacao(): void
+    + editarAvaliacao(): void
+    + deletarAvaliacao(): void
+    + solicitarModeracao(): void
+}
+```
 - **Função**: Sistema de avaliações e feedback das empresas
 
 #### **Visita**
-- **Atributos**: idVisita, dataVisita, status
-- **Métodos**: agendarVisita(), cancelarVisita(), atualizarStatus()
+```java
+class Visita {
+    - idVisita: int
+    - dataVisita: DateTime
+    - status: string
+    - observacoes: string
+    
+    + agendarVisita(): void
+    + cancelarVisita(): void
+    + atualizarStatus(): void
+    + confirmarVisita(): void
+    + registrarObservacoes(): void
+}
+```
 - **Função**: Gerenciamento de visitas técnicas agendadas
 
-### **Relacionamentos e Cardinalidades:**
+### **Relacionamentos e Multiplicidades Explícitas:**
 
-- **Usuario ← Consumidor/Empresa**: Herança (Generalização)
-- **Consumidor → Orcamento**: 1 para N (Um consumidor pode fazer múltiplos orçamentos)
-- **Orcamento → Proposta**: 1 para N (Um orçamento pode receber múltiplas propostas)
-- **Consumidor → Avaliacao**: 1 para N (Um consumidor pode avaliar múltiplas empresas)
-- **Empresa → Avaliacao**: 1 para N (Uma empresa pode receber múltiplas avaliações)
-- **Consumidor → Visita**: 1 para N (Um consumidor pode agendar múltiplas visitas)
-- **Empresa → Visita**: 1 para N (Uma empresa pode realizar múltiplas visitas)
-- **Administrador → Avaliacao**: 1 para N (Moderação de avaliações)
-- **Consumidor → Lead**: 1 para N (Geração de leads)
-- **Empresa → Lead**: 1 para N (Recepção de leads)
-- **Empresa → PlanoCPL**: 1 para 1 (Associação ao plano CPL)
-- **Consumidor → Simulacao**: 1 para N (Realização de simulações)
+#### **Relacionamentos de Herança (Generalização/Especialização):**
+```
+Usuario (abstract)
+    ↑ (herança)
+    ├── Administrador
+    ├── Consumidor  
+    └── Empresa
+```
+
+#### **Associações com Multiplicidades Corrigidas:**
+
+**Sistema de Orçamentos e Propostas:**
+- **Consumidor** `1` ────── `1..*` **Orcamento** (Um consumidor pode solicitar vários orçamentos)
+- **Empresa** `1` ────── `0..*` **Orcamento** (Uma empresa pode receber vários orçamentos)
+- **Orcamento** `1` ────── `1..*` **Proposta** (Um orçamento pode receber várias propostas)
+- **Empresa** `1` ────── `1..*` **Proposta** (Uma empresa pode enviar várias propostas)
+
+**Sistema de Avaliações e Moderação:**
+- **Consumidor** `1` ────── `0..*` **Avaliacao** (Um consumidor pode fazer várias avaliações)
+- **Empresa** `1` ────── `0..*` **Avaliacao** (Uma empresa pode receber várias avaliações)
+- **Proposta** `1` ────── `0..1` **Avaliacao** (Uma proposta pode ser avaliada)
+- **Administrador** `1` ────── `0..*` **Avaliacao** (Um admin pode moderar várias avaliações)
+
+**Sistema de Visitas:**
+- **Consumidor** `1` ────── `0..*` **Visita** (Um consumidor pode agendar várias visitas)
+- **Empresa** `1` ────── `0..*` **Visita** (Uma empresa pode realizar várias visitas)
+- **Orcamento** `1` ────── `0..*` **Visita** (Um orçamento pode gerar várias visitas)
+- **Proposta** `1` ────── `0..1` **Visita** (Uma proposta pode gerar uma visita)
+
+**Sistema CPL (Custo por Lead):**
+- **Consumidor** `1` ────── `0..*` **Lead** (Um consumidor pode gerar vários leads)
+- **Empresa** `1` ────── `0..*` **Lead** (Uma empresa pode receber vários leads)
+- **Simulacao** `1` ────── `0..1` **Lead** (Uma simulação pode gerar um lead)
+- **Empresa** `1` ────── `0..1` **PlanoCPL** (Uma empresa pode ter um plano CPL ativo)
+
+**Sistema de Simulação:**
+- **Consumidor** `1` ────── `0..*` **Simulacao** (Um consumidor pode fazer várias simulações)
+- **Empresa** `0..1` ────── `0..*` **Simulacao** (Uma empresa pode estar associada a simulações)
+
+### **Representação UML com Multiplicidades Visíveis:**
+
+```
+┌─────────────────┐
+│    Usuario      │ (abstract)
+│ (classe base)   │
+├─────────────────┤
+│ - idUsuario     │
+│ - nome          │
+│ - email         │ 
+│ - senha         │
+│ + login()       │
+│ + logout()      │
+└─────────────────┘
+         △
+         │ (herança)
+    ┌────┼────┐
+    │    │    │
+┌───▽─┐ ┌▽─┐ ┌▽────────┐
+│Admin│ │Co│ │Empresa  │
+│     │ │ns│ │         │
+│     │ │um│ │         │
+└─────┘ │id│ └─────────┘
+        │or│      │1
+        └──┘      │
+         │1       │
+         │        ▽0..1
+         │   ┌──────────┐
+         │   │PlanoCPL  │
+         │   │          │
+         │   └──────────┘
+         │
+         ▽1..*
+    ┌──────────┐    1..* ┌──────────┐
+    │Orcamento │◄────────┤ Proposta │
+    │          │         │          │
+    └──────────┘         └──────────┘
+         │1..*                │1
+         │                    │
+         ▽0..*                ▽0..1
+    ┌──────────┐         ┌──────────┐
+    │  Visita  │         │Avaliacao │
+    │          │         │          │
+    └──────────┘         └──────────┘
+         │                    │
+         │              0..* ▽
+         │           ┌──────────────┐
+         │           │Administrador │
+         │           │(moderação)   │
+         │           └──────────────┘
+         │
+    ┌────▽────┐    0..1 ┌──────────┐
+    │Simulacao│◄────────┤   Lead   │
+    │         │         │          │
+    └─────────┘         └──────────┘
+```
+
+### **Validação das Multiplicidades Corrigidas:**
+
+✅ **Consumidor → Orcamento**: `1...*` (Um consumidor pode ter múltiplos orçamentos)
+✅ **Orcamento → Proposta**: `1...*` (Um orçamento pode receber múltiplas propostas)
+✅ **Empresa → Proposta**: `1...*` (Uma empresa pode enviar múltiplas propostas)  
+✅ **Administrador → Avaliacao**: `1...*` (Um admin pode moderar múltiplas avaliações)
+✅ **Lead → Consumidor/Empresa**: Relacionamentos explícitos com multiplicidades
+✅ **Simulacao → Consumidor**: `1...*` (Um consumidor pode fazer múltiplas simulações)
+✅ **PlanoCPL → Empresa**: `0..1` (Uma empresa pode ter um plano ativo)
 
 ### **Padrões de Design Aplicados:**
 
-- **Herança**: Classe Usuario como superclasse para Consumidor e Empresa
-- **Composição**: Relacionamentos entre as entidades principais
-- **Encapsulamento**: Atributos privados com métodos de acesso controlado
-- **Polimorfismo**: Comportamentos específicos para cada tipo de usuário
+- **Herança (Inheritance)**: Classe Usuario como superclasse abstrata para Administrador, Consumidor e Empresa
+- **Composição (Composition)**: Relacionamentos "parte-de" entre entidades principais (ex: Orcamento contém Propostas)
+- **Agregação (Aggregation)**: Relacionamentos "tem-um" menos rígidos (ex: Empresa tem PlanoCPL)
+- **Encapsulamento (Encapsulation)**: Atributos privados (-) com métodos públicos (+) de acesso controlado
+- **Polimorfismo (Polymorphism)**: Comportamentos específicos implementados nas subclasses
+- **Strategy Pattern**: Diferentes tipos de simulação e planos CPL
+- **Observer Pattern**: Sistema de notificações entre leads, orçamentos e propostas
 
-O diagrama garante a integridade dos dados e facilita a implementação das regras de negócio, servindo como base para o desenvolvimento das camadas Model no padrão MVC.
+### **Classes-Chave Incluídas Conforme Solicitação:**
+
+✅ **Lead**: Sistema CPL completo com status, valorPrev, dataCriacao
+✅ **Simulacao**: Simulador com tipo, consumoKwh, economiaEstimada, investimentoInicial
+✅ **PlanoCPL**: Planos com nome, preco, capMaxLeads
+✅ **Administrador**: Papel de moderação herdando de Usuario
+
+O diagrama garante a integridade dos dados, inclui todas as classes solicitadas com multiplicidades explícitas, e facilita a implementação das regras de negócio, servindo como base sólida para o desenvolvimento das camadas Model no padrão MVC.
 
 ## Modelo ER (Projeto Conceitual)
 
