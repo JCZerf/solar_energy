@@ -288,6 +288,111 @@ CREATE TABLE VISITA (
 - **Relacionamentos**: N:1 com CONSUMIDOR e EMPRESA
 - **Status**: AGENDADA, CONFIRMADA, REALIZADA, CANCELADA
 
+#### **LEAD (Sistema CPL - Custo por Lead)**
+```sql
+CREATE TABLE LEAD (
+    idLead INT PRIMARY KEY IDENTITY(1,1),
+    consumidor_id INT NOT NULL,
+    empresa_id INT NOT NULL,
+    status VARCHAR(20) CHECK (status IN ('NOVO','CONTATO','FECHADO','DESCARTADO')) DEFAULT 'NOVO',
+    valorPrev DECIMAL(10,2),
+    dataCriacao DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (consumidor_id) REFERENCES CONSUMIDOR(idConsumidor),
+    FOREIGN KEY (empresa_id) REFERENCES EMPRESA(idEmpresa)
+);
+```
+- **Relacionamentos**: N:1 com CONSUMIDOR e EMPRESA
+- **Função**: Gerencia os leads gerados no sistema CPL
+- **Status**: NOVO, CONTATO, FECHADO, DESCARTADO
+
+#### **SIMULACAO (Simulador de Energia Solar)**
+```sql
+CREATE TABLE SIMULACAO (
+    idSimulacao INT PRIMARY KEY IDENTITY(1,1),
+    consumidor_id INT NOT NULL,
+    tipo VARCHAR(20) CHECK (tipo IN ('ALUGUEL','INSTALACAO')) NOT NULL,
+    consumoKwhMes DECIMAL(10,2) NOT NULL,
+    economiaEstimada DECIMAL(10,2),
+    investimentoInicial DECIMAL(10,2) NULL,
+    dataSimulacao DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (consumidor_id) REFERENCES CONSUMIDOR(idConsumidor)
+);
+```
+- **Relacionamento**: N:1 com CONSUMIDOR
+- **Função**: Armazena simulações de economia energética realizadas pelos consumidores
+- **Tipos**: ALUGUEL (energia solar por assinatura), INSTALACAO (compra do sistema)
+
+#### **PLANO_CPL (Planos de Aquisição de Leads)**
+```sql
+CREATE TABLE PLANO_CPL (
+    idPlano INT PRIMARY KEY IDENTITY(1,1),
+    empresa_id INT NOT NULL,
+    nome VARCHAR(80) NOT NULL,
+    preco DECIMAL(10,2) NOT NULL,
+    capMaxLeads INT NOT NULL,
+    dataContratacao DATETIME DEFAULT GETDATE(),
+    statusPlano VARCHAR(20) DEFAULT 'ATIVO' CHECK (statusPlano IN ('ATIVO','INATIVO','SUSPENSO')),
+    FOREIGN KEY (empresa_id) REFERENCES EMPRESA(idEmpresa)
+);
+```
+- **Relacionamento**: N:1 com EMPRESA
+- **Função**: Define os planos de aquisição de leads das empresas no sistema CPL
+- **Controle**: Capacidade máxima de leads por plano
+
+#### **LOG_AUDITORIA (Auditoria do Sistema)**
+```sql
+CREATE TABLE LOG_AUDITORIA (
+    idLog INT PRIMARY KEY IDENTITY(1,1),
+    tabela VARCHAR(50) NOT NULL,
+    operacao VARCHAR(10) NOT NULL,
+    registro_id INT NOT NULL,
+    dados_antigos TEXT,
+    dados_novos TEXT,
+    data_operacao DATETIME DEFAULT GETDATE(),
+    usuario VARCHAR(100) DEFAULT SUSER_NAME()
+);
+```
+- **Função**: Registra alterações críticas nas tabelas principais para auditoria
+- **Uso**: Rastreabilidade de mudanças em leads, avaliações e empresas
+
+### **Views para Consultas Otimizadas:**
+
+```sql
+-- View para dashboard de empresas com estatísticas
+CREATE VIEW vw_dashboard_empresa AS
+SELECT 
+    e.idEmpresa,
+    e.nomeFantasia,
+    e.cidade,
+    e.estado,
+    e.notaMedia,
+    COUNT(DISTINCT l.idLead) as totalLeads,
+    COUNT(DISTINCT CASE WHEN l.status = 'FECHADO' THEN l.idLead END) as leadsConvertidos,
+    COUNT(DISTINCT a.idAvaliacao) as totalAvaliacoes,
+    p.nome as planoAtual,
+    p.capMaxLeads as limiteLeads
+FROM EMPRESA e
+LEFT JOIN LEAD l ON e.idEmpresa = l.empresa_id
+LEFT JOIN AVALIACAO a ON e.idEmpresa = a.empresa_id
+LEFT JOIN PLANO_CPL p ON e.idEmpresa = p.empresa_id AND p.statusPlano = 'ATIVO'
+WHERE e.statusVerificacao = 1
+GROUP BY e.idEmpresa, e.nomeFantasia, e.cidade, e.estado, e.notaMedia, p.nome, p.capMaxLeads;
+
+-- View para relatório de leads por região
+CREATE VIEW vw_leads_por_regiao AS
+SELECT 
+    e.cidade,
+    e.estado,
+    COUNT(l.idLead) as totalLeads,
+    COUNT(CASE WHEN l.status = 'NOVO' THEN 1 END) as leadsNovos,
+    COUNT(CASE WHEN l.status = 'CONTATO' THEN 1 END) as leadsEmContato,
+    COUNT(CASE WHEN l.status = 'FECHADO' THEN 1 END) as leadsFechados,
+    AVG(l.valorPrev) as valorMedioLead
+FROM EMPRESA e
+INNER JOIN LEAD l ON e.idEmpresa = l.empresa_id
+GROUP BY e.cidade, e.estado;
+```
+
 ### **Constraints e Integridade Referencial:**
 
 - **Chaves Estrangeiras**: Todas as FKs implementadas com CASCADE apropriado
@@ -299,12 +404,24 @@ CREATE TABLE VISITA (
 ### **Índices de Performance:**
 
 ```sql
--- Índices para otimização de consultas
+-- Índices para otimização de consultas principais
 CREATE INDEX idx_usuario_email ON USUARIO(email);
 CREATE INDEX idx_empresa_cidade_estado ON EMPRESA(cidade, estado);
 CREATE INDEX idx_orcamento_data ON ORCAMENTO(dataSolicitacao);
 CREATE INDEX idx_avaliacao_empresa ON AVALIACAO(empresa_id);
 CREATE INDEX idx_visita_data ON VISITA(dataVisita);
+
+-- Índices para consultas críticas do sistema CPL
+CREATE INDEX idx_proposta_orcamento ON PROPOSTA(orcamento_id, dataEnvio);
+CREATE INDEX idx_lead_empresa_status ON LEAD(empresa_id, status);
+CREATE INDEX idx_lead_consumidor ON LEAD(consumidor_id, dataCriacao);
+CREATE INDEX idx_simulacao_consumidor ON SIMULACAO(consumidor_id, dataSimulacao);
+CREATE INDEX idx_plano_cpl_empresa ON PLANO_CPL(empresa_id, statusPlano);
+
+-- Índices compostos para relatórios e dashboards
+CREATE INDEX idx_empresa_verificacao_cidade ON EMPRESA(statusVerificacao, cidade, estado);
+CREATE INDEX idx_orcamento_empresa_data ON ORCAMENTO(empresa_id, dataSolicitacao);
+CREATE INDEX idx_avaliacao_empresa_nota ON AVALIACAO(empresa_id, nota, dataAvaliacao);
 ```
 
 ### **Triggers para Regras de Negócio:**
@@ -323,6 +440,54 @@ BEGIN
     )
     WHERE idEmpresa IN (SELECT DISTINCT empresa_id FROM inserted)
        OR idEmpresa IN (SELECT DISTINCT empresa_id FROM deleted);
+END;
+
+-- Trigger para controle de capacidade máxima de leads por plano
+CREATE TRIGGER trg_verificar_limite_leads
+ON LEAD AFTER INSERT
+AS
+BEGIN
+    DECLARE @empresa_id INT, @leads_atual INT, @limite_max INT;
+    
+    SELECT @empresa_id = empresa_id FROM inserted;
+    
+    -- Verifica quantos leads ativos a empresa já possui
+    SELECT @leads_atual = COUNT(*) 
+    FROM LEAD 
+    WHERE empresa_id = @empresa_id AND status IN ('NOVO', 'CONTATO');
+    
+    -- Busca o limite máximo do plano atual
+    SELECT @limite_max = capMaxLeads 
+    FROM PLANO_CPL 
+    WHERE empresa_id = @empresa_id AND statusPlano = 'ATIVO';
+    
+    -- Se exceder o limite, altera status do lead para 'DESCARTADO'
+    IF @leads_atual > @limite_max
+    BEGIN
+        UPDATE LEAD 
+        SET status = 'DESCARTADO' 
+        WHERE idLead IN (SELECT idLead FROM inserted);
+        
+        RAISERROR('Limite de leads excedido para o plano atual da empresa', 16, 1);
+    END
+END;
+
+-- Trigger para auditoria de mudanças de status em leads
+CREATE TRIGGER trg_auditoria_lead_status
+ON LEAD AFTER UPDATE
+AS
+BEGIN
+    IF UPDATE(status)
+    BEGIN
+        INSERT INTO LOG_AUDITORIA (tabela, operacao, registro_id, dados_antigos, dados_novos, data_operacao, usuario)
+        SELECT 'LEAD', 'UPDATE', i.idLead, 
+               CONCAT('Status: ', d.status), 
+               CONCAT('Status: ', i.status),
+               GETDATE(), SUSER_NAME()
+        FROM inserted i
+        INNER JOIN deleted d ON i.idLead = d.idLead
+        WHERE i.status != d.status;
+    END
 END;
 ```
 
