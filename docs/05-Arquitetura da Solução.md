@@ -332,14 +332,6 @@ Usuario (abstract)
 - **Strategy Pattern**: Diferentes tipos de simulação e planos CPL
 - **Observer Pattern**: Sistema de notificações entre leads, orçamentos e propostas
 
-### **Classes-Chave Incluídas Conforme Solicitação:**
-
-✅ **Lead**: Sistema CPL completo com status, valorPrev, dataCriacao
-✅ **Simulacao**: Simulador com tipo, consumoKwh, economiaEstimada, investimentoInicial
-✅ **PlanoCPL**: Planos com nome, preco, capMaxLeads
-✅ **Administrador**: Papel de moderação herdando de Usuario
-
-O diagrama garante a integridade dos dados, inclui todas as classes solicitadas com multiplicidades explícitas, e facilita a implementação das regras de negócio, servindo como base sólida para o desenvolvimento das camadas Model no padrão MVC.
 
 ## Modelo ER (Projeto Conceitual)
 
@@ -478,16 +470,6 @@ O Modelo Entidade-Relacionamento (ER) representa a estrutura conceitual do banco
 - **Escalabilidade**: Estrutura permite crescimento da base de dados
 - **Flexibilidade**: Suporta diferentes tipos de usuário, serviços e fluxos de processo
 - **Sistema CPL**: Integração completa do sistema de Custo por Lead com controle de capacidade
-
-### **Validações do Modelo:**
-
-✅ **Entidades Obrigatórias**: ORCAMENTO, PROPOSTA, ADMINISTRADOR incluídas
-✅ **Cardinalidades Corretas**: Fluxo Consumidor → Orcamento → Proposta → Visita/Avaliação
-✅ **Vínculo Simulação-Empresa**: Simulações podem gerar leads direcionados
-✅ **Sistema de Moderação**: Administradores podem moderar avaliações
-✅ **Rastreabilidade Completa**: Todos os relacionamentos necessários mapeados
-
-O diagrama de classes, o modelo entidade-relacionamento e o projeto físico do banco foram desenvolvidos de forma sequencial e integrada, garantindo coerência total entre as camadas conceitual, lógica e física do sistema.
 
 ## Projeto da Base de Dados
 
