@@ -13,23 +13,23 @@ Cada ator interage com telas específicas, mas dentro de uma identidade visual u
 
 A confecção do diagrama foi feito usando o Canva.
 
-![User Flow Configuracoes](img/UserFlowConfig1.png)
+![User Flow Configuracoes](img/UserFlowConfig2.png)
 
 Descrição: Diagrama mostrando o uso das configurações, como ativar notificações, aplicar modo escuro e alterar senha. Swinlanes aplicadas para usuário e sistema.
 
-![User Flow Login](img/UserFlowCadastros1.png)
+![User Flow Login](img/UserFlowCadastros2.png)
 
 Descrição: Diagrama mostrando como realizar o login ou cadastro, podendo selecionar entre empresa e cliente, também com swinlanes para usuário e sistema.
 
-![Cadastro](img/UserFlowCEP1.png)
+![Cadastro](img/UserFlowCEP2.png)
 
 Descrição: Diagrama mostrando como encontrar empresas que atuam na sua região pesquisando pelo seu CEP. Também com swinlanes para usuário e sistema.
 
-![Buscar Empresas](img/UserFlowAvaliacao1.png)
+![Buscar Empresas](img/UserFlowAvaliacao2.png)
 
 Descrição: Diagrama mostrando a solicitação de orçamento do cliente para empresas. Utilizando swinlanes para usuário, empresa e sistema.
 
-![Administrador](img/UserFlowADMAvaliacao1.png)
+![Administrador](img/UserFlowADMAvaliacao2.png)
 
 Descrição: Diagrama mostrando como administrador pode aprovar ou rejeitar avaliações. Utilizando swinlanes para administrador e sistema.
 
@@ -37,7 +37,7 @@ Descrição: Diagrama mostrando como administrador pode aprovar ou rejeitar aval
 
 Descrição: Diagrama mostrando como administrador aprova ou recusa cadastros de empresas baseado nos documentos enviados. Utilizando swinlanes para administrador e sistema.
 
-![Administrador](img/UserFlowSimulador1.png)
+![Administrador](img/UserFlowSimulador2.png)
 
 Descrição: Diagrama mostrando como o usuário pode simular o tempo estimado para retorno de ivestimento. Utilizando swinlanes para usuário e sistema.
 
