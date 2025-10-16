@@ -244,11 +244,6 @@ Os wireframes foram desenvolvidos utilizando o Figma, seguindo os princípios de
 **Requisitos Funcionais Atendidos:**
 - RF-014: A aplicação deve permitir a geração de relatório mensal da empresa, exibindo a quantidade de leads recebidos, leads convertidos e taxa de conversão
 
-## Protótipo Interativo
-
-O protótipo interativo foi desenvolvido no Figma, permitindo navegação entre as telas e simulação da experiência do usuário. O protótipo inclui:
-
-
 ### Tela 13 - Simulador
 
 <img width="1032" height="693" alt="tela de simulador" src="https://github.com/user-attachments/assets/12313252-1833-4077-94ed-ad07a4fddd4d" />
@@ -279,6 +274,11 @@ Descrição - Administração de Avaliações e Verificação de Documentos
 RF-009: A aplicação deve permitir que administradores moderem avaliações e verifiquem documentos das empresas.
 
 RF-016: A aplicação deve permitir que o administrador gerencie planos CPL e usuários, podendo criar, editar, suspender e excluir.
+
+## Protótipo Interativo
+
+O protótipo interativo foi desenvolvido no Figma, permitindo navegação entre as telas e simulação da experiência do usuário. O protótipo inclui:
+
 
 - **Fluxo de Login/Cadastro:** Demonstra o processo de autenticação
 - **Simulação de Economia:** Permite testar o calculador
