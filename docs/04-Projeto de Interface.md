@@ -33,7 +33,7 @@ Descrição: Diagrama mostrando a solicitação de orçamento do cliente para em
 
 Descrição: Diagrama mostrando como administrador pode aprovar ou rejeitar avaliações. Utilizando swinlanes para administrador e sistema.
 
-![Administrador](img/UserFlowADM1.png)
+![Administrador](img/UserFlowADM2.png)
 
 Descrição: Diagrama mostrando como administrador aprova ou recusa cadastros de empresas baseado nos documentos enviados. Utilizando swinlanes para administrador e sistema.
 
