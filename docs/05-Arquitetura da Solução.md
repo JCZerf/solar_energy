@@ -167,7 +167,7 @@ O diagrama de classes, o modelo entidade-relacionamento e o projeto físico do b
 
 ## Projeto da Base de Dados
 
-<img width="1640" height="1142" alt="Blank ERD (1)" src="https://github.com/user-attachments/assets/66aea78c-6530-46c4-aa39-92db8cafa3aa" />
+![Blank ERD](https://github.com/user-attachments/assets/1b05a490-23c1-4f24-b336-01c704d6f076)
 
 O projeto da base de dados representa a implementação física do modelo conceitual, traduzindo as entidades e relacionamentos do Modelo ER para tabelas SQL Server com suas respectivas colunas, tipos de dados, chaves primárias e estrangeiras. A estrutura foi otimizada para performance e integridade referencial.
 
