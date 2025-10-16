@@ -248,6 +248,38 @@ Os wireframes foram desenvolvidos utilizando o Figma, seguindo os princípios de
 
 O protótipo interativo foi desenvolvido no Figma, permitindo navegação entre as telas e simulação da experiência do usuário. O protótipo inclui:
 
+
+### Tela 13 - Simulador
+
+<img width="1032" height="693" alt="tela de simulador" src="https://github.com/user-attachments/assets/12313252-1833-4077-94ed-ad07a4fddd4d" />
+
+Descrição - Painel de simulaçao de gasto e retorno de investimento.
+
+-Simluador de Instalação
+-Simulador de Aluguel
+-Gráficos de Economia
+-Indicadores Financeiros
+
+**Requisitos Funcionais Atendidos:**
+RF-013: A aplicação deve permitir a simulação de economia financeira em diferentes horizontes de tempo, considerando valores de consumo, investimento e modalidade (instalação ou aluguel).
+
+RF-015: O sistema deve exibir gráficos comparativos e resultados atualizados em tempo real conforme a alteração dos parâmetros de entrada.
+
+### Tela 14 - Admin
+
+<img width="1033" height="690" alt="Tela Admin" src="https://github.com/user-attachments/assets/d45082bc-6455-44b7-b658-50a29002c16b" />
+
+Descrição - Administração de Avaliações e Verificação de Documentos
+
+-Moderação de avaliações
+-Validação de documentos
+-Monitoramento
+
+**Requisitos Funcionais Atendidos:**
+RF-009: A aplicação deve permitir que administradores moderem avaliações e verifiquem documentos das empresas.
+
+RF-016: A aplicação deve permitir que o administrador gerencie planos CPL e usuários, podendo criar, editar, suspender e excluir.
+
 - **Fluxo de Login/Cadastro:** Demonstra o processo de autenticação
 - **Simulação de Economia:** Permite testar o calculador
 - **Navegação Principal:** Mostra transições entre telas
