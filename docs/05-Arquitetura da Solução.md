@@ -46,7 +46,7 @@ O diagrama representa a estrutura orientada a objetos do sistema Solar Energy, i
 - **Função**: Empresas parceiras que oferecem serviços de energia solar
 
 **PlanoCPL**
-- **Atributos**: idPlano, nome, preco, capacidadeMaximaLeads, descricao
+- **Atributos**: idPlano, nome, preco, capacidadeMaximaLeads
 - **Métodos**: verificarDisponibilidade(), atualizarPlano()
 - **Função**: Define os planos de aquisição de leads para as empresas
 
@@ -56,7 +56,7 @@ O diagrama representa a estrutura orientada a objetos do sistema Solar Energy, i
 - **Função**: Representa os leads gerados no sistema CPL, conectando consumidores e empresas
 
 **Simulacao**
-- **Atributos**: idSimulacao, tipoSistema, consumoKwh, economiaEstimada, investimentoInicial, dataSimulacao
+- **Atributos**: idSimulacao, tipoSistema, consumoKwh, economiaEstimada, investimentoInicial
 - **Métodos**: gerarSimulacao(), compararResultados()
 - **Função**: Simulador de economia e investimento em energia solar para consumidores
 
