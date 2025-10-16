@@ -322,16 +322,6 @@ Usuario (abstract)
     └─────────┘         └──────────┘
 ```
 
-### **Validação das Multiplicidades Corrigidas:**
-
-✅ **Consumidor → Orcamento**: `1...*` (Um consumidor pode ter múltiplos orçamentos)
-✅ **Orcamento → Proposta**: `1...*` (Um orçamento pode receber múltiplas propostas)
-✅ **Empresa → Proposta**: `1...*` (Uma empresa pode enviar múltiplas propostas)  
-✅ **Administrador → Avaliacao**: `1...*` (Um admin pode moderar múltiplas avaliações)
-✅ **Lead → Consumidor/Empresa**: Relacionamentos explícitos com multiplicidades
-✅ **Simulacao → Consumidor**: `1...*` (Um consumidor pode fazer múltiplas simulações)
-✅ **PlanoCPL → Empresa**: `0..1` (Uma empresa pode ter um plano ativo)
-
 ### **Padrões de Design Aplicados:**
 
 - **Herança (Inheritance)**: Classe Usuario como superclasse abstrata para Administrador, Consumidor e Empresa
@@ -477,7 +467,7 @@ O Modelo Entidade-Relacionamento (ER) representa a estrutura conceitual do banco
 3. **LEADS** são distribuídos conforme capacidade do **PLANO_CPL**
 
 
-### **Características do Modelo Corrigido:**
+### **Características do Modelo:**
 
 - **Completude**: Todas as entidades dos casos de uso estão representadas (ORCAMENTO, PROPOSTA, ADMINISTRADOR, MODERACAO)
 - **Fluxo de Processo**: Cardinalidades refletem corretamente o fluxo Consumidor → Orçamento → Proposta → Visita/Avaliação
