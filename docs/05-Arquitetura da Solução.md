@@ -104,7 +104,7 @@ O diagrama garante a integridade dos dados e facilita a implementação das regr
 
 ## Modelo ER (Projeto Conceitual)
 
-![Modelo ER](img/ER%20FINAL.png)
+![Modelo ER](img/ERFINAL1.png)
 
 O Modelo Entidade-Relacionamento (ER) representa a estrutura conceitual do banco de dados da plataforma Solar Energy, ilustrando as entidades principais, seus atributos e os relacionamentos entre elas. O modelo foi desenvolvido seguindo as melhores práticas de modelagem de dados e está alinhado com o diagrama de classes.
 
