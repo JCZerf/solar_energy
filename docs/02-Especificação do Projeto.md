@@ -89,7 +89,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RNF-013  | Mensagens de erro no Login devem ser genéricas (anti-enumeração) e com tempo de resposta similar para credenciais válidas/ inválidas.      | ALTA     |
 |RNF-014  | Política de senha: mínimo 8 caracteres, contendo maiúscula, minúscula, dígito e caractere especial.    | ALTA     |
 |RNF-015  | Mensagens e validações devem ser padronizadas e localizadas (pt-BR), sem expor detalhes sensíveis.  | MEDIA     |
-|RNF-016  | Observabilidade: registrar logs estruturados de login (sucesso/falha), criação de conta, bloqueios e validações; métricas e correlação; sem dados sensíveis.  | MEDIA     |
+|RNF-016  | Registrar logs estruturados de login (sucesso/falha), criação de conta, bloqueios e validações; métricas e correlação; sem dados sensíveis.  | MEDIA     |
 
 
 ## Restrições
