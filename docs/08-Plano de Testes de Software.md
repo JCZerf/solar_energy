@@ -4,21 +4,11 @@
 
 | ID do teste | Requisito associado | Objetivo do teste | Passos | Critérios de êxito |
 |-------------|---------------------|------------------|--------|---------------------|
-| CT-001 | RF-001 | Validar busca por localização (lista e mapa) | 1) Acessar Home 2) Informar CEP válido e raio 3) Clicar 'Buscar' 4) Alternar lista/mapa | Lista de empresas com distância; marcadores no mapa; paginação/ordenação sem erros |
-| CT-002 | RF-002 | Validar retorno sem resultados | 1) Buscar por CEP sem cobertura | Mensagem clara de 'Sem empresas na região' e sugestão de ampliar raio |
-| CT-003 | RF-003 | Validar perfil detalhado da empresa | 1) Abrir perfil pela busca | Descrição, serviços, contatos e área de atendimento visíveis e consistentes |
-| CT-004 | RF-004 | Validar exibição de avaliações | 1) Abrir aba 'Avaliações' | Média calculada, comentários paginados; filtros funcionam |
-| CT-005 | RF-005 | Validar resposta da empresa à solicitação | 1) Logar como empresa 2) Abrir solicitações 3) Enviar proposta | Proposta registrada; cliente notificado; status atualizado |
-| CT-006 | RF-006 | Validar comparação de orçamentos | 1) Selecionar 2+ propostas 2) Abrir 'Comparar' | Tabela com preço/prazo/garantia; destaque melhor opção |
-| CT-007 | RF-007 | Validar agendamento de visita | 1) Escolher data/horário disponível 2) Confirmar | Visita criada; conflito de agenda impedido |
-| CT-008 | RF-008 | Validar simulador ROI (aluguel x instalação) | 1) Informar consumo/tarifa/investimento 2) Calcular | Mostra economia e tempo de retorno; gráfico gerado; valida entradas |
-| CT-009 | RF-009 | Validar atualização de perfil e área | 1) Editar perfil 2) Desenhar/editar área no mapa 3) Salvar | Dados visíveis; versão auditável; mapa atualizado |
-| CT-010 | RF-010 | Validar cadastro de empresa | 1) Preencher formulário e enviar documentos 2) Salvar | Validações OK; empresa criada com status 'Em verificação' |
-| CT-011 | RF-011 | Validar recuperação de senha (cliente) | 1) Solicitar reset 2) Abrir link 3) Redefinir senha | Token single-use; expiração válida; login com nova senha |
-| CT-012 | RF-012 | Validar notificações de status | 1) Alterar status de solicitações 2) Revisar preferências de notificação | Notificações enviadas segundo opt-in; histórico de envios |
-| CT-013 | RF-013 | Validar opt-in/out de notificações | 1) Alterar preferências 2) Disparar evento | Sistema respeita preferências; logs registrados |
-| CT-014 | RF-014 | Validar relatório mensal de desempenho | 1) Selecionar mês 2) Abrir relatório | KPIs corretos (leads, convertidos, taxa); exportação se existir |
-| CT-015 | RF-015 | Validar gerenciamento de leads (CPL) | 1) Criar lead 2) Atribuir a empresa 3) Alterar status | Lead visível no painel; permissões respeitadas |
-| CT-016 | RF-016 | Validar gerenciamento de planos e usuários | 1) Criar plano 2) Suspender e restaurar usuário | Regras aplicadas; notificações disparadas |
-| CT-017 | RF-018 | Validar envio de proposta detalhada | 1) Preencher formulário completo (anexos?) 2) Enviar | Proposta salva; anexos validados; cliente pode visualizar/baixar |
-| CT-018 | RF-019 | Validar comparação com dados inválidos | 1) Incluir proposta com valor negativo 2) Tentar comparar | Erro validado; comparação não é executada |
+| CT-001 | RNF-016 | Acessar URL protegida sem login (proteção de rotas) | 1) Abrir uma URL de área logada estando deslogado 2) Pressionar Enter | Redireciona para Login; após autenticar retorna à URL; nada sensível aparece deslogado |
+| CT-002 | RNF-016 | Cadastro de CONSUMIDOR com dados válidos | 1) Criar Conta > CONSUMIDOR 2) Preencher obrigatórios 3) Aceitar termos 4) 'Criar Conta' | Conta criada; mensagem/redirect; registro no BD com status inicial correto |
+| CT-003 | RNF-015 e 016| Cadastro com e-mail já existente | 1) Criar Conta > CONSUMIDOR 2) Usar e-mail já cadastrado | Erro 'e-mail já em uso'; |
+| CT-004 | RNF-016 | Cadastro de EMPRESA com dados válidos | 1) Criar Conta > EMPRESA 2) Preencher Responsável, Razão Social, CNPJ, IE, contatos, senha | Empresa criada;  |
+| CT-005 | RNF-015 E 016 | Validação de e-mail e CNPJ incorretos (empresa) | 1) Criar Conta > EMPRESA 2) Informar e-mail fora do padrão e CNPJ inválido | Envio bloqueado; mensagens por campo; nada persistido |
+| CT-006 | RNF-013 | Mensagens de validação/erro no Login | 1) Digitar e-mail válido e senha incorreta 2) Clicar 'Entrar' | Não autentica; mensagem genérica; permanece na tela de login; tentativa registrada |
+| CT-007 | RNF-004 | Política de senha — rejeitar senha fraca | 1) Em Criar Conta informar senha fora da política | Bloqueia envio; exibe critérios; nenhum usuário/empresa criado |
+| CT-008 | RNF-016 | Login com credenciais válidas | 1) Acessar Login 2) Informar e-mail e senha válidos | Autentica; redireciona ao dashboard; sessão/cookie criado |
