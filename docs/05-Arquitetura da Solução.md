@@ -889,4 +889,4 @@ JSON Response → JavaScript → Renderização na tela
 
 ## Hospedagem
 
-*Em desenvolvimento*
+* URL da aplicação: [Solar Energy](https://solarenergy-byf3gvdndpetcec0.canadacentral-01.azurewebsites.net)
