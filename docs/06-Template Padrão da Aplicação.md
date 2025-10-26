@@ -4,18 +4,18 @@ O site é desenvolvido em ASP.NET Core MVC (C#) com Razor Views, usando HTML, CS
 
 # Iconografia — Solar Energy
 
-*Início / Dashboard – fa-solid fa-gauge-high
-*Busca de Empresas – fa-solid fa-building (alt: fa-magnifying-glass-location)
-*Comparador – fa-solid fa-scale-balanced
-*Calculadora – fa-solid fa-calculator
-*Simulação – fa-solid fa-sliders (alt: fa-wand-magic-sparkles)
-*Propostas (Quotes) – fa-solid fa-file-signature
-*Leads – fa-solid fa-bullseye (alt: fa-user-plus)
-*Clientes – fa-solid fa-users
-*Avaliações / Moderação – fa-solid fa-star-half-stroke (alt: fa-clipboard-check)
-*Relatórios – fa-solid fa-chart-line
-*Painel da Empresa (CompanyPanel) – fa-solid fa-briefcase (alt: fa-solar-panel, fa-sun)
-*Perfil do Usuário – fa-solid fa-user
+* Início / Dashboard – fa-solid fa-gauge-high
+* Busca de Empresas – fa-solid fa-building (alt: fa-magnifying-glass-location)
+* Comparador – fa-solid fa-scale-balanced
+* Calculadora – fa-solid fa-calculator
+* Simulação – fa-solid fa-sliders (alt: fa-wand-magic-sparkles)
+* Propostas (Quotes) – fa-solid fa-file-signature
+* Leads – fa-solid fa-bullseye (alt: fa-user-plus)
+* Clientes – fa-solid fa-users
+* Avaliações / Moderação – fa-solid fa-star-half-stroke (alt: fa-clipboard-check)
+* Relatórios – fa-solid fa-chart-line
+* Painel da Empresa (CompanyPanel) – fa-solid fa-briefcase (alt: fa-solar-panel, fa-sun)
+* Perfil do Usuário – fa-solid fa-user
 * Configurações – fa-solid fa-gear
 * Admin Dashboard – fa-solid fa-sitemap
 * Contato/FAQ – fa-solid fa-circle-question
