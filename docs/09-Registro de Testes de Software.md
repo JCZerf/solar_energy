@@ -4,14 +4,23 @@
 
 Para cada caso de teste definido no Plano de Testes de Software, realize o registro das evidências dos testes feitos na aplicação pela equipe, que comprovem que o critério de êxito foi alcançado (ou não!!!). Para isso, utilize uma ferramenta de captura de tela que mostre cada um dos casos de teste definidos (obs.: cada caso de teste deverá possuir um vídeo do tipo _screencast_ para caracterizar uma evidência do referido caso).
 
-| **Caso de Teste** 	| **Cadastrar consumidor** 	|
+| **Caso de Teste** 	| **CT01 - Acessar URL protegida sem login** 	|
 |:---:	|:---:	|
-|	Requisito Associado 	| RF-016 -A aplicação deve permitir o cadastro de consumidor, com validação dos campos obrigatórios (nome, e-mail, CPF, telefone e senha) e criação do registro no banco. |
-|Registro de evidência | www.teste.com.br/drive/ct-01 |
+|	Requisito Associado 	| RF-016 - O sistema deve redirecionar o usuário não autenticado para a página de login ao acessar rotas protegidas |
+|Registro de evidência | 
 
-| **Caso de Teste** 	| **CT02 – Realizar login** 	|
+https://github.com/user-attachments/assets/1f11d157-564a-4d17-9861-58bb7aff670c
+
+ |
+
+| **Caso de Teste** 	| **CT02 – Cadastro de CONSUMIDOR com dados válidos** |
 |:---:	|:---:	|
-|	Requisito Associado 	| RF-00Y - A aplicação deve permitir que um usuário previamente cadastrado faça login |
+|	Requisito Associado 	| RF-016 - A aplicação deve permitir o cadastro de consumidor, com validação dos campos obrigatórios |
+|Registro de evidência | www.teste.com.br/drive/ct-02 |
+
+| **Caso de Teste** 	| **CT03 – Cadastro com e-mail já existente** |
+|:---:	|:---:	|
+|	Requisito Associado 	| RF- 015 e 016 - O sistema deve bloquear o cadastro quando o e-mail já existir, exibindo mensagem adequada e sem criar duplicidade no banco. |
 |Registro de evidência | www.teste.com.br/drive/ct-02 |
 
 ## Relatório de testes de software
