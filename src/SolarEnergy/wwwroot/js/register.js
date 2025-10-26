@@ -341,16 +341,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    if (registerForm) {
-        registerForm.addEventListener('submit', function() {
-            const submitButton = this.querySelector('button[type="submit"]');
-            if (submitButton) {
-                submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Criando sua conta...';
-                submitButton.disabled = true;
-                submitButton.classList.add('btn-loading');
-            }
-        });
-    }
+    //if (registerForm) {
+    //    registerForm.addEventListener('submit', function() {
+    //        const submitButton = this.querySelector('button[type="submit"]');
+    //        if (submitButton) {
+    //            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Criando sua conta...';
+    //            submitButton.disabled = true;
+    //            submitButton.classList.add('btn-loading');
+    //        }
+    //    });
+    //}
 
     const trackableFields = document.querySelectorAll('[data-required-client], [data-required-company], input[required]');
     trackableFields.forEach(field => {

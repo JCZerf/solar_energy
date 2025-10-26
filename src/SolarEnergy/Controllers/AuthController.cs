@@ -142,7 +142,6 @@ namespace SolarEnergy.Controllers
                 }
 
                 model.Phone = model.CompanyPhone;
-                // Clear CPF if filled by mistake
                 model.CPF = null;
             }
             else
@@ -153,7 +152,6 @@ namespace SolarEnergy.Controllers
                     return View(model);
                 }
 
-                // Check if CPF already exists
                 var existingUserWithCPF = await _userManager.Users
                     .FirstOrDefaultAsync(u => u.CPF == model.CPF);
                 if (existingUserWithCPF != null)
@@ -162,7 +160,6 @@ namespace SolarEnergy.Controllers
                     return View(model);
                 }
 
-                // Clear CNPJ if filled by mistake
                 model.CNPJ = null;
                 model.CompanyLegalName = null;
                 model.CompanyTradeName = null;
@@ -202,7 +199,6 @@ namespace SolarEnergy.Controllers
             {
                 _logger.LogInformation("User {Email} created successfully.", model.Email);
                 
-                // Add role based on user type
                 string roleName = model.UserType switch
                 {
                     UserType.Company => "Company",
@@ -210,20 +206,17 @@ namespace SolarEnergy.Controllers
                     _ => "Client"
                 };
 
-                // Check if role exists before adding
                 if (await _roleManager.RoleExistsAsync(roleName))
                 {
                     await _userManager.AddToRoleAsync(user, roleName);
                 }
 
-                // Show success message
                 TempData["SuccessMessage"] = "Conta criada com sucesso! Bem-vindo à Solar Energy.";
                 
                 await _signInManager.SignInAsync(user, isPersistent: false);
                 return RedirectToAction("Index", "Home");
             }
 
-            // Translate Identity errors to more friendly messages
             foreach (var error in result.Errors)
             {
                 string friendlyMessage = error.Code switch
