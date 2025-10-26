@@ -38,3 +38,21 @@ O site é desenvolvido em ASP.NET Core MVC (C#) com Razor Views, usando HTML, CS
 * Ativo – fa-solid fa-toggle-on
 * Encerrado – fa-solid fa-lock
 
+# TELAS
+
+* LANDING PAGE
+• Cores: #2563EB, #EA6D13, #FFCC00, #4DA3FF, #121212, #1e1e1e, #2a2a2a
+• Backgrounds: #0d1b2a, #1b263b, gradiente hero, sobreposições com rgba(37,99,235,.1)
+• Font-family: Segoe UI, Arial, sans-serif
+• Font-size: 0.9rem, 1rem, 1.2rem, 1.5rem, 1.8rem, 2.2rem, 2.5rem
+   Seções
+•	Hero: proposta de valor “Economize com Energia Solar” + CTA “Simular economia”.
+•	Como funciona: aluguel vs instalação (cards comparativos).
+•	Comparador: tabela resumida (CPL/CPV/CPA quando aplicável).
+•	Calculadora: entrada consumo (kWh), tarifa média, resultado estimado.
+•	Empresas parceiras: grid com selo verificado.
+•	Depoimentos & Perguntas: prova social + FAQ.
+•	CTA final: “Solicitar orçamento”.
+
+
+
