@@ -103,7 +103,7 @@ O site é desenvolvido em ASP.NET Core MVC (C#) com Razor Views, usando HTML, CS
   <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/958bcecb-8fd3-4783-a8c8-10096a6f5491" />
 
 
-* SIMULADOR DE ECONOMIA
+# SIMULADOR DE ECONOMIA
 
 * Cores: #F5F5F5 (fundo), #FFFFFF (painéis), #121212 (texto), #666 (secundário), #2563EB (botões/inputs), gráfico e destaques em #EA6D13, #FFCC00 (marcadores/realces)
 * Font-family: Poppins, sans-serif
@@ -127,7 +127,7 @@ O site é desenvolvido em ASP.NET Core MVC (C#) com Razor Views, usando HTML, CS
 
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/9274cabf-db06-4308-83ef-6bfbcaaecc6b" />
 
-* PAINEL DE EMPRESA 
+# PAINEL DE EMPRESA 
 
 * Cores: #F5F5F5 (fundo), #FFFFFF (widgets), #121212 e #666 (textos), gráficos com azul #2563EB e laranja #EA6D13, realces #FFCC00, #28A745, bordas #E5E7EB
 * Font-family: Poppins, sans-serif
