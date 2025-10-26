@@ -9,39 +9,6 @@ A interação do usuário na plataforma ocorre por meio de uma navegação simpl
 
 Cada ator interage com telas específicas, mas dentro de uma identidade visual unificada e responsiva.
 
-## Diagrama de Fluxo
-
-A confecção do diagrama foi feito usando o Canva.
-
-![User Flow Configuracoes](img/UserFlowConfig2.png)
-
-Descrição: Diagrama mostrando o uso das configurações, como ativar notificações, aplicar modo escuro e alterar senha. Swinlanes aplicadas para usuário e sistema.
-
-![User Flow Login](img/UserFlowCadastros2.png)
-
-Descrição: Diagrama mostrando como realizar o login ou cadastro, podendo selecionar entre empresa e cliente, também com swinlanes para usuário e sistema.
-
-![Cadastro](img/UserFlowCEP2.png)
-
-Descrição: Diagrama mostrando como encontrar empresas que atuam na sua região pesquisando pelo seu CEP. Também com swinlanes para usuário e sistema.
-
-![Buscar Empresas](img/UserFlowAvaliacao2.png)
-
-Descrição: Diagrama mostrando a solicitação de orçamento do cliente para empresas. Utilizando swinlanes para usuário, empresa e sistema.
-
-![Administrador](img/UserFlowADMAvaliacao2.png)
-
-Descrição: Diagrama mostrando como administrador pode aprovar ou rejeitar avaliações. Utilizando swinlanes para administrador e sistema.
-
-![Administrador](img/UserFlowADM2.png)
-
-Descrição: Diagrama mostrando como administrador aprova ou recusa cadastros de empresas baseado nos documentos enviados. Utilizando swinlanes para administrador e sistema.
-
-![Administrador](img/UserFlowSimulador2.png)
-
-Descrição: Diagrama mostrando como o usuário pode simular o tempo estimado para retorno de ivestimento. Utilizando swinlanes para usuário e sistema.
-
-
 ## Wireframes
 
 Os wireframes foram desenvolvidos utilizando o Figma, seguindo os princípios de usabilidade e experiência do usuário. O protótipo completo apresenta 12 telas principais que cobrem todos os fluxos de navegação e funcionalidades do sistema. Cada tela foi projetada para atender requisitos específicos, proporcionando uma experiência intuitiva para diferentes perfis de usuários.
