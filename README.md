@@ -26,13 +26,12 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: https://seu-dominio.com/caminho
-* Status: online / instável / em manutenção (atualize conforme o caso)
-* Ambiente: produção / homologação
+* URL da aplicação: [https://seu-dominio.com/caminho](https://solarenergy-byf3gvdndpetcec0.canadacentral-01.azurewebsites.net)
+* Status: online
+* Ambiente: homologação
 
-**Usuário(s) de teste (se houver):**
-* Login: usuario_teste
-* Senha: senha_teste
+* Login: teste@teste.com
+* Senha: Solar2610
 
 # Documentação
 
