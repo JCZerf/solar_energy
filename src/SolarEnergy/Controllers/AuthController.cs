@@ -86,7 +86,7 @@ namespace SolarEnergy.Controllers
                 return View(model);
             }
 
-            // Custom validation based on user type
+         
             if (model.UserType == UserType.Company)
             {
                 if (string.IsNullOrEmpty(model.CNPJ))
@@ -95,7 +95,7 @@ namespace SolarEnergy.Controllers
                     return View(model);
                 }
 
-                // Check if CNPJ already exists
+               
                 var existingUserWithCNPJ = await _userManager.Users
                     .FirstOrDefaultAsync(u => u.CNPJ == model.CNPJ);
                 if (existingUserWithCNPJ != null)
