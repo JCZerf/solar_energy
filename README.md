@@ -26,7 +26,7 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: [Solar Energy](https://solarenergy-byf3gvdndpetcec0.canadacentral-01.azurewebsites.net)
+* URL da aplicação: [Solar Energy](http://20.220.170.200/)
 * Status: online
 * Ambiente: homologação
 
