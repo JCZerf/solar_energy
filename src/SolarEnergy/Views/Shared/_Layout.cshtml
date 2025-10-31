@@ -13,8 +13,10 @@
 @{
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString() ?? string.Empty;
     var currentController = ViewContext.RouteData.Values["Controller"]?.ToString() ?? string.Empty;
-    var platformActions = new[] { "Leads", "AdminDashboard", "Simulation", "Evaluations", "Quotes", "CompanyPanel", "UserDashboard" };
-    var isPlatformActive = System.Array.IndexOf(platformActions, currentAction) >= 0;
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var isCompany = User.IsInRole("Company");
+    var isAdmin = User.IsInRole("Administrator");
+    var isClient = User.IsInRole("Client");
 }
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-solar-blue shadow-sm">
@@ -27,60 +29,90 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav me-auto">
+                    <ul class="navbar-nav me-auto align-items-lg-center">
                         <li class="nav-item">
                             <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : string.Empty)" asp-controller="Home" asp-action="Index">
-                                <i class="fas fa-home me-1"></i>Início
+                                Início
                             </a>
                         </li>
-                        @if (User.Identity?.IsAuthenticated == true)
+                        @if (isAuthenticated)
                         {
                             <li class="nav-item">
-                                <a class="nav-link @(currentController == "Home" && currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
-                                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                                <a class="nav-link @(currentController == "Home" && currentAction == "SearchCompanies" ? "active" : string.Empty)" asp-controller="Home" asp-action="SearchCompanies">
+                                    Buscar Empresas
                                 </a>
                             </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle @(isPlatformActive ? "active" : string.Empty)" href="#" role="button" data-bs-toggle="dropdown">
-                                    <i class="fas fa-th-large me-1"></i>Plataforma
+                            <li class="nav-item">
+                                <a class="nav-link @(currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
+                                    Visão Geral
                                 </a>
-                                <ul class="dropdown-menu dropdown-menu-dark">
-                                    <li><a class="dropdown-item @(currentAction == "Leads" ? "active" : string.Empty)" asp-controller="Home" asp-action="Leads"><i class="fas fa-users me-2"></i>Leads</a></li>
-                                    <li><a class="dropdown-item @(currentAction == "AdminDashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="AdminDashboard"><i class="fas fa-shield-alt me-2"></i>Admin</a></li>
-                                    <li><a class="dropdown-item @(currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation"><i class="fas fa-calculator me-2"></i>Simulador</a></li>
-                                    <li><a class="dropdown-item @(currentAction == "Quotes" ? "active" : string.Empty)" asp-controller="Home" asp-action="Quotes"><i class="fas fa-file-invoice-dollar me-2"></i>Orçamentos</a></li>
-                                    <li><a class="dropdown-item @(currentAction == "Evaluations" ? "active" : string.Empty)" asp-controller="Home" asp-action="Evaluations"><i class="fas fa-star-half-alt me-2"></i>Avaliações</a></li>
-                                    <li><a class="dropdown-item @(currentAction == "CompanyPanel" ? "active" : string.Empty)" asp-controller="Home" asp-action="CompanyPanel"><i class="fas fa-building me-2"></i>Painel da Empresa</a></li>
-                                    <li><a class="dropdown-item @(currentAction == "UserDashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="UserDashboard"><i class="fas fa-user-astronaut me-2"></i>Dashboard Usuário</a></li>
-                                </ul>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentAction == "Quotes" ? "active" : string.Empty)" asp-controller="Home" asp-action="Quotes">
+                                    Orçamentos
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation">
+                                    Simulador
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentAction == "Evaluations" ? "active" : string.Empty)" asp-controller="Home" asp-action="Evaluations">
+                                    Avaliações
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentAction == "Leads" ? "active" : string.Empty)" asp-controller="Home" asp-action="Leads">
+                                    Leads
+                                </a>
+                            </li>
+                            @if (isCompany)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(currentAction == "CompanyPanel" ? "active" : string.Empty)" asp-controller="Home" asp-action="CompanyPanel">
+                                        Painel da Empresa
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(currentAction == "CompanyRedirect" ? "active" : string.Empty)" asp-controller="Home" asp-action="CompanyRedirect">
+                                        Redirecionamentos
+                                    </a>
+                                </li>
+                            }
+                            @if (isClient)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(currentAction == "UserDashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="UserDashboard">
+                                        Dashboard Usuário
+                                    </a>
+                                </li>
+                            }
+                            @if (isAdmin)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(currentAction == "AdminDashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="AdminDashboard">
+                                        Admin
+                                    </a>
+                                </li>
+                            }
                         }
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "About" ? "active" : string.Empty)" asp-controller="Home" asp-action="About">
-                                <i class="fas fa-info-circle me-1"></i>Sobre
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Contact" ? "active" : string.Empty)" asp-controller="Home" asp-action="Contact">
-                                <i class="fas fa-envelope me-1"></i>Contato
-                            </a>
-                        </li>
                     </ul>
                     <ul class="navbar-nav">
-                        @if (User.Identity?.IsAuthenticated == true)
+                        @if (isAuthenticated)
                         {
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                                    <i class="fas fa-user me-1"></i>@(User.Identity?.Name ?? "Usuário")
+                                    @(User.Identity?.Name ?? "Usuário")
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" asp-controller="Profile" asp-action="Index"><i class="fas fa-user-cog me-1"></i>Perfil</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-1"></i>Configurações</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Profile" asp-action="Index">Perfil</a></li>
+                                    <li><a class="dropdown-item" href="#">Configurações</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
                                         <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
                                             <button type="submit" class="dropdown-item">
-                                                <i class="fas fa-sign-out-alt me-1"></i>Sair
+                                                Sair
                                             </button>
                                         </form>
                                     </li>
@@ -91,12 +123,12 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Auth" asp-action="Login">
-                                    <i class="fas fa-sign-in-alt me-1"></i>Entrar
+                                    Entrar
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="btn btn-solar-orange text-white ms-2" asp-controller="Auth" asp-action="Register">
-                                    <i class="fas fa-user-plus me-1"></i>Cadastrar
+                                    Cadastrar
                                 </a>
                             </li>
                         }
@@ -157,6 +189,10 @@
                     </div>
                     <div class="mb-2">
                         <i class="fas fa-envelope me-1"></i>contato@solarenergy.com.br
+                    </div>
+                    <div class="mb-3 footer-links">
+                        <a class="text-white me-3" asp-controller="Home" asp-action="About"><i class="fas fa-info-circle me-1"></i>Sobre</a>
+                        <a class="text-white" asp-controller="Home" asp-action="Contact"><i class="fas fa-envelope me-1"></i>Contato</a>
                     </div>
                     <div class="social-links">
                         <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
