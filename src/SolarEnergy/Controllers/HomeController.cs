@@ -119,7 +119,13 @@ namespace SolarEnergy.Controllers
                     Location = u.Location,
                     Phone = u.CompanyPhone ?? u.PhoneNumber,
                     Website = u.CompanyWebsite,
-                    Description = u.CompanyDescription
+                    Description = u.CompanyDescription,
+                    // Calcular média de avaliações para cada empresa
+                    AverageRating = _context.CompanyReviews
+                        .Where(r => r.CompanyId == u.Id && r.Rating.HasValue)
+                        .Average(r => (double?)r.Rating) ?? 0,
+                    TotalReviews = _context.CompanyReviews
+                        .Count(r => r.CompanyId == u.Id && r.Rating.HasValue)
                 })
                 .ToListAsync();
 

@@ -18,5 +18,7 @@ namespace SolarEnergy.ViewModels
         public string? Phone { get; set; }
         public string? Website { get; set; }
         public string? Description { get; set; }
+        public double AverageRating { get; set; }
+        public int TotalReviews { get; set; }
     }
 }
