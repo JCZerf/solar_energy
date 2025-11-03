@@ -262,6 +262,9 @@ namespace SolarEnergy.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("ServiceType")
+                        .HasColumnType("int");
+
                     b.Property<string>("StateRegistration")
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");

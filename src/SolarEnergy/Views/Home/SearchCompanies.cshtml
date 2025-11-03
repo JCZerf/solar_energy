@@ -1,4 +1,5 @@
 @using System.Linq
+@using SolarEnergy.Extensions
 @model SolarEnergy.ViewModels.CompanySearchViewModel
 @{
     ViewData["Title"] = "Buscar Empresas";
@@ -56,6 +57,15 @@
                                     <div class="company-icon">
                                         <i class="fas fa-solar-panel"></i>
                                     </div>
+                                    @if (company.ServiceType.HasValue)
+                                    {
+                                        <div class="service-type-badge">
+                                            <span class="badge @company.ServiceType.GetServiceTypeColor() text-white">
+                                                <i class="@company.ServiceType.GetServiceTypeIcon() me-1"></i>
+                                                @company.ServiceType.GetServiceTypeDisplayName()
+                                            </span>
+                                        </div>
+                                    }
                                 </div>
                             </div>
 
@@ -97,6 +107,16 @@
                                                 <i class="fas fa-globe text-solar-orange"></i>
                                             </div>
                                             <span class="info-text">Site oficial</span>
+                                        </div>
+                                    }
+
+                                    @if (company.ServiceType.HasValue)
+                                    {
+                                        <div class="info-item mb-2">
+                                            <div class="info-icon">
+                                                <i class="@company.ServiceType.GetServiceTypeIcon() text-solar-orange"></i>
+                                            </div>
+                                            <span class="info-text">@company.ServiceType.GetServiceTypeDisplayName()</span>
                                         </div>
                                     }
                                 </div>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SolarEnergy.Models;
 
 namespace SolarEnergy.ViewModels
 {
@@ -20,5 +21,6 @@ namespace SolarEnergy.ViewModels
         public string? Description { get; set; }
         public double AverageRating { get; set; }
         public int TotalReviews { get; set; }
+        public SolarServiceType? ServiceType { get; set; }
     }
 }

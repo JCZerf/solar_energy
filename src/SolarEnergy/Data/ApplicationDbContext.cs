@@ -35,6 +35,11 @@ namespace SolarEnergy.Data
                 entity.Property(e => e.Location).HasMaxLength(120);
                 entity.Property(e => e.ProfileImagePath).HasMaxLength(260);
 
+                // Configuração do enum ServiceType
+                entity.Property(e => e.ServiceType)
+                    .HasConversion<int>()
+                    .IsRequired(false);
+
                 // Índices únicos
                 entity.HasIndex(e => e.CPF).IsUnique().HasFilter("[CPF] IS NOT NULL");
                 entity.HasIndex(e => e.CNPJ).IsUnique().HasFilter("[CNPJ] IS NOT NULL");

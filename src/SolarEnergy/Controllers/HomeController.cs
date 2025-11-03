@@ -120,6 +120,7 @@ namespace SolarEnergy.Controllers
                     Phone = u.CompanyPhone ?? u.PhoneNumber,
                     Website = u.CompanyWebsite,
                     Description = u.CompanyDescription,
+                    ServiceType = u.ServiceType,
                     // Calcular média de avaliações para cada empresa
                     AverageRating = _context.CompanyReviews
                         .Where(r => r.CompanyId == u.Id && r.Rating.HasValue)
