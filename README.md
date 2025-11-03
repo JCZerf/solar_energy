@@ -29,9 +29,17 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 * URL da aplicação: [Solar Energy](http://20.220.170.200/)
 * Status: online
 * Ambiente: homologação
+  
+**Login Usúario**
 
 * Login: teste@teste.com
 * Senha: Solar2610
+
+**Login Empresa**
+
+* Login: testeempresa@teste.com
+* Senha: Solar2610
+  
 
 # Documentação
 
