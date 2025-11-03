@@ -590,1132 +590,465 @@ footer .social-links a:hover {
 /* ========================================
 }
 /* ========================================
-   Layouts internos das dashboards
+   Login Page Styles - Split Design
    ======================================== */
 
-.solar-page {
-  background: var(--solar-gray-light);
-  min-height: calc(100vh - 120px);
-  padding: 2rem 0 4rem;
-}
-
-.solar-page-header {
-  background: var(--solar-gradient-subtle);
-  color: var(--solar-white);
-  padding: 1.75rem;
-  border-radius: 18px;
-  box-shadow: 0 20px 45px rgba(26, 43, 61, 0.25);
-  position: relative;
-  overflow: hidden;
-}
-
-.solar-page-header::after {
-  content: '';
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: rgba(255, 107, 53, 0.18);
-  top: -40px;
-  right: -40px;
-}
-
-.solar-page-title {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.solar-page-subtitle {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.solar-card,
-.solar-subcard {
-  background: var(--solar-white);
-  border-radius: 18px;
-  border: none;
-  padding: 1.75rem;
-  box-shadow: 0 20px 45px rgba(26, 43, 61, 0.08);
-  position: relative;
-  overflow: hidden;
-}
-
-.solar-card.highlight {
-  border: 1px dashed rgba(26, 43, 61, 0.2);
-  background: rgba(26, 43, 61, 0.04);
-}
-
-.solar-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid rgba(26, 43, 61, 0.05);
-  pointer-events: none;
-}
-
-.solar-card-title {
-  font-weight: 700;
-  color: var(--solar-blue-primary);
-  margin-bottom: 1rem;
-}
-
-.solar-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1.25rem;
-}
-
-.solar-stat-card {
-  background: var(--solar-white);
-  border-radius: 18px;
-  padding: 1.5rem;
-  box-shadow: 0 12px 30px rgba(26, 43, 61, 0.12);
-  position: relative;
-  overflow: hidden;
-}
-
-.solar-stat-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid rgba(26, 43, 61, 0.06);
-}
-
-.solar-stat-label {
-  font-size: 0.85rem;
-  color: var(--solar-gray);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.solar-stat-value {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--solar-blue-primary);
-}
-
-.solar-progress {
-  position: relative;
-  background: rgba(26, 43, 61, 0.08);
-  border-radius: 999px;
-  height: 12px;
-  margin-top: 0.75rem;
-}
-
-.solar-progress-bar {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--solar-orange) 0%, var(--solar-orange-light) 100%);
-}
-
-.solar-progress-text {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--solar-blue-primary);
-  margin-top: 0.75rem;
-  display: inline-block;
-}
-
-.solar-table thead {
-  background: rgba(26, 43, 61, 0.08);
-}
-
-.solar-table thead th {
-  color: var(--solar-blue-primary);
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 0.5px;
-}
-
-.solar-table tbody tr {
-  transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.solar-table tbody tr:hover {
-  background: rgba(26, 43, 61, 0.05);
-  transform: translateY(-2px);
-}
-
-.solar-badge {
-  border-radius: 999px;
-  padding: 0.35rem 0.9rem;
-  font-weight: 600;
-}
-
-.bg-status-new {
-  background: rgba(59, 130, 246, 0.16) !important;
-  color: #1d4ed8 !important;
-}
-
-.bg-status-converted {
-  background: rgba(34, 197, 94, 0.18) !important;
-  color: #15803d !important;
-}
-
-.bg-status-proposal {
-  background: rgba(249, 115, 22, 0.18) !important;
-  color: #ea580c !important;
-}
-
-.bg-status-online {
-  background: rgba(34, 197, 94, 0.18) !important;
-  color: #16a34a !important;
-}
-
-.bg-status-warning {
-  background: rgba(234, 179, 8, 0.18) !important;
-  color: #b45309 !important;
-}
-
-.bg-status-alert {
-  background: rgba(239, 68, 68, 0.18) !important;
-  color: #b91c1c !important;
-}
-
-/* ========================================
-   Componentes específicos
-   ======================================== */
-
-.solar-system-health li,
-.solar-list-item,
-.solar-system-summary li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(26, 43, 61, 0.08);
-  font-weight: 500;
-}
-
-.solar-system-health li:last-child,
-.solar-list-item:last-child,
-.solar-system-summary li:last-child {
-  border-bottom: none;
-}
-
-.solar-map-placeholder {
-  background: radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.12), transparent 60%),
-              radial-gradient(circle at 80% 30%, rgba(59, 130, 246, 0.12), transparent 55%),
-              rgba(26, 43, 61, 0.9);
-  border-radius: 18px;
-  position: relative;
-  min-height: 260px;
-  overflow: hidden;
-}
-
-.solar-map-grid {
-  position: absolute;
-  inset: 15%;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 18px;
-}
-
-.solar-map-point {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--solar-orange);
-  box-shadow: 0 0 0 8px rgba(255, 107, 53, 0.2);
-}
-
-.solar-map-point.alert { background: #f59e0b; box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.25); }
-.solar-map-point.critical { background: #ef4444; box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.25); }
-
-.solar-map-watermark {
-  position: absolute;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  font-size: 4rem;
-  color: rgba(255, 255, 255, 0.08);
-}
-
-.solar-mini-chart {
-  position: relative;
-  height: 160px;
-  margin-bottom: 1rem;
-}
-
-.solar-mini-chart-line {
-  position: absolute;
-  inset: 0;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(26, 43, 61, 0.08) 100%);
-}
-
-.solar-mini-chart-point {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--solar-orange);
-  border: 2px solid var(--solar-white);
-}
-
-.solar-ranking li,
-.solar-channel-list li,
-.solar-finance-grid > div,
-.solar-funnel-grid > div,
-.solar-summary-grid > div,
-.solar-indicator-card {
-  background: rgba(26, 43, 61, 0.04);
-  border-radius: 14px;
-  padding: 1rem 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
-}
-
-.solar-finance-grid,
-.solar-summary-grid,
-.solar-funnel-grid,
-.solar-form-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.solar-form-grid {
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-}
-
-.solar-form-grid button {
-  grid-column: 1 / -1;
-}
-
-.solar-chart-area {
-  position: relative;
-  height: 220px;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(26, 43, 61, 0.12), rgba(26, 43, 61, 0.02));
-  overflow: hidden;
-}
-
-.solar-chart-area.large { height: 280px; }
-
-.solar-chart-line {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255, 107, 53, 0.35) 0%, rgba(26, 43, 61, 0.1) 100%);
-  clip-path: polygon(0 80%, 15% 60%, 30% 55%, 45% 65%, 60% 35%, 80% 45%, 100% 25%, 100% 100%, 0 100%);
-}
-
-.solar-chart-label {
-  position: absolute;
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--solar-blue-primary);
-  transform: translate(-50%, 50%);
-}
-
-.solar-indicator-card {
-  justify-content: space-between;
-  align-items: center;
-}
-
-.solar-indicator-card .solar-indicator-label {
-  font-size: 0.8rem;
-  color: var(--solar-gray);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.solar-indicator-value {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--solar-blue-primary);
-}
-
-.solar-indicator-chip {
-  border-radius: 999px;
-  padding: 0.35rem 0.85rem;
-  font-weight: 600;
-  color: var(--solar-blue-primary);
-}
-
-.solar-campaign-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1rem;
-}
-
-.solar-document-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(26, 43, 61, 0.1);
-  margin-bottom: 1rem;
-}
-
-.solar-document-checklist .form-check {
-  padding: 0.35rem 0;
-}
-
-.solar-stars {
-  color: #fbbf24;
-  font-size: 0.9rem;
-  display: inline-flex;
-  gap: 0.2rem;
-}
-
-.solar-grid-4 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1rem;
-}
-
-.solar-pie-chart {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.solar-pie {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: conic-gradient(var(--solar-orange) 0 60%, rgba(59, 130, 246, 0.4) 60% 100%);
-  position: relative;
-}
-
-.solar-pie::after {
-  content: '';
-  position: absolute;
-  inset: 18px;
-  background: var(--solar-white);
-  border-radius: 50%;
-}
-
-.solar-pie-legend {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  font-weight: 600;
-}
-
-.solar-channel-list li {
-  font-weight: 600;
-}
-
-.solar-status-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  font-weight: 600;
-  color: var(--solar-blue-primary);
-  background: rgba(34, 197, 94, 0.15);
-}
-
-.solar-notification-list {
-  list-style: none;
-  padding-left: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.65rem;
-  color: var(--solar-blue-primary);
-}
-
-.solar-radial {
-  width: 160px;
-  height: 160px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  font-weight: 700;
-  background: conic-gradient(var(--solar-orange) 0 70%, rgba(26, 43, 61, 0.1) 70% 100%);
-  color: var(--solar-blue-primary);
-  position: relative;
-}
-
-.solar-radial::after {
-  content: '';
-  position: absolute;
-  inset: 20px;
-  background: var(--solar-white);
-  border-radius: 50%;
-  z-index: 0;
-}
-
-.solar-radial.secondary {
-  background: conic-gradient(rgba(59, 130, 246, 0.6) 0 70%, rgba(26, 43, 61, 0.1) 70% 100%);
-}
-
-.solar-radial span,
-.solar-radial::before {
-  position: relative;
-  z-index: 1;
-}
-
-@media (max-width: 992px) {
-  .solar-page-header {
-    padding: 1.5rem;
-  }
-
-  .solar-page-title {
-    font-size: 1.6rem;
-  }
-
-  .solar-card,
-  .solar-subcard {
-    padding: 1.25rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .solar-page-header {
-    text-align: center;
-  }
-
-  .solar-page-header::after {
-    display: none;
-  }
-
-  .solar-page-title {
-    font-size: 1.4rem;
-  }
-
-  .solar-page-subtitle {
-    font-size: 0.9rem;
-  }
-}
-   ======================================== */
-
-.fa-10x { font-size: 10em; }
-.opacity-75 { opacity: 0.75; }
-.text-decoration-none { text-decoration: none; }
-
-/* Seleção de tipo de usuário com tema da logo */
-.btn-check:checked + .btn-outline-solar-orange {
-  background: linear-gradient(135deg, var(--solar-orange) 0%, var(--solar-orange-dark) 100%);
-  border-color: var(--solar-orange);
-  color: var(--solar-white);
-  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
-}
-
-/* Tabelas com tema */
-.table-hover tbody tr:hover {
-  background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(255, 107, 53, 0.1) 100%);
-}
-
-/* Badges com tema da logo */
-.badge {
-  font-weight: 600;
-  padding: 0.5em 0.75em;
-  border-radius: 8px;
-}
-
-/* ========================================
-   Página de Perfil do Usuário
-   ======================================== */
-
-.solar-profile-page {
-  background: linear-gradient(180deg, rgba(26, 43, 61, 0.06) 0%, rgba(255, 255, 255, 1) 100%);
-  min-height: calc(100vh - 120px);
-}
-
-.solar-profile-header {
-  border-radius: 18px;
-  padding: 2rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.solar-profile-header::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at top right, rgba(255, 107, 53, 0.35), transparent 55%);
-  opacity: 0.7;
-}
-
-.solar-profile-header > div {
-  position: relative;
-  z-index: 1;
-}
-
-.solar-profile-name {
-  font-size: 1.9rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.solar-profile-avatar {
-  width: 96px;
-  height: 96px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 3px solid rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.solar-profile-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.solar-profile-avatar.large {
-  width: 180px;
-  height: 180px;
-  margin: 0 auto;
-  border-radius: 28px;
-  border: 4px solid rgba(255, 107, 53, 0.3);
-}
-
-.solar-profile-overview {
-  border-radius: 18px;
-  padding: 1.75rem;
-  display: grid;
-  gap: 1rem;
-}
-
-.solar-profile-meta {
-  background: rgba(26, 43, 61, 0.04);
-  border-radius: 14px;
-  padding: 1rem;
-}
-
-.solar-meta-label {
-  display: block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--solar-gray);
-  margin-bottom: 0.35rem;
-}
-
-.solar-meta-value {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--solar-blue-primary);
-}
-
-.bg-status-offline {
-  background: rgba(239, 68, 68, 0.15) !important;
-  color: #b91c1c !important;
-}
-
-.solar-profile-page .form-label {
-  font-weight: 600;
-  color: var(--solar-blue-secondary);
-}
-
-.solar-profile-page .form-control {
-  border-radius: 12px;
-  border-color: rgba(26, 43, 61, 0.15);
-  padding: 0.75rem 1rem;
-}
-
-.solar-profile-page .form-control:focus {
-  border-color: var(--solar-orange);
-  box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.15);
-}
-
-.solar-profile-page .solar-card {
-  border-radius: 18px;
-}
-
-@media (max-width: 768px) {
-  .solar-profile-header {
-    text-align: center;
-  }
-
-  .solar-profile-header .d-flex {
-    flex-direction: column !important;
-  }
-
-  .solar-profile-avatar {
-    margin: 0 auto;
-  }
-
-  .solar-profile-header .btn {
-    width: 100%;
-  }
-}
-
-/* ========================================
-   Página de Detalhes da Empresa
-   ======================================== */
-
-.company-header-section {
-    margin-top: -56px; /* Para compensar o navbar fixo */
-    padding-top: 56px;
-}
-
-.company-banner {
-    background: var(--solar-gradient) !important;
+.login-body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Left Side - Light Theme (Informações do Site) */
+.login-left-side {
+    flex: 1;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     position: relative;
     overflow: hidden;
 }
 
-.company-banner::before {
+.login-left-side::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: 
-        radial-gradient(circle at 25% 25%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
-        radial-gradient(circle at 75% 75%, rgba(255, 107, 53, 0.15) 0%, transparent 50%);
-    opacity: 0.8;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 107, 53, 0.05) 0%, transparent 70%);
+    animation: float 20s ease-in-out infinite;
 }
 
-.company-logo,
-.company-logo-placeholder {
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease;
+.login-brand-section {
+    text-align: center;
+    margin-bottom: 3rem;
+    z-index: 2;
 }
 
-.company-logo:hover,
-.company-logo-placeholder:hover {
-    transform: scale(1.05);
-}
-
-.company-logo-placeholder {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-}
-
-/* Cards clicáveis - garantir que não interfiram com navbar */
-.company-card {
-    position: relative;
-    z-index: 1; /* Baixo o suficiente para não interferir com navbar */
-}
-
-/* Hover effect para cards clicáveis */
-.hover-card {
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.hover-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(26, 43, 61, 0.2) !important;
-}
-
-.hover-card:hover .card-title {
-    color: var(--solar-orange) !important;
-}
-
-/* Animação suave para links de empresa */
-.company-card a {
-    color: inherit !important;
-    text-decoration: none !important;
-}
-
-.company-card a:hover {
-    color: inherit !important;
-}
-
-/* Avaliações com estrelas */
-.rating-input {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    gap: 0.25rem;
-}
-
-.rating-input input[type="radio"] {
-    display: none;
-}
-
-.rating-input label {
-    cursor: pointer;
-    width: 35px;
-    height: 35px;
+.login-logo {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--solar-orange) 0%, #ff8533 100%);
+    border-radius: 25px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #e5e7eb;
-    font-size: 1.5rem;
-    transition: all 0.2s ease;
-    border-radius: 50%;
+    margin: 0 auto 2rem;
+    box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+    animation: pulse 3s ease-in-out infinite;
 }
 
-.rating-input label:hover {
-    color: #fbbf24;
-    background: rgba(251, 191, 36, 0.1);
-    transform: scale(1.1);
+.login-logo i {
+    font-size: 3rem;
+    color: white;
 }
 
-.rating-input label:hover ~ label {
-    color: #fbbf24;
+.login-brand-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--solar-blue-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
 }
 
-.rating-input input[type="radio"]:checked ~ label {
-    color: #f59e0b;
-    background: rgba(245, 158, 11, 0.1);
-}
-
-.rating-input input[type="radio"]:checked ~ label:hover {
-    color: #d97706;
-}
-
-/* Cards de avaliação */
-.review-item {
-    transition: all 0.3s ease;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-    border: 1px solid rgba(26, 43, 61, 0.08);
-}
-
-.review-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(26, 43, 61, 0.12);
-    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
-}
-
-.review-item:last-child {
-    border-bottom: none !important;
+.login-brand-subtitle {
+    font-size: 1.25rem;
+    color: #64748b;
+    font-weight: 400;
     margin-bottom: 0;
 }
 
-/* Sidebar sticky */
-.sticky-top {
-    position: sticky;
-    top: 20px;
-    z-index: 1020;
+.login-features {
+    max-width: 400px;
+    margin-bottom: 3rem;
+    z-index: 2;
 }
 
-/* Melhorias no card do botão de orçamento */
-.card.shadow-sm {
-    transition: all 0.3s ease;
+.login-feature-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: slideInLeft 0.8s ease-out forwards;
 }
 
-.card.shadow-sm:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(26, 43, 61, 0.15) !important;
+.login-feature-item:nth-child(1) { animation-delay: 0.2s; }
+.login-feature-item:nth-child(2) { animation-delay: 0.4s; }
+.login-feature-item:nth-child(3) { animation-delay: 0.6s; }
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
 }
 
-/* Badges para estrelas */
-.text-warning i {
-    filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3));
+.feature-icon i {
+    font-size: 1.5rem;
+    color: var(--solar-orange);
 }
 
-/* Responsividade para a página de detalhes */
-@media (max-width: 992px) {
-    .company-banner {
-        height: 250px !important;
-    }
-    
-    .company-logo,
-    .company-logo-placeholder {
-        width: 100px !important;
-        height: 100px !important;
-    }
-    
-    .display-5 {
-        font-size: 1.8rem;
-    }
-    
-    .sticky-top {
-        position: relative;
-        top: auto;
-    }
+.feature-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--solar-blue-primary);
+    margin-bottom: 0.5rem;
 }
 
-@media (max-width: 768px) {
-    .company-banner {
-        height: 200px !important;
-        text-align: center;
-    }
-    
-    .company-banner .row {
-        justify-content: center;
-        text-align: center;
-    }
-    
-    .company-logo,
-    .company-logo-placeholder {
-        width: 80px !important;
-        height: 80px !important;
-        margin-bottom: 1rem;
-    }
-    
-    .display-5 {
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
-    }
-    
-    .rating-input {
-        justify-content: center;
-    }
+.feature-content p {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin-bottom: 0;
+    line-height: 1.5;
 }
 
-/* Animação para aparecer as avaliações */
-.reviews-list {
-    animation: fadeInUp 0.6s ease forwards;
+.login-stats {
+    display: flex;
+    gap: 2rem;
+    z-index: 2;
 }
 
-/* Estilo para formulário de avaliação */
-.bg-light.rounded {
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
-    border: 1px solid rgba(26, 43, 61, 0.1);
-    transition: all 0.3s ease;
+.stat-item {
+    text-align: center;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
 }
 
-.bg-light.rounded:hover {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
-    box-shadow: 0 8px 25px rgba(26, 43, 61, 0.1);
+.stat-item:nth-child(1) { animation-delay: 0.8s; }
+.stat-item:nth-child(2) { animation-delay: 1s; }
+.stat-item:nth-child(3) { animation-delay: 1.2s; }
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--solar-orange);
+    margin-bottom: 0.25rem;
 }
 
-/* Melhorias na área de informações da empresa */
-.card-header.bg-transparent {
-    background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(255, 107, 53, 0.02) 100%) !important;
-    border-bottom: 2px solid rgba(255, 107, 53, 0.1) !important;
+.stat-label {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 500;
 }
 
-/* Ícones com cor especial */
-.text-solar-orange {
-    filter: drop-shadow(0 2px 4px rgba(255, 107, 53, 0.2));
-}
-
-/* ========================================
-   Cards Modernos para Empresas
-   ======================================== */
-
-.company-card-modern {
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 4px 20px rgba(26, 43, 61, 0.08);
-    overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    border: 1px solid rgba(26, 43, 61, 0.05);
+/* Right Side - Dark Theme (Formulário) */
+.login-right-side {
+    flex: 1;
+    background: linear-gradient(135deg, var(--solar-blue-primary) 0%, #0f172a 100%);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
 }
 
-.company-card-modern:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 20px 40px rgba(26, 43, 61, 0.15);
-}
-
-.company-card-modern:hover .card-overlay {
-    opacity: 1;
-}
-
-/* Link que cobre todo o card */
-.card-link-full {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 10;
-    text-decoration: none;
-    color: inherit;
-}
-
-.card-link-full:hover {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* Card Header com Gradiente */
-.card-header-gradient {
-    background: linear-gradient(135deg, var(--solar-blue-primary) 0%, var(--solar-orange) 100%);
-    padding: 1rem 1.5rem;
-    position: relative;
-    overflow: hidden;
-}
-
-.card-header-gradient::before {
+.login-right-side::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="solar-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23solar-pattern)"/></svg>');
-    opacity: 0.3;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="0.5" fill="rgba(255,255,255,0.03)"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
 }
 
-.company-icon {
-    width: 50px;
-    height: 50px;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.5rem;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: transform 0.3s ease;
-}
-
-/* Card Body */
-.card-body-modern {
-    position: relative;
+.login-form-container {
+    width: 100%;
+    max-width: 400px;
     z-index: 2;
 }
 
-.company-name {
-    font-size: 1.25rem;
-    line-height: 1.3;
-    margin-bottom: 0.25rem;
+.mobile-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.mobile-logo i {
+    font-size: 2rem;
+    color: var(--solar-orange);
+    margin-right: 0.5rem;
+}
+
+.mobile-logo span {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.login-form-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.login-form-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.login-form-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+
+.login-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: block;
+    font-size: 0.95rem;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 1rem 3rem 1rem 1rem;
+    font-size: 1rem;
+    color: white;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--solar-orange);
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+    color: white;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
     transition: color 0.3s ease;
 }
 
-.company-description {
-    background: rgba(26, 43, 61, 0.03);
-    padding: 0.75rem;
-    border-radius: 10px;
-    border-left: 3px solid var(--solar-orange);
-}
-
-.description-text {
-    line-height: 1.5;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* Info Items */
-.info-item {
-    display: flex;
-    align-items: center;
-    font-size: 0.9rem;
-}
-
-.info-icon {
-    width: 20px;
-    display: flex;
-    justify-content: center;
-    margin-right: 0.75rem;
-}
-
-.info-text {
-    color: var(--solar-gray-dark);
-    font-weight: 500;
-}
-
-/* Card Footer */
-.card-footer-modern {
-    border-top: 1px solid rgba(26, 43, 61, 0.08);
-    padding-top: 1rem;
-}
-
-.company-rating .stars {
-    color: #fbbf24;
-    font-size: 0.9rem;
-    margin-bottom: 0.25rem;
-}
-
-.view-details-text {
+.input-wrapper.focused .input-icon {
     color: var(--solar-orange);
-    font-weight: 600;
-    font-size: 0.9rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
     transition: all 0.3s ease;
 }
 
-/* Overlay Effect */
-.card-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(26, 43, 61, 0.05) 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 1;
-    border-radius: 20px;
-}
-
-/* Empty State */
-.empty-state-card {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-    border-radius: 20px;
-    box-shadow: 0 4px 20px rgba(26, 43, 61, 0.08);
-    border: 2px dashed rgba(26, 43, 61, 0.1);
-}
-
-.empty-state-icon {
-    animation: float 3s ease-in-out infinite;
-}
-
-.empty-state-suggestions {
-    background: rgba(26, 43, 61, 0.03);
-    border-radius: 10px;
-    padding: 1rem;
-    display: inline-block;
-    text-align: left;
-}
-
-/* Hover Effects */
-.company-card-modern:hover .company-name {
+.password-toggle:hover {
     color: var(--solar-orange);
+    background: rgba(255, 107, 53, 0.1);
 }
 
-.company-card-modern:hover .company-icon {
-    transform: scale(1.1) rotate(5deg);
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
 }
 
-.company-card-modern:hover .view-details-text {
-    transform: translateX(5px);
+.remember-me {
+    display: flex;
+    align-items: center;
 }
 
-/* Keyframes */
-@keyframes float {
-    0%, 100% { 
-        transform: translateY(0px); 
-    }
-    50% { 
-        transform: translateY(-10px); 
-    }
+.form-check-input {
+    margin-right: 0.5rem;
+    accent-color: var(--solar-orange);
 }
 
-/* Service Type Badge */
-.service-type-badge {
-    z-index: 2;
+.form-check-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: var(--solar-orange);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #ff8533;
+    text-decoration: underline;
+}
+
+.login-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--solar-orange) 0%, #ff8533 100%);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
     position: relative;
+    overflow: hidden;
 }
 
-.service-type-badge .badge {
-    font-size: 0.7rem;
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.login-btn.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.login-footer {
+    text-align: center;
+}
+
+.login-footer p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1rem;
+}
+
+.register-link {
+    color: var(--solar-orange);
+    text-decoration: none;
     font-weight: 600;
-    padding: 0.4rem 0.8rem;
-    border-radius: 15px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: color 0.3s ease;
 }
 
-.service-type-badge .badge.bg-primary {
-    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+.register-link:hover {
+    color: #ff8533;
+    text-decoration: underline;
 }
 
-.service-type-badge .badge.bg-success {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+.back-home {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
 }
 
-.service-type-badge .badge.bg-warning {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-    color: #ffffff !important;
+.back-home:hover {
+    color: rgba(255, 255, 255, 0.9);
 }
 
-.service-type-badge .badge.bg-secondary {
-    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%) !important;
+/* Animations */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+    0%, 100% { transform: rotate(0deg) translate(-50%, -50%); }
+    50% { transform: rotate(180deg) translate(-50%, -50%); }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .login-container {
+        flex-direction: column;
+    }
+    
+    .login-left-side {
+        display: none;
+    }
+    
+    .login-right-side {
+        flex: none;
+        height: 100vh;
+        padding: 2rem 1.5rem;
+    }
+    
+    .mobile-logo {
+        display: block !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .login-right-side {
+        padding: 1.5rem 1rem;
+    }
+    
+    .login-form-header h2 {
+        font-size: 1.75rem;
+    }
+    
+    .login-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
 }
