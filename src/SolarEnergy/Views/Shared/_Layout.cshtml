@@ -38,13 +38,16 @@
                     <ul class="navbar-nav me-auto align-items-lg-center">
                         @if (isAuthenticated)
                         {
-                            <!-- Início - sempre primeiro para usuários logados -->
-                            <li class="nav-item">
-                                <a class="nav-link nav-link-enhanced @(isHomeActive ? "active" : string.Empty)" asp-controller="Home" asp-action="Index">
-                                    <i class="fas fa-home me-2"></i>
-                                    <span>Início</span>
-                                </a>
-                            </li>
+                            @if (isCompany || isAdmin)
+                            {
+                                <!-- Início - apenas para empresas e administradores -->
+                                <li class="nav-item">
+                                    <a class="nav-link nav-link-enhanced @(isHomeActive ? "active" : string.Empty)" asp-controller="Home" asp-action="Index">
+                                        <i class="fas fa-home me-2"></i>
+                                        <span>Início</span>
+                                    </a>
+                                </li>
+                            }
 
                             @if (isCompany)
                             {
@@ -62,6 +65,12 @@
                                     </a>
                                 </li>
                                 <li class="nav-item">
+                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation">
+                                        <i class="fas fa-calculator me-2"></i>
+                                        <span>Simulador</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
                                     <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Evaluations" ? "active" : string.Empty)" asp-controller="Home" asp-action="Evaluations">
                                         <i class="fas fa-star me-2"></i>
                                         <span>Avaliações</span>
@@ -76,7 +85,7 @@
                             }
                             else if (isClient)
                             {
-                                <!-- Menu específico para CLIENTES -->
+                                <!-- Menu específico para CLIENTES - SEM Início -->
                                 <li class="nav-item">
                                     <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "SearchCompanies" ? "active" : string.Empty)" asp-controller="Home" asp-action="SearchCompanies">
                                         <i class="fas fa-search me-2"></i>

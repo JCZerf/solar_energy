@@ -43,11 +43,12 @@ namespace SolarEnergy.Controllers
                     {
                         UserType.Company => RedirectToAction(nameof(CompanyRedirect)),
                         UserType.Administrator => RedirectToAction(nameof(AdminDashboard)),
+                        UserType.Client => RedirectToAction(nameof(SearchCompanies)), // Cliente vai direto para buscar empresas
                         _ => RedirectToAction(nameof(SearchCompanies))
                     };
                 }
 
-                return RedirectToAction(nameof(Dashboard));
+                return RedirectToAction(nameof(SearchCompanies));
             }
             
             return View();
