@@ -130,6 +130,8 @@ body {
   background: var(--solar-gradient) !important;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+  z-index: 1030 !important; /* Garante que fique acima de outros elementos */
+  position: relative;
 }
 
 .navbar-dark .navbar-nav .nav-link {
@@ -174,6 +176,11 @@ body {
   font-size: 1.5rem;
   color: var(--solar-white) !important;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Dropdown menu z-index */
+.dropdown-menu {
+  z-index: 1040 !important;
 }
 
 .platform-dropdown > .nav-link {
@@ -1241,4 +1248,247 @@ footer .social-links a:hover {
   .solar-profile-header .btn {
     width: 100%;
   }
+}
+
+/* ========================================
+   Página de Detalhes da Empresa
+   ======================================== */
+
+.company-header-section {
+    margin-top: -56px; /* Para compensar o navbar fixo */
+    padding-top: 56px;
+}
+
+.company-banner {
+    background: var(--solar-gradient) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.company-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(255, 107, 53, 0.15) 0%, transparent 50%);
+    opacity: 0.8;
+}
+
+.company-logo,
+.company-logo-placeholder {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.company-logo:hover,
+.company-logo-placeholder:hover {
+    transform: scale(1.05);
+}
+
+.company-logo-placeholder {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+/* Cards clicáveis - garantir que não interfiram com navbar */
+.company-card {
+    position: relative;
+    z-index: 1; /* Baixo o suficiente para não interferir com navbar */
+}
+
+.company-card .stretched-link {
+    z-index: 1;
+}
+
+/* Hover effect para cards clicáveis */
+.hover-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.hover-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(26, 43, 61, 0.2) !important;
+}
+
+.hover-card:hover .card-title {
+    color: var(--solar-orange) !important;
+}
+
+/* Animação suave para links de empresa */
+.company-card a {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+.company-card a:hover {
+    color: inherit !important;
+}
+
+/* Avaliações com estrelas */
+.rating-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+.rating-input input[type="radio"] {
+    display: none;
+}
+
+.rating-input label {
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e5e7eb;
+    font-size: 1.5rem;
+    transition: all 0.2s ease;
+    border-radius: 50%;
+}
+
+.rating-input label:hover {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+    transform: scale(1.1);
+}
+
+.rating-input label:hover ~ label {
+    color: #fbbf24;
+}
+
+.rating-input input[type="radio"]:checked ~ label {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.rating-input input[type="radio"]:checked ~ label:hover {
+    color: #d97706;
+}
+
+/* Cards de avaliação */
+.review-item {
+    transition: all 0.3s ease;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(26, 43, 61, 0.08);
+}
+
+.review-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(26, 43, 61, 0.12);
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+}
+
+.review-item:last-child {
+    border-bottom: none !important;
+    margin-bottom: 0;
+}
+
+/* Sidebar sticky */
+.sticky-top {
+    position: sticky;
+    top: 20px;
+    z-index: 1020;
+}
+
+/* Melhorias no card do botão de orçamento */
+.card.shadow-sm {
+    transition: all 0.3s ease;
+}
+
+.card.shadow-sm:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(26, 43, 61, 0.15) !important;
+}
+
+/* Badges para estrelas */
+.text-warning i {
+    filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3));
+}
+
+/* Responsividade para a página de detalhes */
+@media (max-width: 992px) {
+    .company-banner {
+        height: 250px !important;
+    }
+    
+    .company-logo,
+    .company-logo-placeholder {
+        width: 100px !important;
+        height: 100px !important;
+    }
+    
+    .display-5 {
+        font-size: 1.8rem;
+    }
+    
+    .sticky-top {
+        position: relative;
+        top: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .company-banner {
+        height: 200px !important;
+        text-align: center;
+    }
+    
+    .company-banner .row {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .company-logo,
+    .company-logo-placeholder {
+        width: 80px !important;
+        height: 80px !important;
+        margin-bottom: 1rem;
+    }
+    
+    .display-5 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .rating-input {
+        justify-content: center;
+    }
+}
+
+/* Animação para aparecer as avaliações */
+.reviews-list {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Estilo para formulário de avaliação */
+.bg-light.rounded {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+    border: 1px solid rgba(26, 43, 61, 0.1);
+    transition: all 0.3s ease;
+}
+
+.bg-light.rounded:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+    box-shadow: 0 8px 25px rgba(26, 43, 61, 0.1);
+}
+
+/* Melhorias na área de informações da empresa */
+.card-header.bg-transparent {
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(255, 107, 53, 0.02) 100%) !important;
+    border-bottom: 2px solid rgba(255, 107, 53, 0.1) !important;
+}
+
+/* Ícones com cor especial */
+.text-solar-orange {
+    filter: drop-shadow(0 2px 4px rgba(255, 107, 53, 0.2));
 }
