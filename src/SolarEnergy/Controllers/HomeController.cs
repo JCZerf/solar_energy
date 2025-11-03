@@ -133,6 +133,145 @@ namespace SolarEnergy.Controllers
         }
 
         [Authorize]
+        public async Task<IActionResult> CompanyDetails(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                return NotFound();
+            }
+
+            var company = await _context.Users
+                .AsNoTracking()
+                .Where(u => u.Id == id && u.UserType == UserType.Company && u.IsActive)
+                .FirstOrDefaultAsync();
+
+            if (company == null)
+            {
+                return NotFound();
+            }
+
+            var currentUser = await _userManager.GetUserAsync(User);
+            var currentUserId = currentUser?.Id;
+
+            // Buscar avaliações da empresa
+            var reviews = await _context.CompanyReviews
+                .AsNoTracking()
+                .Include(r => r.Reviewer)
+                .Where(r => r.CompanyId == id)
+                .OrderByDescending(r => r.CreatedAt)
+                .Select(r => new CompanyReviewViewModel
+                {
+                    Id = r.Id,
+                    ReviewerName = r.Reviewer.FullName,
+                    Rating = r.Rating,
+                    Comment = r.Comment,
+                    CreatedAt = r.CreatedAt,
+                    IsCurrentUserReview = r.ReviewerId == currentUserId
+                })
+                .ToListAsync();
+
+            // Calcular média das avaliações
+            var ratingsWithValues = reviews.Where(r => r.Rating.HasValue).ToList();
+            var averageRating = ratingsWithValues.Any() ? ratingsWithValues.Average(r => r.Rating!.Value) : 0;
+
+            // Verificar se o usuário atual pode avaliar
+            var canUserReview = currentUser != null && 
+                               currentUser.UserType == UserType.Client && 
+                               currentUser.Id != id;
+
+            // Verificar se o usuário já deu uma nota
+            var hasUserAlreadyRated = reviews.Any(r => r.IsCurrentUserReview && r.Rating.HasValue);
+
+            var model = new CompanyDetailsViewModel
+            {
+                Id = company.Id,
+                Name = company.CompanyTradeName ?? company.CompanyLegalName ?? company.FullName,
+                LegalName = company.CompanyLegalName,
+                TradeName = company.CompanyTradeName,
+                Location = company.Location,
+                Phone = company.CompanyPhone ?? company.PhoneNumber,
+                Website = company.CompanyWebsite,
+                Description = company.CompanyDescription,
+                ProfileImagePath = company.ProfileImagePath,
+                AverageRating = averageRating,
+                TotalReviews = ratingsWithValues.Count,
+                Reviews = reviews,
+                CanUserReview = canUserReview,
+                HasUserAlreadyRated = hasUserAlreadyRated
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddReview(AddReviewViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                TempData["ErrorMessage"] = "Por favor, corrija os erros no formulário.";
+                return RedirectToAction(nameof(CompanyDetails), new { id = model.CompanyId });
+            }
+
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null || currentUser.UserType != UserType.Client)
+            {
+                TempData["ErrorMessage"] = "Apenas clientes podem avaliar empresas.";
+                return RedirectToAction(nameof(CompanyDetails), new { id = model.CompanyId });
+            }
+
+            // Verificar se a empresa existe
+            var companyExists = await _context.Users
+                .AnyAsync(u => u.Id == model.CompanyId && u.UserType == UserType.Company && u.IsActive);
+
+            if (!companyExists)
+            {
+                return NotFound();
+            }
+
+            // Verificar se já existe uma avaliação deste usuário para esta empresa
+            var existingReview = await _context.CompanyReviews
+                .FirstOrDefaultAsync(r => r.CompanyId == model.CompanyId && r.ReviewerId == currentUser.Id);
+
+            if (existingReview != null)
+            {
+                // Atualizar avaliação existente
+                existingReview.Comment = model.Comment;
+                existingReview.UpdatedAt = DateTime.Now;
+                
+                // Só permite alterar a nota se ainda não tinha nota
+                if (existingReview.Rating == null && model.Rating.HasValue)
+                {
+                    existingReview.Rating = model.Rating.Value;
+                }
+
+                _context.CompanyReviews.Update(existingReview);
+                TempData["SuccessMessage"] = "Sua avaliação foi atualizada com sucesso!";
+            }
+            else
+            {
+                // Criar nova avaliação
+                var review = new CompanyReview
+                {
+                    CompanyId = model.CompanyId,
+                    ReviewerId = currentUser.Id,
+                    Rating = model.Rating,
+                    Comment = model.Comment,
+                    CreatedAt = DateTime.Now,
+                    UpdatedAt = DateTime.Now
+                };
+
+                _context.CompanyReviews.Add(review);
+                TempData["SuccessMessage"] = "Sua avaliação foi adicionada com sucesso!";
+            }
+
+            await _context.SaveChangesAsync();
+            
+            return RedirectToAction(nameof(CompanyDetails), new { id = model.CompanyId });
+        }
+
+        [Authorize]
         public async Task<IActionResult> CompanyRedirect()
         {
             var user = await _userManager.GetUserAsync(User);

@@ -30,11 +30,6 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav me-auto align-items-lg-center">
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : string.Empty)" asp-controller="Home" asp-action="Index">
-                                Início
-                            </a>
-                        </li>
                         @if (isAuthenticated)
                         {
                             <li class="nav-item">

@@ -11,6 +11,8 @@ namespace SolarEnergy.Data
         {
         }
 
+        public DbSet<CompanyReview> CompanyReviews { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -36,6 +38,29 @@ namespace SolarEnergy.Data
                 // Índices únicos
                 entity.HasIndex(e => e.CPF).IsUnique().HasFilter("[CPF] IS NOT NULL");
                 entity.HasIndex(e => e.CNPJ).IsUnique().HasFilter("[CNPJ] IS NOT NULL");
+            });
+
+            // Configuração da entidade CompanyReview
+            builder.Entity<CompanyReview>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Comment).IsRequired().HasMaxLength(1000);
+                entity.Property(e => e.CompanyId).IsRequired().HasMaxLength(450);
+                entity.Property(e => e.ReviewerId).IsRequired().HasMaxLength(450);
+                
+                // Relacionamentos
+                entity.HasOne(e => e.Company)
+                    .WithMany()
+                    .HasForeignKey(e => e.CompanyId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                    
+                entity.HasOne(e => e.Reviewer)
+                    .WithMany()
+                    .HasForeignKey(e => e.ReviewerId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                // Índice único para garantir que um usuário só pode avaliar uma empresa uma vez
+                entity.HasIndex(e => new { e.CompanyId, e.ReviewerId }).IsUnique();
             });
         }
     }
