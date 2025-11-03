@@ -409,8 +409,8 @@ namespace SolarEnergy.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
-                    b.Property<decimal>("MonthlyConsumptionKwh")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<int>("MonthlyConsumptionKwh")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("RequestDate")
                         .HasColumnType("datetime2");

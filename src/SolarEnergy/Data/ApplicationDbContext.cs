@@ -77,7 +77,7 @@ namespace SolarEnergy.Data
                 entity.HasKey(e => e.QuoteId);
                 entity.Property(e => e.ClientId).IsRequired().HasMaxLength(450);
                 entity.Property(e => e.CompanyId).IsRequired().HasMaxLength(450);
-                entity.Property(e => e.MonthlyConsumptionKwh).HasColumnType("decimal(18,2)");
+                entity.Property(e => e.MonthlyConsumptionKwh).IsRequired(); // Agora é int, não precisa de HasColumnType
                 entity.Property(e => e.ServiceType).IsRequired().HasMaxLength(50);
                 entity.Property(e => e.Message).HasMaxLength(1000);
                 entity.Property(e => e.Status).IsRequired().HasMaxLength(50);

@@ -18,8 +18,8 @@ namespace SolarEnergy.Models
 
         [Required]
         [Display(Name = "Consumo Mensal (kWh)")]
-        [Range(0.01, double.MaxValue, ErrorMessage = "O consumo mensal deve ser maior que zero")]
-        public decimal MonthlyConsumptionKwh { get; set; }
+        [Range(1, 99999, ErrorMessage = "O consumo mensal deve ser entre 1 e 99.999 kWh")]
+        public int MonthlyConsumptionKwh { get; set; }
 
         [Required]
         [Display(Name = "Tipo de Serviço")]

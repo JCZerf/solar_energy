@@ -11,8 +11,8 @@ namespace SolarEnergy.ViewModels
 
         [Required(ErrorMessage = "O consumo mensal é obrigatório")]
         [Display(Name = "Consumo Médio Mensal (kWh)")]
-        [Range(0.01, 99999.99, ErrorMessage = "O consumo deve ser maior que zero e menor que 100.000 kWh")]
-        public decimal MonthlyConsumptionKwh { get; set; }
+        [Range(1, 99999, ErrorMessage = "O consumo deve ser entre 1 e 99.999 kWh")]
+        public int MonthlyConsumptionKwh { get; set; }
 
         [Required(ErrorMessage = "O tipo de serviço é obrigatório")]
         [Display(Name = "Tipo de Serviço")]
@@ -33,7 +33,7 @@ namespace SolarEnergy.ViewModels
     {
         public int QuoteId { get; set; }
         public string CompanyName { get; set; } = string.Empty;
-        public decimal MonthlyConsumptionKwh { get; set; }
+        public int MonthlyConsumptionKwh { get; set; }
         public string ServiceType { get; set; } = string.Empty;
         public DateTime RequestDate { get; set; }
         public string Status { get; set; } = string.Empty;
@@ -46,7 +46,7 @@ namespace SolarEnergy.ViewModels
         public int QuoteId { get; set; }
         public string CompanyName { get; set; } = string.Empty;
         public string CompanyId { get; set; } = string.Empty;
-        public decimal MonthlyConsumptionKwh { get; set; }
+        public int MonthlyConsumptionKwh { get; set; }
         public string ServiceType { get; set; } = string.Empty;
         public string? Message { get; set; }
         public DateTime RequestDate { get; set; }
