@@ -218,7 +218,7 @@
                         <div class="card-body text-center p-4">
                             <h5 class="text-solar-blue fw-bold mb-3">Interessado nos serviços?</h5>
                             <p class="text-muted small mb-4">Solicite um orçamento personalizado e gratuito para seu projeto de energia solar.</p>
-                            <a href="@Url.Action("Quotes", "Home")" class="btn btn-solar-orange btn-lg w-100">
+                            <a href="@Url.Action("Request", "Quote", new { companyId = Model.Id })" class="btn btn-solar-orange btn-lg w-100">
                                 <i class="fas fa-file-signature me-2"></i>SOLICITAR ORÇAMENTO
                             </a>
                         </div>

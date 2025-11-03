@@ -43,7 +43,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link @(currentAction == "Quotes" ? "active" : string.Empty)" asp-controller="Home" asp-action="Quotes">
+                                <a class="nav-link @(currentController == "Quote" && (currentAction == "MyQuotes" || currentAction == "Quotes") ? "active" : string.Empty)" asp-controller="Quote" asp-action="MyQuotes">
                                     Orçamentos
                                 </a>
                             </li>

@@ -12,6 +12,8 @@ namespace SolarEnergy.Data
         }
 
         public DbSet<CompanyReview> CompanyReviews { get; set; }
+        public DbSet<Quote> Quotes { get; set; }
+        public DbSet<Proposal> Proposals { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -66,6 +68,50 @@ namespace SolarEnergy.Data
 
                 // Índice único para garantir que um usuário só pode avaliar uma empresa uma vez
                 entity.HasIndex(e => new { e.CompanyId, e.ReviewerId }).IsUnique();
+            });
+
+            // Configuração da entidade Quote
+            builder.Entity<Quote>(entity =>
+            {
+                entity.ToTable("Quotes");
+                entity.HasKey(e => e.QuoteId);
+                entity.Property(e => e.ClientId).IsRequired().HasMaxLength(450);
+                entity.Property(e => e.CompanyId).IsRequired().HasMaxLength(450);
+                entity.Property(e => e.MonthlyConsumptionKwh).HasColumnType("decimal(18,2)");
+                entity.Property(e => e.ServiceType).IsRequired().HasMaxLength(50);
+                entity.Property(e => e.Message).HasMaxLength(1000);
+                entity.Property(e => e.Status).IsRequired().HasMaxLength(50);
+
+                // Relacionamentos
+                entity.HasOne(e => e.Client)
+                    .WithMany()
+                    .HasForeignKey(e => e.ClientId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(e => e.Company)
+                    .WithMany()
+                    .HasForeignKey(e => e.CompanyId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                // Índice único para garantir que um cliente só pode solicitar um orçamento por empresa
+                entity.HasIndex(e => new { e.ClientId, e.CompanyId }).IsUnique();
+            });
+
+            // Configuração da entidade Proposal
+            builder.Entity<Proposal>(entity =>
+            {
+                entity.ToTable("Proposals");
+                entity.HasKey(e => e.ProposalId);
+                entity.Property(e => e.Value).HasColumnType("decimal(18,2)");
+                entity.Property(e => e.Description).HasMaxLength(2000);
+                entity.Property(e => e.EstimatedMonthlySavings).HasColumnType("decimal(18,2)");
+                entity.Property(e => e.Status).IsRequired().HasMaxLength(50);
+
+                // Relacionamento
+                entity.HasOne(e => e.Quote)
+                    .WithMany(q => q.Proposals)
+                    .HasForeignKey(e => e.QuoteId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }
