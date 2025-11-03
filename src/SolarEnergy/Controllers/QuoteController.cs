@@ -29,6 +29,8 @@ namespace SolarEnergy.Controllers
         [HttpGet]
         public async Task<IActionResult> Request(string companyId)
         {
+            await SetUserTypeInViewData();
+            
             if (string.IsNullOrEmpty(companyId))
             {
                 return NotFound();
@@ -76,6 +78,8 @@ namespace SolarEnergy.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Request(RequestQuoteViewModel model)
         {
+            await SetUserTypeInViewData();
+            
             if (!ModelState.IsValid)
             {
                 // Recarregar dados da empresa se houver erro
@@ -133,6 +137,8 @@ namespace SolarEnergy.Controllers
         [HttpGet]
         public async Task<IActionResult> MyQuotes()
         {
+            await SetUserTypeInViewData();
+            
             var currentUser = await _userManager.GetUserAsync(User);
             if (currentUser == null)
             {
@@ -211,6 +217,8 @@ namespace SolarEnergy.Controllers
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
+            await SetUserTypeInViewData();
+            
             var currentUser = await _userManager.GetUserAsync(User);
             if (currentUser == null)
             {
@@ -263,6 +271,18 @@ namespace SolarEnergy.Controllers
             };
 
             return View(model);
+        }
+
+        private async Task SetUserTypeInViewData()
+        {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user != null)
+                {
+                    ViewData["UserType"] = user.UserType;
+                }
+            }
         }
     }
 }

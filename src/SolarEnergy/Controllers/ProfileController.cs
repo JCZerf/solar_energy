@@ -36,6 +36,8 @@ namespace SolarEnergy.Controllers
                 return RedirectToAction("Login", "Auth");
             }
 
+            await SetUserTypeInViewData();
+
             // Se for empresa, direcionar para view específica
             if (user.UserType == UserType.Company)
             {
@@ -67,6 +69,7 @@ namespace SolarEnergy.Controllers
             if (!TryValidateModel(model))
             {
                 PopulateReadOnlyFields(model, user);
+                await SetUserTypeInViewData();
                 return View("Index", model);
             }
 
@@ -77,6 +80,7 @@ namespace SolarEnergy.Controllers
                 {
                     AddErrors(setEmailResult);
                     PopulateReadOnlyFields(model, user);
+                    await SetUserTypeInViewData();
                     return View("Index", model);
                 }
 
@@ -85,6 +89,7 @@ namespace SolarEnergy.Controllers
                 {
                     AddErrors(setUserNameResult);
                     PopulateReadOnlyFields(model, user);
+                    await SetUserTypeInViewData();
                     return View("Index", model);
                 }
             }
@@ -104,6 +109,7 @@ namespace SolarEnergy.Controllers
                 {
                     ModelState.AddModelError(nameof(model.ProfileImageFile), "Erro ao processar a imagem.");
                     PopulateReadOnlyFields(model, user);
+                    await SetUserTypeInViewData();
                     return View("Index", model);
                 }
             }
@@ -114,6 +120,7 @@ namespace SolarEnergy.Controllers
                 AddErrors(updateResult);
                 PopulateReadOnlyFields(model, user);
                 model.ProfileImagePath = user.ProfileImagePath;
+                await SetUserTypeInViewData();
                 return View("Index", model);
             }
 
@@ -147,6 +154,7 @@ namespace SolarEnergy.Controllers
             if (!TryValidateModel(model))
             {
                 PopulateCompanyReadOnlyFields(model, user);
+                await SetUserTypeInViewData();
                 return View("CompanyProfile", model);
             }
 
@@ -158,6 +166,7 @@ namespace SolarEnergy.Controllers
                 {
                     AddErrors(setEmailResult);
                     PopulateCompanyReadOnlyFields(model, user);
+                    await SetUserTypeInViewData();
                     return View("CompanyProfile", model);
                 }
 
@@ -166,6 +175,7 @@ namespace SolarEnergy.Controllers
                 {
                     AddErrors(setUserNameResult);
                     PopulateCompanyReadOnlyFields(model, user);
+                    await SetUserTypeInViewData();
                     return View("CompanyProfile", model);
                 }
             }
@@ -195,6 +205,7 @@ namespace SolarEnergy.Controllers
                 {
                     ModelState.AddModelError(nameof(model.ProfileImageFile), "Erro ao processar a imagem.");
                     PopulateCompanyReadOnlyFields(model, user);
+                    await SetUserTypeInViewData();
                     return View("CompanyProfile", model);
                 }
             }
@@ -205,6 +216,7 @@ namespace SolarEnergy.Controllers
                 AddErrors(updateResult);
                 PopulateCompanyReadOnlyFields(model, user);
                 model.ProfileImagePath = user.ProfileImagePath;
+                await SetUserTypeInViewData();
                 return View("CompanyProfile", model);
             }
 
@@ -317,6 +329,18 @@ namespace SolarEnergy.Controllers
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError(string.Empty, error.Description);
+            }
+        }
+
+        private async Task SetUserTypeInViewData()
+        {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user != null)
+                {
+                    ViewData["UserType"] = user.UserType;
+                }
             }
         }
     }

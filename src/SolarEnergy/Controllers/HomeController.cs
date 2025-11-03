@@ -30,6 +30,8 @@ namespace SolarEnergy.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
+            await SetUserTypeInViewData();
+            
             // Se o usuário está logado, redireciona para o dashboard apropriado
             if (User.Identity?.IsAuthenticated == true)
             {
@@ -47,49 +49,95 @@ namespace SolarEnergy.Controllers
 
                 return RedirectToAction(nameof(Dashboard));
             }
+            
             return View();
         }
 
         [AllowAnonymous]
-        public IActionResult About() => View();
+        public async Task<IActionResult> About()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [AllowAnonymous]
-        public IActionResult Contact() => View();
+        public async Task<IActionResult> Contact()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [AllowAnonymous]
-        public IActionResult Privacy() => View();
+        public async Task<IActionResult> Privacy()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         [AllowAnonymous]
-        public IActionResult Error()
+        public async Task<IActionResult> Error()
         {
+            await SetUserTypeInViewData();
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
 
         // Ações protegidas (exigem login)
         [Authorize]
-        public IActionResult Dashboard() => View();
+        public async Task<IActionResult> Dashboard()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [Authorize]
-        public IActionResult Leads() => View();
+        public async Task<IActionResult> Leads()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [Authorize]
-        public IActionResult AdminDashboard() => View();
+        public async Task<IActionResult> AdminDashboard()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [Authorize]
-        public IActionResult Simulation() => View();
+        public async Task<IActionResult> Simulation()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [Authorize]
-        public IActionResult Evaluations() => View();
+        public async Task<IActionResult> Evaluations()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [Authorize]
-        public IActionResult Quotes() => View();
+        public async Task<IActionResult> Quotes()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [Authorize]
-        public IActionResult CompanyPanel() => View();
+        public async Task<IActionResult> CompanyPanel()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [Authorize]
-        public IActionResult UserDashboard() => View();
+        public async Task<IActionResult> UserDashboard()
+        {
+            await SetUserTypeInViewData();
+            return View();
+        }
 
         [Authorize]
         public async Task<IActionResult> SearchCompanies(string? term)
@@ -136,6 +184,7 @@ namespace SolarEnergy.Controllers
                 Companies = companies
             };
 
+            await SetUserTypeInViewData();
             return View(model);
         }
 
@@ -207,6 +256,7 @@ namespace SolarEnergy.Controllers
                 HasUserAlreadyRated = hasUserAlreadyRated
             };
 
+            await SetUserTypeInViewData();
             return View(model);
         }
 
@@ -295,7 +345,20 @@ namespace SolarEnergy.Controllers
 
             ViewData["Title"] = "Central da Empresa";
             ViewBag.CompanyName = user.CompanyTradeName ?? user.CompanyLegalName ?? user.FullName;
+            await SetUserTypeInViewData();
             return View();
+        }
+
+        private async Task SetUserTypeInViewData()
+        {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user != null)
+                {
+                    ViewData["UserType"] = user.UserType;
+                }
+            }
         }
     }
 }

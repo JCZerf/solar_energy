@@ -25,7 +25,7 @@
                         </div>
                         <div>
                             <h1 class="company-name mb-1">@companyDisplayName</h1>
-                            <p class="company-email text-muted-dark mb-2">@Model.Email</p>
+                            <p class="company-email text-dark mb-2">@Model.Email</p>
                             <div class="company-status">
                                 <span class="badge @(Model.IsActive ? "bg-success" : "bg-danger") fs-6">
                                     <i class="fas @(Model.IsActive ? "fa-check-circle" : "fa-times-circle") me-1"></i>
@@ -67,7 +67,7 @@
                         <h5 class="text-dark fw-bold mb-1">@companyDisplayName</h5>
                         @if (!string.IsNullOrWhiteSpace(Model.CompanyLegalName) && Model.CompanyLegalName != companyDisplayName)
                         {
-                            <p class="text-muted-dark small mb-3">@Model.CompanyLegalName</p>
+                            <p class="text-muted small mb-3">@Model.CompanyLegalName</p>
                         }
                         <div class="company-info-stats">
                             <div class="info-stat-item">
@@ -88,7 +88,7 @@
                 <!-- Dados Críticos (Não Editáveis) -->
                 <div class="profile-critical-card mt-4">
                     <div class="card-header">
-                        <h6 class="mb-0">
+                        <h6 class="mb-0 text-white">
                             <i class="fas fa-lock me-2"></i>Dados Críticos (Não Editáveis)
                         </h6>
                     </div>
@@ -143,65 +143,70 @@
                             </h5>
                             <small class="text-white-50">Campos editáveis - atualize as informações da sua empresa</small>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body bg-white">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="CompanyTradeName" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="CompanyTradeName" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-tag text-primary me-2"></i>Nome Fantasia
                                         </label>
-                                        <input asp-for="CompanyTradeName" class="form-control form-control-styled" 
+                                        <input asp-for="CompanyTradeName" class="form-control text-dark" 
+                                               style="color: #000 !important; background-color: #fff !important;"
                                                placeholder="Digite o nome fantasia da empresa" />
-                                        <span asp-validation-for="CompanyTradeName" class="field-error"></span>
+                                        <span asp-validation-for="CompanyTradeName" class="text-danger small"></span>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="CompanyLegalName" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="CompanyLegalName" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-certificate text-primary me-2"></i>Razão Social
                                         </label>
-                                        <input asp-for="CompanyLegalName" class="form-control form-control-styled" 
+                                        <input asp-for="CompanyLegalName" class="form-control text-dark" 
+                                               style="color: #000 !important; background-color: #fff !important;"
                                                placeholder="Digite a razão social da empresa" />
-                                        <span asp-validation-for="CompanyLegalName" class="field-error"></span>
+                                        <span asp-validation-for="CompanyLegalName" class="text-danger small"></span>
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="form-field">
-                                        <label asp-for="CompanyDescription" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="CompanyDescription" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-align-left text-primary me-2"></i>Descrição da Empresa
                                         </label>
-                                        <textarea asp-for="CompanyDescription" class="form-control form-control-styled" rows="4" 
+                                        <textarea asp-for="CompanyDescription" class="form-control text-dark" rows="4" 
+                                                  style="color: #000 !important; background-color: #fff !important;"
                                                   placeholder="Descreva os serviços e diferenciais da sua empresa. Esta informação aparecerá na página pública da empresa."></textarea>
-                                        <span asp-validation-for="CompanyDescription" class="field-error"></span>
-                                        <div class="field-help">Esta descrição aparece na página pública da empresa e ajuda os clientes a conhecer seus serviços.</div>
+                                        <span asp-validation-for="CompanyDescription" class="text-danger small"></span>
+                                        <div class="form-text text-muted small">Esta descrição aparece na página pública da empresa e ajuda os clientes a conhecer seus serviços.</div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="ServiceType" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="ServiceType" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-solar-panel text-primary me-2"></i>Tipo de Serviço Solar
                                         </label>
-                                        <select asp-for="ServiceType" class="form-select form-control-styled">
+                                        <select asp-for="ServiceType" class="form-select text-dark" 
+                                                style="color: #000 !important; background-color: #fff !important;">
                                             <option value="">Selecione o tipo de serviço</option>
                                             <option value="@((int)SolarEnergy.Models.SolarServiceType.PanelSales)">Venda de Painéis Solares</option>
                                             <option value="@((int)SolarEnergy.Models.SolarServiceType.EnergyRental)">Aluguel de Energia Solar</option>
                                             <option value="@((int)SolarEnergy.Models.SolarServiceType.Both)">Venda e Aluguel</option>
                                         </select>
-                                        <span asp-validation-for="ServiceType" class="field-error"></span>
-                                        <div class="field-help">Define quais tipos de serviços sua empresa oferece aos clientes.</div>
+                                        <span asp-validation-for="ServiceType" class="text-danger small"></span>
+                                        <div class="form-text text-muted small">Define quais tipos de serviços sua empresa oferece aos clientes.</div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="IsActive" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="IsActive" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-toggle-on text-primary me-2"></i>Status da Empresa
                                         </label>
-                                        <select asp-for="IsActive" class="form-select form-control-styled">
+                                        <select asp-for="IsActive" class="form-select text-dark" 
+                                                style="color: #000 !important; background-color: #fff !important;">
                                             <option value="true">Ativa - Empresa visível nas buscas</option>
                                             <option value="false">Inativa - Empresa oculta das buscas</option>
                                         </select>
-                                        <span asp-validation-for="IsActive" class="field-error"></span>
-                                        <div class="field-help">Empresas inativas não aparecem nas buscas públicas dos clientes.</div>
+                                        <span asp-validation-for="IsActive" class="text-danger small"></span>
+                                        <div class="form-text text-muted small">Empresas inativas não aparecem nas buscas públicas dos clientes.</div>
                                     </div>
                                 </div>
                             </div>
@@ -216,57 +221,62 @@
                             </h5>
                             <small class="text-dark-50">Informações de contato visíveis para os clientes</small>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body bg-white">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="Email" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="Email" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-envelope text-warning me-2"></i>E-mail Corporativo
                                         </label>
-                                        <input asp-for="Email" class="form-control form-control-styled" type="email"
+                                        <input asp-for="Email" class="form-control text-dark" type="email"
+                                               style="color: #000 !important; background-color: #fff !important;"
                                                placeholder="contato@empresa.com" />
-                                        <span asp-validation-for="Email" class="field-error"></span>
+                                        <span asp-validation-for="Email" class="text-danger small"></span>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="CompanyWebsite" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="CompanyWebsite" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-globe text-warning me-2"></i>Site da Empresa
                                         </label>
-                                        <input asp-for="CompanyWebsite" class="form-control form-control-styled" type="url"
+                                        <input asp-for="CompanyWebsite" class="form-control text-dark" type="url"
+                                               style="color: #000 !important; background-color: #fff !important;"
                                                placeholder="https://www.empresa.com.br" />
-                                        <span asp-validation-for="CompanyWebsite" class="field-error"></span>
+                                        <span asp-validation-for="CompanyWebsite" class="text-danger small"></span>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="Phone" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="Phone" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-mobile-alt text-warning me-2"></i>Telefone Principal
                                         </label>
-                                        <input asp-for="Phone" class="form-control form-control-styled" 
+                                        <input asp-for="Phone" class="form-control text-dark" 
+                                               style="color: #000 !important; background-color: #fff !important;"
                                                placeholder="(11) 99999-9999" />
-                                        <span asp-validation-for="Phone" class="field-error"></span>
+                                        <span asp-validation-for="Phone" class="text-danger small"></span>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="CompanyPhone" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="CompanyPhone" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-phone text-warning me-2"></i>Telefone Comercial
                                         </label>
-                                        <input asp-for="CompanyPhone" class="form-control form-control-styled" 
+                                        <input asp-for="CompanyPhone" class="form-control text-dark" 
+                                               style="color: #000 !important; background-color: #fff !important;"
                                                placeholder="(11) 3333-3333" />
-                                        <span asp-validation-for="CompanyPhone" class="field-error"></span>
+                                        <span asp-validation-for="CompanyPhone" class="text-danger small"></span>
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="form-field">
-                                        <label asp-for="Location" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="Location" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-map-marker-alt text-warning me-2"></i>Localização
                                         </label>
-                                        <input asp-for="Location" class="form-control form-control-styled" 
+                                        <input asp-for="Location" class="form-control text-dark" 
+                                               style="color: #000 !important; background-color: #fff !important;"
                                                placeholder="São Paulo, SP" />
-                                        <span asp-validation-for="Location" class="field-error"></span>
-                                        <div class="field-help">Cidade e estado onde a empresa está localizada.</div>
+                                        <span asp-validation-for="Location" class="text-danger small"></span>
+                                        <div class="form-text text-muted small">Cidade e estado onde a empresa está localizada.</div>
                                     </div>
                                 </div>
                             </div>
@@ -281,27 +291,29 @@
                             </h5>
                             <small class="text-white-50">Dados do responsável atual e logo da empresa</small>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body bg-white">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="FullName" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="FullName" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-user text-info me-2"></i>Nome do Responsável Atual
                                         </label>
-                                        <input asp-for="FullName" class="form-control form-control-styled" 
+                                        <input asp-for="FullName" class="form-control text-dark" 
+                                               style="color: #000 !important; background-color: #fff !important;"
                                                placeholder="Nome completo do responsável" />
-                                        <span asp-validation-for="FullName" class="field-error"></span>
-                                        <div class="field-help">Nome da pessoa responsável pela empresa atualmente.</div>
+                                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                                        <div class="form-text text-muted small">Nome da pessoa responsável pela empresa atualmente.</div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-field">
-                                        <label asp-for="ProfileImageFile" class="field-label">
+                                    <div class="mb-3">
+                                        <label asp-for="ProfileImageFile" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-upload text-info me-2"></i>Logo da Empresa
                                         </label>
-                                        <input asp-for="ProfileImageFile" class="form-control form-control-styled" type="file" accept="image/*" />
-                                        <span asp-validation-for="ProfileImageFile" class="field-error"></span>
-                                        <div class="field-help">Formatos aceitos: JPG, PNG, GIF, SVG. Tamanho máximo: 2MB.</div>
+                                        <input asp-for="ProfileImageFile" class="form-control text-dark" type="file" accept="image/*" 
+                                               style="color: #000 !important; background-color: #fff !important;" />
+                                        <span asp-validation-for="ProfileImageFile" class="text-danger small"></span>
+                                        <div class="form-text text-muted small">Formatos aceitos: JPG, PNG, GIF, SVG. Tamanho máximo: 2MB.</div>
                                     </div>
                                 </div>
                             </div>

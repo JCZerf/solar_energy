@@ -46,7 +46,7 @@
 .company-name {
     font-size: 1.8rem;
     font-weight: 800;
-    color: #1a202c;
+    color: #1a202c !important;
     margin-bottom: 0.5rem;
     line-height: 1.2;
 }
@@ -72,14 +72,14 @@
 
 .profile-critical-card .card-header {
     background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    color: white;
+    color: white !important;
     border-radius: 14px 14px 0 0;
     padding: 1rem 1.5rem;
     border: none;
 }
 
 .profile-edit-card {
-    background: #ffffff;
+    background: #ffffff !important;
     border: 2px solid rgba(226, 232, 240, 0.6);
     border-radius: 16px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
@@ -106,51 +106,51 @@
 
 .profile-edit-card .card-body {
     padding: 2rem 1.5rem;
+    background-color: #ffffff !important;
 }
 
-/* Form fields */
-.form-field {
-    margin-bottom: 1.5rem;
+/* Form fields - Garantindo visibilidade */
+.profile-edit-card .form-control,
+.profile-edit-card .form-select {
+    color: #1f2937 !important;
+    background-color: #ffffff !important;
+    border: 2px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.95rem !important;
 }
 
-.field-label {
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: #374151;
-    margin-bottom: 0.75rem;
-    display: block;
+.profile-edit-card .form-control:focus,
+.profile-edit-card .form-select:focus {
+    color: #1f2937 !important;
+    background-color: #ffffff !important;
+    border-color: #ff6b35 !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25) !important;
+    outline: 0 !important;
 }
 
-.form-control-styled,
-.form-select {
-    border: 2px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 0.875rem 1rem;
-    font-size: 0.95rem;
-    transition: all 0.2s ease;
-    background-color: #ffffff;
+.profile-edit-card .form-control::placeholder {
+    color: #9ca3af !important;
+    opacity: 1 !important;
 }
 
-.form-control-styled:focus,
-.form-select:focus {
-    border-color: #ff6b35;
-    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
-    background-color: #ffffff;
+.profile-edit-card .form-label {
+    font-weight: 600 !important;
+    margin-bottom: 0.75rem !important;
+    color: #374151 !important;
+    font-size: 0.95rem !important;
 }
 
-.field-error {
-    color: #dc2626;
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-    display: block;
-    font-weight: 500;
+/* Textarea específico */
+.profile-edit-card textarea.form-control {
+    resize: vertical !important;
+    min-height: 100px !important;
 }
 
-.field-help {
-    color: #6b7280;
-    font-size: 0.825rem;
-    margin-top: 0.5rem;
-    line-height: 1.4;
+/* Select específico */
+.profile-edit-card select.form-select option {
+    color: #1f2937 !important;
+    background-color: #ffffff !important;
 }
 
 /* Critical fields */
@@ -164,9 +164,9 @@
 }
 
 .critical-label {
-    font-size: 0.825rem;
-    font-weight: 600;
-    color: #7c2d12;
+    font-size: 0.825rem !important;
+    font-weight: 600 !important;
+    color: #7c2d12 !important;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 0.25rem;
@@ -174,10 +174,10 @@
 }
 
 .critical-value {
-    font-size: 0.95rem;
-    color: #1f2937;
-    font-weight: 500;
-    background: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem !important;
+    color: #1f2937 !important;
+    font-weight: 500 !important;
+    background: rgba(255, 255, 255, 0.9) !important;
     padding: 0.5rem 0.75rem;
     border-radius: 6px;
     border: 1px solid rgba(239, 68, 68, 0.2);
@@ -197,17 +197,37 @@
 
 .info-stat-label {
     display: block;
-    font-size: 0.825rem;
-    color: #6b7280;
+    font-size: 0.825rem !important;
+    color: #6b7280 !important;
     margin-bottom: 0.25rem;
     font-weight: 500;
 }
 
 .info-stat-value {
     display: block;
-    font-weight: 700;
-    color: #1f2937;
-    font-size: 1rem;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+    font-size: 1rem !important;
+}
+
+/* Força cor dos textos para garantir visibilidade */
+.text-dark {
+    color: #1f2937 !important;
+}
+
+.company-email {
+    color: #4a5568 !important;
+}
+
+/* Form text help */
+.form-text {
+    color: #6b7280 !important;
+    font-size: 0.875rem !important;
+}
+
+/* Validation errors */
+.text-danger {
+    color: #dc2626 !important;
 }
 
 /* Responsive */
@@ -222,5 +242,11 @@
     
     .profile-edit-card .card-body {
         padding: 1.5rem 1rem;
+    }
+    
+    .profile-edit-card .form-control,
+    .profile-edit-card .form-select {
+        font-size: 1rem !important;
+        padding: 0.875rem 1rem !important;
     }
 }
