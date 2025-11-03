@@ -190,6 +190,7 @@ namespace SolarEnergy.Controllers
                 CompanyPhone = model.CompanyPhone,
                 CompanyWebsite = model.CompanyWebsite,
                 CompanyDescription = model.CompanyDescription,
+                ServiceType = model.ServiceType,
                 ResponsibleName = model.ResponsibleName,
                 ResponsibleCPF = model.ResponsibleCPF,
                 UserType = model.UserType,

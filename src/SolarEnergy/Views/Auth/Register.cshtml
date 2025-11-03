@@ -168,6 +168,23 @@
                                         <textarea asp-for="CompanyDescription" class="form-control" rows="3" placeholder="Conte-nos um pouco sobre sua empresa"></textarea>
                                         <span asp-validation-for="CompanyDescription" class="text-danger small"></span>
                                     </div>
+
+                                    <div class="mb-3">
+                                        <label asp-for="ServiceType" class="form-label fw-semibold">Tipo de Serviço Solar</label>
+                                        <select asp-for="ServiceType" class="form-select" id="ServiceType">
+                                            <option value="">Selecione o tipo de serviço</option>
+                                            <option value="@((int)SolarEnergy.Models.SolarServiceType.PanelSales)">Venda de Painéis Solares</option>
+                                            <option value="@((int)SolarEnergy.Models.SolarServiceType.EnergyRental)">Aluguel de Energia Solar</option>
+                                            <option value="@((int)SolarEnergy.Models.SolarServiceType.Both)">Venda e Aluguel</option>
+                                        </select>
+                                        <span asp-validation-for="ServiceType" class="text-danger small"></span>
+                                        <div class="form-text">
+                                            <small class="text-muted">
+                                                <i class="fas fa-info-circle me-1"></i>
+                                                Selecione o tipo de serviço que sua empresa oferece aos clientes.
+                                            </small>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <div class="row">

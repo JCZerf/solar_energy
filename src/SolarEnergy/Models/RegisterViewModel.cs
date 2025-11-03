@@ -50,6 +50,9 @@ namespace SolarEnergy.Models
         [StringLength(500, ErrorMessage = "A descrição deve ter no máximo 500 caracteres")]
         public string? CompanyDescription { get; set; }
 
+        [Display(Name = "Tipo de Serviço Solar")]
+        public SolarServiceType? ServiceType { get; set; }
+
         [Display(Name = "Nome do Responsável")]
         [StringLength(100, ErrorMessage = "O nome do responsável deve ter no máximo 100 caracteres")]
         public string? ResponsibleName { get; set; }
