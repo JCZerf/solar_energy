@@ -46,6 +46,7 @@ namespace SolarEnergy.ViewModels
         public int QuoteId { get; set; }
         public string CompanyName { get; set; } = string.Empty;
         public string CompanyId { get; set; } = string.Empty;
+        public string? CompanyProfileImagePath { get; set; }
         public int MonthlyConsumptionKwh { get; set; }
         public string ServiceType { get; set; } = string.Empty;
         public string? Message { get; set; }

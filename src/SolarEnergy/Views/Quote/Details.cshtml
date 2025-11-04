@@ -1,0 +1,471 @@
+@model SolarEnergy.ViewModels.QuoteDetailsViewModel
+@{
+    ViewData["Title"] = $"Detalhes do Orçamento - {Model.CompanyName}";
+    var userType = ViewData["UserType"] as SolarEnergy.Models.UserType?;
+    var isClient = userType == SolarEnergy.Models.UserType.Client;
+    var canEdit = isClient && (Model.Status == "Pendente" || Model.Status == "Em Análise");
+}
+
+<section class="bg-light py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb bg-transparent p-0 mb-3">
+                        <li class="breadcrumb-item">
+                            <a asp-controller="Quote" asp-action="MyQuotes" class="text-solar-orange text-decoration-none">
+                                <i class="fas fa-arrow-left me-1"></i>Voltar aos Orçamentos
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item active text-muted" aria-current="page">Detalhes</li>
+                    </ol>
+                </nav>
+
+                <!-- Header Card -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-solar-blue text-white py-3">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h4 class="mb-1">
+                                    <i class="fas fa-file-invoice me-2"></i>
+                                    Orçamento #@Model.QuoteId.ToString("D6")
+                                </h4>
+                                <p class="mb-0 opacity-75">
+                                    <i class="fas fa-building me-1"></i>
+                                    @Model.CompanyName
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <span class="badge @GetStatusBadgeClass(Model.Status) px-3 py-2 fs-6">
+                                    @Model.Status
+                                </span>
+                                <div class="small opacity-75 mt-1">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    Solicitado em @Model.RequestDate.ToString("dd/MM/yyyy")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Coluna Principal -->
+                    <div class="col-lg-8">
+                        <!-- Dados da Solicitação -->
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-header bg-transparent border-0 py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="text-solar-blue fw-bold mb-0">
+                                        <i class="fas fa-info-circle me-2 text-solar-orange"></i>
+                                        Dados da Solicitação
+                                    </h5>
+                                    @if (canEdit)
+                                    {
+                                        <button type="button" class="btn btn-outline-solar-orange btn-sm" onclick="toggleEditMode()">
+                                            <i class="fas fa-edit me-1"></i>
+                                            <span id="edit-btn-text">Editar</span>
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form id="quote-form" asp-action="UpdateQuote" method="post" style="display: none;">
+                                    <input type="hidden" name="QuoteId" value="@Model.QuoteId" />
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold text-solar-blue">
+                                                <i class="fas fa-bolt me-1 text-solar-orange"></i>
+                                                Consumo Médio Mensal
+                                            </label>
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" name="MonthlyConsumptionKwh" 
+                                                       value="@Model.MonthlyConsumptionKwh" min="1" max="99999" required>
+                                                <span class="input-group-text bg-solar-orange text-white">kWh</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold text-solar-blue">
+                                                <i class="fas fa-cogs me-1 text-solar-orange"></i>
+                                                Tipo de Serviço
+                                            </label>
+                                            <select class="form-select" name="ServiceType" required>
+                                                @{
+                                                    var isVendaPaineis = Model.ServiceType == "Venda de Painéis";
+                                                    var isAluguelEnergia = Model.ServiceType == "Aluguel de Energia";
+                                                    var isConsultoria = Model.ServiceType == "Consultoria";
+                                                }
+                                                <option value="Venda de Painéis" selected="@isVendaPaineis">Venda de Painéis Solares</option>
+                                                <option value="Aluguel de Energia" selected="@isAluguelEnergia">Aluguel de Energia Solar</option>
+                                                <option value="Consultoria" selected="@isConsultoria">Consultoria</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label fw-semibold text-solar-blue">
+                                                <i class="fas fa-comment me-1 text-solar-orange"></i>
+                                                Mensagem Adicional
+                                            </label>
+                                            <textarea class="form-control" name="Message" rows="4" 
+                                                      placeholder="Descreva detalhes específicos sobre seu projeto...">@Model.Message</textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-solar-orange">
+                                            <i class="fas fa-save me-1"></i>Salvar Alterações
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary" onclick="cancelEdit()">
+                                            <i class="fas fa-times me-1"></i>Cancelar
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Visualização dos dados -->
+                                <div id="quote-display">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-4">
+                                            <div class="info-card p-3 rounded bg-light border-start border-solar-orange border-4">
+                                                <div class="d-flex align-items-center mb-2">
+                                                    <div class="info-icon me-3">
+                                                        <i class="fas fa-bolt text-solar-orange fs-5"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="text-solar-blue fw-bold mb-0">Consumo Médio Mensal</h6>
+                                                        <small class="text-muted">Baseado na sua conta de energia</small>
+                                                    </div>
+                                                </div>
+                                                <p class="fs-4 fw-bold text-solar-orange mb-0">
+                                                    @Model.MonthlyConsumptionKwh.ToString("N0") <small class="fs-6 text-muted">kWh</small>
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 mb-4">
+                                            <div class="info-card p-3 rounded bg-light border-start border-solar-orange border-4">
+                                                <div class="d-flex align-items-center mb-2">
+                                                    <div class="info-icon me-3">
+                                                        <i class="fas fa-cogs text-solar-orange fs-5"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="text-solar-blue fw-bold mb-0">Tipo de Serviço</h6>
+                                                        <small class="text-muted">Modalidade solicitada</small>
+                                                    </div>
+                                                </div>
+                                                <p class="fw-semibold text-secondary mb-0">@Model.ServiceType</p>
+                                            </div>
+                                        </div>
+
+                                        @if (!string.IsNullOrEmpty(Model.Message))
+                                        {
+                                            <div class="col-12 mb-3">
+                                                <div class="info-card p-3 rounded bg-light border-start border-solar-orange border-4">
+                                                    <div class="d-flex align-items-center mb-2">
+                                                        <div class="info-icon me-3">
+                                                            <i class="fas fa-comment text-solar-orange fs-5"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="text-solar-blue fw-bold mb-0">Mensagem Adicional</h6>
+                                                            <small class="text-muted">Informações fornecidas</small>
+                                                        </div>
+                                                    </div>
+                                                    <p class="text-secondary mb-0 lh-base">@Model.Message</p>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    @if (canEdit)
+                                    {
+                                        <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                                            <div class="d-flex">
+                                                <i class="fas fa-info-circle text-info me-3 mt-1"></i>
+                                                <div>
+                                                    <h6 class="text-info fw-bold mb-1">Você pode editar</h6>
+                                                    <p class="mb-0 small">
+                                                        Enquanto sua solicitação não receber uma proposta, você pode alterar o consumo médio, 
+                                                        tipo de serviço ou adicionar informações adicionais.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Propostas Recebidas -->
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-transparent border-0 py-3">
+                                <h5 class="text-solar-blue fw-bold mb-0">
+                                    <i class="fas fa-file-contract me-2 text-solar-orange"></i>
+                                    Propostas Recebidas
+                                    @if (Model.Proposals.Any())
+                                    {
+                                        <span class="badge bg-solar-orange ms-2">@Model.Proposals.Count</span>
+                                    }
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                @if (Model.Proposals.Any())
+                                {
+                                    <div class="proposals-list">
+                                        @foreach (var proposal in Model.Proposals.OrderByDescending(p => p.ProposalDate))
+                                        {
+                                            <div class="proposal-card border rounded p-4 mb-4 position-relative">
+                                                <!-- Status Badge -->
+                                                <div class="position-absolute top-0 end-0 m-3">
+                                                    <span class="badge @GetProposalStatusBadgeClass(proposal.Status)">
+                                                        @proposal.Status
+                                                    </span>
+                                                </div>
+
+                                                <div class="row">
+                                                    <!-- Valor da Proposta -->
+                                                    <div class="col-md-4 mb-3">
+                                                        <div class="text-center p-3 bg-solar-orange bg-opacity-10 rounded">
+                                                            <h3 class="text-solar-orange fw-bold mb-1">
+                                                                @proposal.Value.ToString("C", new System.Globalization.CultureInfo("pt-BR"))
+                                                            </h3>
+                                                            <small class="text-muted">Valor Total</small>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Detalhes da Proposta -->
+                                                    <div class="col-md-8">
+                                                        <div class="row">
+                                                            @if (proposal.InstallationTimeframe.HasValue)
+                                                            {
+                                                                <div class="col-6 mb-3">
+                                                                    <div class="d-flex align-items-center">
+                                                                        <i class="fas fa-calendar-check text-solar-orange me-2"></i>
+                                                                        <div>
+                                                                            <small class="text-muted d-block">Prazo de Instalação</small>
+                                                                            <strong>@proposal.InstallationTimeframe dias</strong>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            }
+
+                                                            @if (proposal.Warranty.HasValue)
+                                                            {
+                                                                <div class="col-6 mb-3">
+                                                                    <div class="d-flex align-items-center">
+                                                                        <i class="fas fa-shield-alt text-solar-orange me-2"></i>
+                                                                        <div>
+                                                                            <small class="text-muted d-block">Garantia</small>
+                                                                            <strong>@proposal.Warranty anos</strong>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            }
+
+                                                            @if (proposal.EstimatedMonthlySavings.HasValue)
+                                                            {
+                                                                <div class="col-12 mb-3">
+                                                                    <div class="d-flex align-items-center">
+                                                                        <i class="fas fa-piggy-bank text-solar-orange me-2"></i>
+                                                                        <div>
+                                                                            <small class="text-muted d-block">Economia Mensal Estimada</small>
+                                                                            <strong class="text-success">
+                                                                                @proposal.EstimatedMonthlySavings.Value.ToString("C", new System.Globalization.CultureInfo("pt-BR"))
+                                                                            </strong>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                @if (!string.IsNullOrEmpty(proposal.Description))
+                                                {
+                                                    <div class="mt-3 pt-3 border-top">
+                                                        <h6 class="text-solar-blue fw-bold mb-2">
+                                                            <i class="fas fa-file-alt me-1"></i>Descrição da Proposta
+                                                        </h6>
+                                                        <p class="text-muted mb-0 lh-base">@proposal.Description</p>
+                                                    </div>
+                                                }
+
+                                                <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
+                                                    <div class="text-muted small">
+                                                        <i class="fas fa-clock me-1"></i>
+                                                        Enviado em @proposal.ProposalDate.ToString("dd/MM/yyyy 'às' HH:mm")
+                                                        @if (proposal.ValidUntil.HasValue)
+                                                        {
+                                                            <span class="ms-3">
+                                                                <i class="fas fa-calendar-times me-1"></i>
+                                                                Válida até @proposal.ValidUntil.Value.ToString("dd/MM/yyyy")
+                                                            </span>
+                                                        }
+                                                    </div>
+
+                                                    @if (proposal.Status == "Ativa" && isClient)
+                                                    {
+                                                        <div class="btn-group">
+                                                            <button type="button" class="btn btn-success btn-sm">
+                                                                <i class="fas fa-check me-1"></i>Aceitar
+                                                            </button>
+                                                            <button type="button" class="btn btn-outline-danger btn-sm">
+                                                                <i class="fas fa-times me-1"></i>Recusar
+                                                            </button>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-center py-5">
+                                        <div class="mb-4">
+                                            <i class="fas fa-hourglass-half fa-4x text-muted opacity-50"></i>
+                                        </div>
+                                        <h5 class="text-muted mb-3">Aguardando Proposta</h5>
+                                        <p class="text-muted mb-4">
+                                            Sua solicitação foi enviada para <strong>@Model.CompanyName</strong>.
+                                            <br>A empresa analisará seus dados e enviará uma proposta personalizada em breve.
+                                        </p>
+                                        <div class="alert alert-info bg-info bg-opacity-10 border-0">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-info-circle text-info me-3"></i>
+                                                <div class="text-start">
+                                                    <strong>O que acontece agora?</strong>
+                                                    <ul class="mb-0 mt-2 small">
+                                                        <li>A empresa receberá seus dados e analisará suas necessidades</li>
+                                                        <li>Será elaborada uma proposta personalizada para seu perfil</li>
+                                                        <li>Você receberá a proposta aqui mesmo nesta tela</li>
+                                                        <li>Poderá aceitar, recusar ou solicitar ajustes</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="col-lg-4">
+                        <div class="sticky-top" style="top: 20px;">
+                            <!-- Informações da Empresa -->
+                            <div class="card border-0 shadow-sm mb-4">
+                                <div class="card-header bg-transparent border-0 py-3">
+                                    <h6 class="text-solar-blue fw-bold mb-0">
+                                        <i class="fas fa-building me-2 text-solar-orange"></i>
+                                        Sobre a Empresa
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        @if (!string.IsNullOrEmpty(Model.CompanyProfileImagePath))
+                                        {
+                                            <img src="@Model.CompanyProfileImagePath" alt="@Model.CompanyName" 
+                                                 class="company-avatar rounded-circle border border-2 border-solar-orange" 
+                                                 style="width: 60px; height: 60px; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="company-avatar bg-solar-orange bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center border border-2 border-solar-orange border-opacity-25" style="width: 60px; height: 60px;">
+                                                <i class="fas fa-building text-solar-orange fs-4"></i>
+                                            </div>
+                                        }
+                                        <h6 class="mt-2 mb-1 fw-bold text-solar-blue">@Model.CompanyName</h6>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <a asp-controller="Home" asp-action="CompanyDetails" asp-route-id="@Model.CompanyId" 
+                                           class="btn btn-outline-solar-orange">
+                                            <i class="fas fa-info-circle me-2"></i>Ver Perfil Completo
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ações Rápidas -->
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-transparent border-0 py-3">
+                                    <h6 class="text-solar-blue fw-bold mb-0">
+                                        <i class="fas fa-bolt me-2 text-solar-orange"></i>
+                                        Ações Rápidas
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <a asp-controller="Quote" asp-action="MyQuotes" class="btn btn-outline-solar-orange">
+                                            <i class="fas fa-list me-2"></i>Todos os Orçamentos
+                                        </a>
+                                        <a asp-controller="Home" asp-action="SearchCompanies" class="btn btn-outline-secondary">
+                                            <i class="fas fa-search me-2"></i>Buscar Outras Empresas
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function toggleEditMode() {
+        const display = document.getElementById('quote-display');
+        const form = document.getElementById('quote-form');
+        const btnText = document.getElementById('edit-btn-text');
+        
+        if (form.style.display === 'none') {
+            display.style.display = 'none';
+            form.style.display = 'block';
+            btnText.textContent = 'Cancelar';
+        } else {
+            display.style.display = 'block';
+            form.style.display = 'none';
+            btnText.textContent = 'Editar';
+        }
+    }
+    
+    function cancelEdit() {
+        const display = document.getElementById('quote-display');
+        const form = document.getElementById('quote-form');
+        const btnText = document.getElementById('edit-btn-text');
+        
+        display.style.display = 'block';
+        form.style.display = 'none';
+        btnText.textContent = 'Editar';
+    }
+</script>
+
+@functions {
+    private string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Pendente" => "bg-warning text-dark",
+            "Em Análise" => "bg-info text-white",
+            "Proposta Enviada" => "bg-success text-white",
+            "Aceito" => "bg-primary text-white",
+            "Recusado" => "bg-danger text-white",
+            "Cancelado" => "bg-secondary text-white",
+            _ => "bg-secondary text-white"
+        };
+    }
+    
+    private string GetProposalStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Ativa" => "bg-success",
+            "Aceita" => "bg-primary",
+            "Recusada" => "bg-danger",
+            "Expirada" => "bg-secondary",
+            _ => "bg-secondary"
+        };
+    }
+}
