@@ -83,6 +83,13 @@
                                         <span>Leads</span>
                                     </a>
                                 </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link nav-link-enhanced @(currentController == "Reports" && currentAction == "MonthlyReport" ? "active" : string.Empty)" asp-controller="Reports" asp-action="MonthlyReport">
+                                        <i class="fas fa-chart-bar me-2"></i>
+                                        <span>Relatórios</span>
+                                    </a>
+                                </li>
                             }
                             else if (isClient)
                             {
