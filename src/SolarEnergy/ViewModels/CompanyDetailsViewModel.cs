@@ -18,6 +18,8 @@ namespace SolarEnergy.ViewModels
         public List<CompanyReviewViewModel> Reviews { get; set; } = new();
         public bool CanUserReview { get; set; }
         public bool HasUserAlreadyRated { get; set; }
+        public bool HasExistingQuote { get; set; }
+        public int? ExistingQuoteId { get; set; }
     }
 
     public class CompanyReviewViewModel

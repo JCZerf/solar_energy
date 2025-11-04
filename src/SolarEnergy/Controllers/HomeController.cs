@@ -210,6 +210,15 @@ namespace SolarEnergy.Controllers
             var currentUser = await _userManager.GetUserAsync(User);
             var currentUserId = currentUser?.Id;
 
+            // Verificar se o usuário já tem orçamento com esta empresa
+            Quote? existingQuote = null;
+            if (currentUser != null && currentUser.UserType == UserType.Client)
+            {
+                existingQuote = await _context.Quotes
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(q => q.ClientId == currentUserId && q.CompanyId == id);
+            }
+
             // Buscar avaliações da empresa
             var reviews = await _context.CompanyReviews
                 .AsNoTracking()
@@ -254,7 +263,9 @@ namespace SolarEnergy.Controllers
                 TotalReviews = ratingsWithValues.Count,
                 Reviews = reviews,
                 CanUserReview = canUserReview,
-                HasUserAlreadyRated = hasUserAlreadyRated
+                HasUserAlreadyRated = hasUserAlreadyRated,
+                HasExistingQuote = existingQuote != null,
+                ExistingQuoteId = existingQuote?.QuoteId
             };
 
             await SetUserTypeInViewData();
