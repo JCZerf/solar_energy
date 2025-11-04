@@ -272,11 +272,13 @@
                                         <label asp-for="Location" class="form-label fw-semibold text-dark">
                                             <i class="fas fa-map-marker-alt text-warning me-2"></i>Localização
                                         </label>
-                                        <input asp-for="Location" class="form-control text-dark" 
+                                        <input asp-for="Location" class="form-control text-dark" data-city-search="true"
                                                style="color: #000 !important; background-color: #fff !important;"
-                                               placeholder="São Paulo, SP" />
+                                               placeholder="Digite o nome da cidade (ex: São Paulo, SP)" />
                                         <span asp-validation-for="Location" class="text-danger small"></span>
-                                        <div class="form-text text-muted small">Cidade e estado onde a empresa está localizada.</div>
+                                        <div class="form-text text-muted small">
+                                            <i class="fas fa-info-circle me-1"></i>Digite o nome da cidade e selecione uma das opções sugeridas para padronizar a localização.
+                                        </div>
                                     </div>
                                 </div>
                             </div>
