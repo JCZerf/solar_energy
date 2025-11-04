@@ -22,15 +22,19 @@
   --solar-blue-secondary-rgb: 44, 74, 107; /* RGB do azul secundário */
   --solar-gray-rgb: 107, 114, 128;     /* RGB do cinza */
   
-  /* Gradientes inspirados na logo */
-  --solar-gradient: linear-gradient(135deg, #1a2b3d 0%, #2c4a6b 50%, #3d5a7a 100%);
-  --solar-gradient-reverse: linear-gradient(135deg, #3d5a7a 0%, #2c4a6b 50%, #1a2b3d 100%);
-  --solar-gradient-subtle: linear-gradient(135deg, #1a2b3d 0%, rgba(28, 43, 61, 0.95) 100%);
+  /* Gradientes inspirados na logo - ATUALIZADOS para harmonia */
+  --solar-gradient: linear-gradient(135deg, #1a2b3d 0%, #0f172a 50%, #0f1419 100%);
+  --solar-gradient-reverse: linear-gradient(135deg, #0f1419 0%, #0f172a 50%, #1a2b3d 100%);
+  --solar-gradient-subtle: linear-gradient(135deg, #1a2b3d 0%, rgba(15, 23, 42, 0.95) 100%);
+  
+  /* Gradiente específico para navbar e footer */
+  --solar-dark-gradient: linear-gradient(135deg, #1a2b3d 0%, #0f172a 100%);
 }
 
 html {
   font-size: 14px;
   scroll-behavior: smooth;
+  height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -40,10 +44,19 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  margin: 0; /* Remove margin-bottom que estava causando o espaço */
+  padding: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
   color: var(--solar-gray-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Layout para garantir que o footer fique no final */
+main {
+  flex: 1;
 }
 
 /* ========================================
@@ -684,15 +697,35 @@ input[type="search"].form-control:focus {
 }
 
 /* ========================================
-   Navegação (inspirada na logo)
+   Navegação (inspirada na logo) - ATUALIZADA
    ======================================== */
 
 .navbar {
-  background: var(--solar-gradient) !important;
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+  background: var(--solar-dark-gradient) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 3px solid rgba(255, 107, 53, 0.4);
   z-index: 1030 !important;
   position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Efeito de textura no navbar */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="navbar-grid" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="0.8" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23navbar-grid)"/></svg>');
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.navbar .container {
+  position: relative;
+  z-index: 2;
 }
 
 .navbar-dark .navbar-nav .nav-link {
@@ -736,17 +769,31 @@ input[type="search"].form-control:focus {
   font-weight: 700;
   font-size: 1.5rem;
   color: var(--solar-white) !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
 /* ========================================
-   Enhanced Navbar Styles
+   Enhanced Navbar Styles - ATUALIZADO
    ======================================== */
 
 .navbar-enhanced {
-    border-bottom: 3px solid rgba(255, 107, 53, 0.3);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--solar-dark-gradient) !important;
+    border-bottom: 3px solid rgba(255, 107, 53, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="navbar-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.06)"/></pattern></defs><rect width="100" height="100" fill="url(%23navbar-pattern)"/></svg>');
+    opacity: 0.6;
+    pointer-events: none;
 }
 
 .navbar-enhanced .navbar-brand {
@@ -1426,12 +1473,33 @@ input[type="search"].form-control:focus {
 }
 
 /* ========================================
-   Footer (tema da logo)
+   Footer (tema da logo) - ATUALIZADO
    ======================================== */
 
 footer {
-  background: var(--solar-gradient) !important;
+  background: var(--solar-dark-gradient) !important;
   border-top: 3px solid var(--solar-orange);
+  margin-top: auto; /* Empurra o footer para o final */
+  position: relative;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Efeito de textura no footer */
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="footer-grid" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="0.8" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23footer-grid)"/></svg>');
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+footer .container {
+  position: relative;
+  z-index: 2;
 }
 
 footer .social-links a {
@@ -1442,6 +1510,32 @@ footer .social-links a {
 footer .social-links a:hover {
   color: var(--solar-orange) !important;
   transform: translateY(-3px) scale(1.1);
+}
+
+/* Links do footer melhorados */
+footer .footer-links a {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+footer .footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--solar-orange);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+footer .footer-links a:hover::after {
+  width: 100%;
+}
+
+footer .footer-links a:hover {
+  color: var(--solar-orange) !important;
 }
 
 /* ========================================
