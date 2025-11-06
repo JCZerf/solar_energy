@@ -2,78 +2,213 @@
     ViewData["Title"] = "Relatórios Mensais";
 }
 
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-12">
-            <h1>📊Relatórios Mensais</h1>
-            <p class="lead">Análise de desempenho do negócio</p>
-        </div>
-    </div>
-
-    <!-- Métricas Principais -->
-    <div class="row mt-4">
-        <div class="col-md-3 mb-4">
-            <div class="card text-white bg-primary">
-                <div class="card-body">
-                    <h5 class="card-title">Leads Recebidos</h5>
-                    <h2 class="card-text">45</h2>
-                    <p class="card-text">+12% vs mês anterior</p>
+<section style="background-color: #f8f9fa; min-height: 100vh; padding: 20px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 style="color: #374151; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: calc(1.325rem + .9vw);">
+                            Relatórios Mensais
+                        </h1>
+                        <p class="lead text-muted">Análise de desempenho e métricas do negócio</p>
+                    </div>
+                    <div>
+                        <select class="form-select" style="width: 200px;">
+                            <option selected>Últimos 3 meses</option>
+                            <option>Últimos 6 meses</option>
+                            <option>Este ano</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3 mb-4">
-            <div class="card text-white bg-success">
-                <div class="card-body">
-                    <h5 class="card-title">Taxa de Conversão</h5>
-                    <h2 class="card-text">28%</h2>
-                    <p class="card-text">+5% vs mês anterior</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3 mb-4">
-            <div class="card text-white bg-warning">
-                <div class="card-body">
-                    <h5 class="card-title">Faturamento</h5>
-                    <h2 class="card-text">R$ 12.540</h2>
-                    <p class="card-text">+18% vs mês anterior</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3 mb-4">
-            <div class="card text-white bg-info">
-                <div class="card-body">
-                    <h5 class="card-title">Avaliação Média</h5>
-                    <h2 class="card-text">4.5 ⭐</h2>
-                    <p class="card-text">Baseado em 28 avaliações</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Gráfico Simples -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5>Crescimento de Leads</h5>
-                </div>
-                <div class="card-body">
-                    <div class="graph-container">
-                        <div class="graph-bar" style="height: 60px; width: 80%; background: #4CAF50; margin: 10px 0;">
-                            <span class="graph-label">Jan: 25 leads</span>
+        <div class="row mt-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);">
+                    <div class="card-body text-white">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title mb-2">LEADS RECEBIDOS</h6>
+                                <h2 class="mb-0">45</h2>
+                                <small class="opacity-75">+12% vs anterior</small>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-bullseye fa-2x opacity-50"></i>
+                            </div>
                         </div>
-                        <div class="graph-bar" style="height: 80px; width: 80%; background: #2196F3; margin: 10px 0;">
-                            <span class="graph-label">Fev: 35 leads</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+                    <div class="card-body text-white">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title mb-2">TAXA DE CONVERSÃO</h6>
+                                <h2 class="mb-0">28%</h2>
+                                <small class="opacity-75">+5% vs anterior</small>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-chart-line fa-2x opacity-50"></i>
+                            </div>
                         </div>
-                        <div class="graph-bar" style="height: 100px; width: 80%; background: #FF9800; margin: 10px 0;">
-                            <span class="graph-label">Mar: 45 leads</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #ea580c 0%, #fb923c 100%);">
+                    <div class="card-body text-white">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title mb-2">FATURAMENTO</h6>
+                                <h2 class="mb-0">R$ 12.540</h2>
+                                <small class="opacity-75">+18% vs anterior</small>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-dollar-sign fa-2x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);">
+                    <div class="card-body text-white">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title mb-2">AVALIAÇÃO MÉDIA</h6>
+                                <h2 class="mb-0">4.5 <small class="fs-6">⭐</small></h2>
+                                <small class="opacity-75">28 avaliações</small>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-star fa-2x opacity-50"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="row mt-4">
+            <div class="col-lg-8 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-chart-bar me-2"></i>Crescimento de Leads
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="graph-container p-3">
+                            <div class="d-flex align-items-end mb-3">
+                                <div class="me-3 text-center" style="width: 80px;">
+                                    <div class="bg-primary rounded-top" style="height: 60px; width: 50px; margin: 0 auto;"></div>
+                                    <small class="text-muted">Jan</small>
+                                    <div class="fw-bold">25</div>
+                                </div>
+                                <div class="me-3 text-center" style="width: 80px;">
+                                    <div class="bg-success rounded-top" style="height: 80px; width: 50px; margin: 0 auto;"></div>
+                                    <small class="text-muted">Fev</small>
+                                    <div class="fw-bold">35</div>
+                                </div>
+                                <div class="me-3 text-center" style="width: 80px;">
+                                    <div class="bg-warning rounded-top" style="height: 100px; width: 50px; margin: 0 auto;"></div>
+                                    <small class="text-muted">Mar</small>
+                                    <div class="fw-bold">45</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-info-circle me-2"></i>Detalhes Adicionais
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <small class="text-muted">Custo por Lead (CPL)</small>
+                            <div class="fw-bold text-success">R$ 45,80</div>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted">Tempo Médio de Resposta</small>
+                            <div class="fw-bold text-info">2h 15min</div>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted">Empresas Ativas</small>
+                            <div class="fw-bold text-primary">18</div>
+                        </div>
+                        <div>
+                            <small class="text-muted">Satisfação do Cliente</small>
+                            <div class="fw-bold text-warning">92%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex gap-2 justify-content-end">
+                    <button class="btn" style="
+                        border: 2px solid #ff6b35;
+                        background: transparent;
+                        color: #ff6b35;
+                        border-radius: 8px;
+                        transition: all 0.3s ease;
+                        padding: 8px 16px;
+                    ">
+                        <i class="fas fa-download me-2"></i>Exportar Relatório
+                    </button>
+                    <button class="btn" style="
+                        border: 2px solid transparent;
+                        background: linear-gradient(135deg, #ff6b35 0%, #e55a2b 100%);
+                        color: #ffffff;
+                        border-radius: 8px;
+                        transition: all 0.3s ease;
+                        padding: 8px 16px;
+                    ">
+                        <i class="fas fa-sync-alt me-2" style="color: #ffffff;"></i>Atualizar Dados
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    if (this.style.background === 'transparent') {
+                        this.style.background = '#ff6b35';
+                        this.style.color = 'white';
+                    } else {
+                        this.style.opacity = '0.9';
+                        this.style.transform = 'translateY(-2px)';
+                    }
+                });
+
+                button.addEventListener('mouseleave', function() {
+                    if (this.innerHTML.includes('Exportar')) {
+                        this.style.background = 'transparent';
+                        this.style.color = '#ff6b35';
+                    } else {
+                        this.style.opacity = '1';
+                        this.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+        });
+    </script>
+}
