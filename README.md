@@ -29,6 +29,11 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 * URL da aplicação: [Solar Energy](http://20.220.170.200/)
 * Status: online
 * Ambiente: homologação
+
+ **Login Adm**
+
+* Login: admin@solarenergy.com
+* Senha: Admin123!
   
 **Login Usúario**
 
