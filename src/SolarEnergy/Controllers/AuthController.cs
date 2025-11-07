@@ -51,8 +51,7 @@ namespace SolarEnergy.Controllers
             if (result.Succeeded)
             {
                 _logger.LogInformation("User {Email} logged in successfully.", model.Email);
-                var loggedUser = await _userManager.FindByEmailAsync(model.Email);
-                return await RedirectAfterLoginAsync(returnUrl, loggedUser);
+                return RedirectToLocal(returnUrl);
             }
 
             if (result.IsLockedOut)
@@ -87,7 +86,7 @@ namespace SolarEnergy.Controllers
                 return View(model);
             }
 
-            // Custom validation based on user type
+         
             if (model.UserType == UserType.Company)
             {
                 if (string.IsNullOrEmpty(model.CNPJ))
@@ -96,7 +95,7 @@ namespace SolarEnergy.Controllers
                     return View(model);
                 }
 
-                // Check if CNPJ already exists
+               
                 var existingUserWithCNPJ = await _userManager.Users
                     .FirstOrDefaultAsync(u => u.CNPJ == model.CNPJ);
                 if (existingUserWithCNPJ != null)
@@ -143,7 +142,6 @@ namespace SolarEnergy.Controllers
                 }
 
                 model.Phone = model.CompanyPhone;
-                // Clear CPF if filled by mistake
                 model.CPF = null;
             }
             else
@@ -154,7 +152,6 @@ namespace SolarEnergy.Controllers
                     return View(model);
                 }
 
-                // Check if CPF already exists
                 var existingUserWithCPF = await _userManager.Users
                     .FirstOrDefaultAsync(u => u.CPF == model.CPF);
                 if (existingUserWithCPF != null)
@@ -163,7 +160,6 @@ namespace SolarEnergy.Controllers
                     return View(model);
                 }
 
-                // Clear CNPJ if filled by mistake
                 model.CNPJ = null;
                 model.CompanyLegalName = null;
                 model.CompanyTradeName = null;
@@ -190,7 +186,6 @@ namespace SolarEnergy.Controllers
                 CompanyPhone = model.CompanyPhone,
                 CompanyWebsite = model.CompanyWebsite,
                 CompanyDescription = model.CompanyDescription,
-                ServiceType = model.ServiceType,
                 ResponsibleName = model.ResponsibleName,
                 ResponsibleCPF = model.ResponsibleCPF,
                 UserType = model.UserType,
@@ -204,7 +199,6 @@ namespace SolarEnergy.Controllers
             {
                 _logger.LogInformation("User {Email} created successfully.", model.Email);
                 
-                // Add role based on user type
                 string roleName = model.UserType switch
                 {
                     UserType.Company => "Company",
@@ -212,20 +206,17 @@ namespace SolarEnergy.Controllers
                     _ => "Client"
                 };
 
-                // Check if role exists before adding
                 if (await _roleManager.RoleExistsAsync(roleName))
                 {
                     await _userManager.AddToRoleAsync(user, roleName);
                 }
 
-                // Show success message
                 TempData["SuccessMessage"] = "Conta criada com sucesso! Bem-vindo à Solar Energy.";
                 
                 await _signInManager.SignInAsync(user, isPersistent: false);
-                return await RedirectAfterLoginAsync(null, user);
+                return RedirectToAction("Index", "Home");
             }
 
-            // Translate Identity errors to more friendly messages
             foreach (var error in result.Errors)
             {
                 string friendlyMessage = error.Code switch
@@ -256,26 +247,16 @@ namespace SolarEnergy.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        private Task<IActionResult> RedirectAfterLoginAsync(string? returnUrl, ApplicationUser? user)
+        private IActionResult RedirectToLocal(string? returnUrl)
         {
-            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            if (Url.IsLocalUrl(returnUrl))
             {
-                return Task.FromResult<IActionResult>(Redirect(returnUrl));
+                return Redirect(returnUrl);
             }
-
-            if (user == null)
+            else
             {
-                return Task.FromResult<IActionResult>(RedirectToAction("Index", "Home"));
+                return RedirectToAction("Index", "Home");
             }
-
-            IActionResult destination = user.UserType switch
-            {
-                UserType.Company => RedirectToAction("CompanyRedirect", "Home"),
-                UserType.Administrator => RedirectToAction("AdminDashboard", "Home"),
-                _ => RedirectToAction("SearchCompanies", "Home")
-            };
-
-            return Task.FromResult(destination);
         }
     }
 }

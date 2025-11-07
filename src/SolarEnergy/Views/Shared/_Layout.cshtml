@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ï»¿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
@@ -8,218 +8,79 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/SolarEnergy.styles.css" asp-append-version="true" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
 @{
     var currentAction = ViewContext.RouteData.Values["Action"]?.ToString() ?? string.Empty;
     var currentController = ViewContext.RouteData.Values["Controller"]?.ToString() ?? string.Empty;
-    var isAuthenticated = User.Identity?.IsAuthenticated == true;
-    
-    // Verificar tipo de usuário pelo ViewData
-    var userTypeEnum = ViewData["UserType"] as SolarEnergy.Models.UserType?;
-    var isCompany = userTypeEnum == SolarEnergy.Models.UserType.Company;
-    var isAdmin = userTypeEnum == SolarEnergy.Models.UserType.Administrator;
-    var isClient = userTypeEnum == SolarEnergy.Models.UserType.Client;
-
-    // Active state para Início - incluir CompanyRedirect
-    var isHomeActive = (currentController == "Home" && (currentAction == "Index" || currentAction == "CompanyRedirect"));
+    var platformActions = new[] { "Leads", "AdminDashboard", "Simulation", "Evaluations", "Quotes", "CompanyPanel", "UserDashboard" };
+    var isPlatformActive = System.Array.IndexOf(platformActions, currentAction) >= 0;
 }
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-solar-blue shadow-sm navbar-enhanced">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-solar-blue shadow-sm">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
                     <img src="~/images/logo.png" alt="Solar Energy" class="navbar-logo me-2" />
                     <span class="fw-bold">SOLAR ENERGY</span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav me-auto align-items-lg-center">
-                        @if (isAuthenticated)
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : string.Empty)" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home me-1"></i>InÃ­cio
+                            </a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
                         {
-                            @if (isCompany || isAdmin)
-                            {
-                                <!-- Início - apenas para empresas e administradores -->
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(isHomeActive ? "active" : string.Empty)" asp-controller="Home" asp-action="Index">
-                                        <i class="fas fa-home me-2"></i>
-                                        <span>Início</span>
-                                    </a>
-                                </li>
-                            }
-
-                            @if (isCompany)
-                            {
-                                <!-- Menu específico para EMPRESAS -->
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
-                                        <i class="fas fa-chart-dashboard me-2"></i>
-                                        <span>Painel</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Quote" && currentAction == "MyQuotes" ? "active" : string.Empty)" asp-controller="Quote" asp-action="MyQuotes">
-                                        <i class="fas fa-file-invoice me-2"></i>
-                                        <span>Solicitações</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation">
-                                        <i class="fas fa-calculator me-2"></i>
-                                        <span>Simulador</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Evaluations" ? "active" : string.Empty)" asp-controller="Home" asp-action="Evaluations">
-                                        <i class="fas fa-star me-2"></i>
-                                        <span>Avaliações</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Leads" ? "active" : string.Empty)" asp-controller="Home" asp-action="Leads">
-                                        <i class="fas fa-users me-2"></i>
-                                        <span>Leads</span>
-                                    </a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Reports" && currentAction == "MonthlyReport" ? "active" : string.Empty)" asp-controller="Reports" asp-action="MonthlyReport">
-                                        <i class="fas fa-chart-bar me-2"></i>
-                                        <span>Relatórios</span>
-                                    </a>
-                                </li>
-                            }
-                            else if (isClient)
-                            {
-                                <!-- Menu específico para CLIENTES - SEM Início -->
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "SearchCompanies" ? "active" : string.Empty)" asp-controller="Home" asp-action="SearchCompanies">
-                                        <i class="fas fa-search me-2"></i>
-                                        <span>Buscar Empresas</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
-                                        <i class="fas fa-chart-dashboard me-2"></i>
-                                        <span>Painel</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Quote" && currentAction == "MyQuotes" ? "active" : string.Empty)" asp-controller="Quote" asp-action="MyQuotes">
-                                        <i class="fas fa-file-invoice me-2"></i>
-                                        <span>Orçamentos</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation">
-                                        <i class="fas fa-calculator me-2"></i>
-                                        <span>Simulador</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Evaluations" ? "active" : string.Empty)" asp-controller="Home" asp-action="Evaluations">
-                                        <i class="fas fa-star me-2"></i>
-                                        <span>Avaliações</span>
-                                    </a>
-                                </li>
-                            }
-                            else if (isAdmin)
-                            {
-                                <!-- Menu específico para ADMINISTRADORES -->
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "SearchCompanies" ? "active" : string.Empty)" asp-controller="Home" asp-action="SearchCompanies">
-                                        <i class="fas fa-search me-2"></i>
-                                        <span>Buscar Empresas</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
-                                        <i class="fas fa-chart-dashboard me-2"></i>
-                                        <span>Painel</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Quote" && currentAction == "MyQuotes" ? "active" : string.Empty)" asp-controller="Quote" asp-action="MyQuotes">
-                                        <i class="fas fa-file-invoice me-2"></i>
-                                        <span>Orçamentos</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation">
-                                        <i class="fas fa-calculator me-2"></i>
-                                        <span>Simulador</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Evaluations" ? "active" : string.Empty)" asp-controller="Home" asp-action="Evaluations">
-                                        <i class="fas fa-star me-2"></i>
-                                        <span>Avaliações</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Leads" ? "active" : string.Empty)" asp-controller="Home" asp-action="Leads">
-                                        <i class="fas fa-users me-2"></i>
-                                        <span>Leads</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "AdminDashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="AdminDashboard">
-                                        <i class="fas fa-shield-alt me-2"></i>
-                                        <span>Admin</span>
-                                    </a>
-                                </li>
-                            }
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
+                                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @(isPlatformActive ? "active" : string.Empty)" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-th-large me-1"></i>Plataforma
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li><a class="dropdown-item @(currentAction == "Leads" ? "active" : string.Empty)" asp-controller="Home" asp-action="Leads"><i class="fas fa-users me-2"></i>Leads</a></li>
+                                    <li><a class="dropdown-item @(currentAction == "AdminDashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="AdminDashboard"><i class="fas fa-shield-alt me-2"></i>Admin</a></li>
+                                    <li><a class="dropdown-item @(currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation"><i class="fas fa-calculator me-2"></i>Simulador</a></li>
+                                    <li><a class="dropdown-item @(currentAction == "Quotes" ? "active" : string.Empty)" asp-controller="Home" asp-action="Quotes"><i class="fas fa-file-invoice-dollar me-2"></i>OrÃ§amentos</a></li>
+                                    <li><a class="dropdown-item @(currentAction == "Evaluations" ? "active" : string.Empty)" asp-controller="Home" asp-action="Evaluations"><i class="fas fa-star-half-alt me-2"></i>AvaliaÃ§Ãµes</a></li>
+                                    <li><a class="dropdown-item @(currentAction == "CompanyPanel" ? "active" : string.Empty)" asp-controller="Home" asp-action="CompanyPanel"><i class="fas fa-building me-2"></i>Painel da Empresa</a></li>
+                                    <li><a class="dropdown-item @(currentAction == "UserDashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="UserDashboard"><i class="fas fa-user-astronaut me-2"></i>Dashboard UsuÃ¡rio</a></li>
+                                </ul>
+                            </li>
                         }
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "About" ? "active" : string.Empty)" asp-controller="Home" asp-action="About">
+                                <i class="fas fa-info-circle me-1"></i>Sobre
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Contact" ? "active" : string.Empty)" asp-controller="Home" asp-action="Contact">
+                                <i class="fas fa-envelope me-1"></i>Contato
+                            </a>
+                        </li>
                     </ul>
                     <ul class="navbar-nav">
-                        @if (isAuthenticated)
+                        @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle d-flex align-items-center nav-user-dropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-user-circle me-2 fs-5"></i>
-                                    <span class="d-none d-lg-inline fw-semibold">@(User.Identity?.Name ?? "Usuário")</span>
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-user me-1"></i>@(User.Identity?.Name ?? "UsuÃ¡rio")
                                 </a>
-                                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-enhanced">
-                                    <li>
-                                        <h6 class="dropdown-header d-flex align-items-center">
-                                            @if (isCompany)
-                                            {
-                                                <i class="fas fa-building text-primary me-2"></i>
-                                                <span>Empresa</span>
-                                            }
-                                            else if (isAdmin)
-                                            {
-                                                <i class="fas fa-shield-alt text-danger me-2"></i>
-                                                <span>Administrador</span>
-                                            }
-                                            else
-                                            {
-                                                <i class="fas fa-user text-success me-2"></i>
-                                                <span>Cliente</span>
-                                            }
-                                        </h6>
-                                    </li>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Profile" asp-action="Index"><i class="fas fa-user-cog me-1"></i>Perfil</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-1"></i>ConfiguraÃ§Ãµes</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
-                                        <a class="dropdown-item d-flex align-items-center" asp-controller="Profile" asp-action="Index">
-                                            <i class="fas fa-user-edit me-3"></i>
-                                            <span>Meu Perfil</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item d-flex align-items-center" href="#">
-                                            <i class="fas fa-cog me-3"></i>
-                                            <span>Configurações</span>
-                                        </a>
-                                    </li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li>
-                                        <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline w-100">
-                                            <button type="submit" class="dropdown-item d-flex align-items-center text-danger border-0 bg-transparent w-100">
-                                                <i class="fas fa-sign-out-alt me-3"></i>
-                                                <span>Sair</span>
+                                        <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+                                            <button type="submit" class="dropdown-item">
+                                                <i class="fas fa-sign-out-alt me-1"></i>Sair
                                             </button>
                                         </form>
                                     </li>
@@ -229,15 +90,13 @@
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link nav-link-enhanced" asp-controller="Auth" asp-action="Login">
-                                    <i class="fas fa-sign-in-alt me-2"></i>
-                                    <span>Entrar</span>
+                                <a class="nav-link" asp-controller="Auth" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt me-1"></i>Entrar
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="btn btn-solar-orange text-white ms-2 btn-register-enhanced" asp-controller="Auth" asp-action="Register">
-                                    <i class="fas fa-user-plus me-2"></i>
-                                    <span>Cadastrar</span>
+                                <a class="btn btn-solar-orange text-white ms-2" asp-controller="Auth" asp-action="Register">
+                                    <i class="fas fa-user-plus me-1"></i>Cadastrar
                                 </a>
                             </li>
                         }
@@ -247,7 +106,7 @@
         </nav>
     </header>
     
-    <!-- Notificações -->
+    <!-- NotificaÃ§Ãµes -->
     @if (TempData["SuccessMessage"] != null)
     {
         <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
@@ -268,6 +127,7 @@
     {
         <div class="alert alert-info alert-dismissible fade show m-3" role="alert">
             <i class="fas fa-info-circle me-2"></i>@TempData["InfoMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
     
@@ -288,7 +148,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <h5><i class="fas fa-solar-panel me-2"></i>Solar Energy</h5>
-                    <p class="mb-1">Energia limpa para um futuro sustentável</p>
+                    <p class="mb-1">Energia limpa para um futuro sustentÃ¡vel</p>
                     <p class="text-muted small">&copy; @DateTime.Now.Year - Solar Energy. Todos os direitos reservados.</p>
                 </div>
                 <div class="col-md-6 text-md-end">
@@ -297,10 +157,6 @@
                     </div>
                     <div class="mb-2">
                         <i class="fas fa-envelope me-1"></i>contato@solarenergy.com.br
-                    </div>
-                    <div class="mb-3 footer-links">
-                        <a class="text-white me-3" asp-controller="Home" asp-action="About"><i class="fas fa-info-circle me-1"></i>Sobre</a>
-                        <a class="text-white" asp-controller="Home" asp-action="Contact"><i class="fas fa-envelope me-1"></i>Contato</a>
                     </div>
                     <div class="social-links">
                         <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
