@@ -53,6 +53,10 @@ namespace SolarEnergy.ViewModels
         public DateTime RequestDate { get; set; }
         public string Status { get; set; } = string.Empty;
         public List<ProposalViewModel> Proposals { get; set; } = new();
+        
+        // Campos para resposta da empresa
+        public string? CompanyResponseMessage { get; set; }
+        public DateTime? CompanyResponseDate { get; set; }
     }
 
     public class ProposalViewModel

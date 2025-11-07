@@ -39,6 +39,14 @@ namespace SolarEnergy.Models
         [StringLength(50)]
         public string Status { get; set; } = "Pendente";
 
+        // Campos para resposta da empresa
+        [Display(Name = "Mensagem de Resposta da Empresa")]
+        [StringLength(2000, ErrorMessage = "A mensagem de resposta deve ter no máximo 2000 caracteres")]
+        public string? CompanyResponseMessage { get; set; }
+
+        [Display(Name = "Data da Resposta da Empresa")]
+        public DateTime? CompanyResponseDate { get; set; }
+
         // Navigation properties
         [ForeignKey("ClientId")]
         public virtual ApplicationUser Client { get; set; } = null!;
@@ -54,6 +62,13 @@ namespace SolarEnergy.Models
         {
             Status = newStatus;
         }
+
+        public void SetCompanyResponse(string message)
+        {
+            CompanyResponseMessage = message;
+            CompanyResponseDate = DateTime.Now;
+            Status = "Respondido";
+        }
     }
 
     public enum QuoteStatus
@@ -66,6 +81,9 @@ namespace SolarEnergy.Models
 
         [Display(Name = "Proposta Enviada")]
         ProposalSent,
+
+        [Display(Name = "Respondido")]
+        Responded,
 
         [Display(Name = "Aceito")]
         Accepted,
