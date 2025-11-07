@@ -27,7 +27,8 @@ namespace SolarEnergy.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Request(string companyId)
+        [ActionName("Request")]
+        public async Task<IActionResult> RequestQuote(string companyId)
         {
             await SetUserTypeInViewData();
             
@@ -71,12 +72,13 @@ namespace SolarEnergy.Controllers
                 ServiceTypeEnum = company.ServiceType
             };
 
-            return View(model);
+            return View("Request", model);
         }
 
         [HttpPost]
+        [ActionName("Request")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Request(RequestQuoteViewModel model)
+        public async Task<IActionResult> RequestQuotePost(RequestQuoteViewModel model)
         {
             await SetUserTypeInViewData();
             
@@ -93,7 +95,7 @@ namespace SolarEnergy.Controllers
                     model.CompanyWebsite = company.CompanyWebsite;
                     model.ServiceTypeEnum = company.ServiceType;
                 }
-                return View(model);
+                return View("Request", model);
             }
 
             var currentUser = await _userManager.GetUserAsync(User);
@@ -145,51 +147,16 @@ namespace SolarEnergy.Controllers
                 return RedirectToAction("Login", "Auth");
             }
 
+            // Redirecionar empresas para a tela de Leads
+            if (currentUser.UserType == UserType.Company)
+            {
+                return RedirectToAction("Leads", "Home");
+            }
+
+            // Administradores podem ver todos os orçamentos
             List<QuoteListViewModel> quotes;
 
-            if (currentUser.UserType == UserType.Client)
-            {
-                // Cliente vê seus orçamentos solicitados
-                quotes = await _context.Quotes
-                    .Include(q => q.Company)
-                    .Include(q => q.Proposals)
-                    .Where(q => q.ClientId == currentUser.Id)
-                    .OrderByDescending(q => q.RequestDate)
-                    .Select(q => new QuoteListViewModel
-                    {
-                        QuoteId = q.QuoteId,
-                        CompanyName = q.Company.CompanyTradeName ?? q.Company.CompanyLegalName ?? q.Company.FullName,
-                        MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
-                        ServiceType = q.ServiceType,
-                        RequestDate = q.RequestDate,
-                        Status = q.Status,
-                        HasProposal = q.Proposals.Any(),
-                        ProposalCount = q.Proposals.Count
-                    })
-                    .ToListAsync();
-            }
-            else if (currentUser.UserType == UserType.Company)
-            {
-                // Empresa vê orçamentos recebidos
-                quotes = await _context.Quotes
-                    .Include(q => q.Client)
-                    .Include(q => q.Proposals)
-                    .Where(q => q.CompanyId == currentUser.Id)
-                    .OrderByDescending(q => q.RequestDate)
-                    .Select(q => new QuoteListViewModel
-                    {
-                        QuoteId = q.QuoteId,
-                        CompanyName = q.Client.FullName, // Para empresa, mostra o nome do cliente
-                        MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
-                        ServiceType = q.ServiceType,
-                        RequestDate = q.RequestDate,
-                        Status = q.Status,
-                        HasProposal = q.Proposals.Any(),
-                        ProposalCount = q.Proposals.Count
-                    })
-                    .ToListAsync();
-            }
-            else
+            if (currentUser.UserType == UserType.Administrator)
             {
                 // Administrador vê todos os orçamentos
                 quotes = await _context.Quotes
@@ -201,6 +168,27 @@ namespace SolarEnergy.Controllers
                     {
                         QuoteId = q.QuoteId,
                         CompanyName = $"{q.Client.FullName} ? {(q.Company.CompanyTradeName ?? q.Company.CompanyLegalName ?? q.Company.FullName)}",
+                        MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
+                        ServiceType = q.ServiceType,
+                        RequestDate = q.RequestDate,
+                        Status = q.Status,
+                        HasProposal = q.Proposals.Any(),
+                        ProposalCount = q.Proposals.Count
+                    })
+                    .ToListAsync();
+            }
+            else
+            {
+                // Cliente vê apenas seus orçamentos solicitados
+                quotes = await _context.Quotes
+                    .Include(q => q.Company)
+                    .Include(q => q.Proposals)
+                    .Where(q => q.ClientId == currentUser.Id)
+                    .OrderByDescending(q => q.RequestDate)
+                    .Select(q => new QuoteListViewModel
+                    {
+                        QuoteId = q.QuoteId,
+                        CompanyName = q.Company.CompanyTradeName ?? q.Company.CompanyLegalName ?? q.Company.FullName,
                         MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
                         ServiceType = q.ServiceType,
                         RequestDate = q.RequestDate,
@@ -251,11 +239,14 @@ namespace SolarEnergy.Controllers
                 QuoteId = quote.QuoteId,
                 CompanyName = quote.Company.CompanyTradeName ?? quote.Company.CompanyLegalName ?? quote.Company.FullName,
                 CompanyId = quote.CompanyId,
+                CompanyProfileImagePath = quote.Company.ProfileImagePath,
                 MonthlyConsumptionKwh = quote.MonthlyConsumptionKwh,
                 ServiceType = quote.ServiceType,
                 Message = quote.Message,
                 RequestDate = quote.RequestDate,
                 Status = quote.Status,
+                CompanyResponseMessage = quote.CompanyResponseMessage,
+                CompanyResponseDate = quote.CompanyResponseDate,
                 Proposals = quote.Proposals.OrderByDescending(p => p.ProposalDate).Select(p => new ProposalViewModel
                 {
                     ProposalId = p.ProposalId,
@@ -271,6 +262,67 @@ namespace SolarEnergy.Controllers
             };
 
             return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateQuote(int quoteId, int monthlyConsumptionKwh, string serviceType, string? message)
+        {
+            await SetUserTypeInViewData();
+            
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null || currentUser.UserType != UserType.Client)
+            {
+                TempData["ErrorMessage"] = "Apenas clientes podem editar orçamentos.";
+                return RedirectToAction("MyQuotes");
+            }
+
+            var quote = await _context.Quotes
+                .Include(q => q.Proposals)
+                .FirstOrDefaultAsync(q => q.QuoteId == quoteId && q.ClientId == currentUser.Id);
+
+            if (quote == null)
+            {
+                return NotFound();
+            }
+
+            // Verificar se ainda pode editar (não pode ter propostas ativas)
+            if (quote.Proposals.Any(p => p.Status == "Ativa"))
+            {
+                TempData["ErrorMessage"] = "Não é possível editar orçamentos que já possuem propostas ativas.";
+                return RedirectToAction("Details", new { id = quoteId });
+            }
+
+            // Validações
+            if (monthlyConsumptionKwh < 1 || monthlyConsumptionKwh > 99999)
+            {
+                TempData["ErrorMessage"] = "O consumo mensal deve estar entre 1 e 99.999 kWh.";
+                return RedirectToAction("Details", new { id = quoteId });
+            }
+
+            if (string.IsNullOrEmpty(serviceType))
+            {
+                TempData["ErrorMessage"] = "O tipo de serviço é obrigatório.";
+                return RedirectToAction("Details", new { id = quoteId });
+            }
+
+            // Atualizar dados
+            quote.MonthlyConsumptionKwh = monthlyConsumptionKwh;
+            quote.ServiceType = serviceType;
+            quote.Message = message;
+
+            // Se estava em análise, volta para pendente
+            if (quote.Status == "Em Análise")
+            {
+                quote.Status = "Pendente";
+            }
+
+            await _context.SaveChangesAsync();
+
+            _logger.LogInformation("Quote {QuoteId} updated by client {ClientId}", quoteId, currentUser.Id);
+
+            TempData["SuccessMessage"] = "Orçamento atualizado com sucesso!";
+            return RedirectToAction("Details", new { id = quoteId });
         }
 
         private async Task SetUserTypeInViewData()

@@ -1,35 +1,27 @@
 @model List<SolarEnergy.ViewModels.QuoteListViewModel>
 @{
     ViewData["Title"] = "Meus Orçamentos";
-    var isCompany = User.IsInRole("Company");
-    var isAdmin = User.IsInRole("Administrator");
+    var userType = ViewData["UserType"] as SolarEnergy.Models.UserType?;
+    var isAdmin = userType == SolarEnergy.Models.UserType.Administrator;
 }
 
 <section class="py-5 bg-light">
     <div class="container">
         <div class="text-center mb-5">
             <span class="badge bg-solar-orange bg-opacity-75 text-uppercase fw-semibold px-3 py-2">
-                @if (isCompany)
+                @if (isAdmin)
                 {
-                    <text>Orçamentos Recebidos</text>
-                }
-                else if (isAdmin)
-                {
-                    <text>Todos os Orçamentos</text>
+                    <text>Administração - Todos os Orçamentos</text>
                 }
                 else
                 {
-                    <text>Meus Orçamentos</text>
+                    <text>Área do Cliente</text>
                 }
             </span>
             <h1 class="display-6 text-solar-blue fw-bold mt-3">
-                @if (isCompany)
+                @if (isAdmin)
                 {
-                    <text>Solicitações de Orçamento</text>
-                }
-                else if (isAdmin)
-                {
-                    <text>Gerenciar Orçamentos</text>
+                    <text>Gerenciar Todos os Orçamentos</text>
                 }
                 else
                 {
@@ -37,13 +29,13 @@
                 }
             </h1>
             <p class="text-muted lead">
-                @if (isCompany)
+                @if (isAdmin)
                 {
-                    <text>Gerencie as solicitações de orçamento recebidas</text>
+                    <text>Supervisão geral de todas as solicitações na plataforma</text>
                 }
                 else
                 {
-                    <text>Acompanhe o status dos seus orçamentos solicitados</text>
+                    <text>Acompanhe o status dos seus orçamentos e propostas recebidas</text>
                 }
             </p>
         </div>
@@ -57,21 +49,20 @@
                         <div class="card border-0 shadow-sm h-100 quote-card">
                             <div class="card-header bg-transparent border-0 pb-0">
                                 <div class="d-flex justify-content-between align-items-start">
-                                    <h6 class="fw-bold text-solar-blue mb-1">
-                                        @if (isAdmin)
-                                        {
-                                            <text>@quote.CompanyName</text>
-                                        }
-                                        else if (isCompany)
-                                        {
-                                            <text>Cliente: @quote.CompanyName</text>
-                                        }
-                                        else
-                                        {
-                                            <text>@quote.CompanyName</text>
-                                        }
-                                    </h6>
-                                    <span class="badge @GetStatusBadgeClass(quote.Status)">
+                                    <div class="flex-grow-1">
+                                        <h6 class="fw-bold text-solar-blue mb-1">
+                                            @if (isAdmin)
+                                            {
+                                                <span class="small text-muted">Solicitação #@quote.QuoteId.ToString("D6")</span><br>
+                                                <span class="fs-6">@quote.CompanyName</span>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-building me-1 text-solar-orange"></i>@quote.CompanyName
+                                            }
+                                        </h6>
+                                    </div>
+                                    <span class="badge @GetStatusBadgeClass(quote.Status) ms-2">
                                         @quote.Status
                                     </span>
                                 </div>
@@ -96,7 +87,7 @@
                                             <i class="fas fa-cogs text-solar-orange me-2"></i>
                                             <div>
                                                 <small class="text-muted d-block">Serviço</small>
-                                                <strong>@quote.ServiceType</strong>
+                                                <strong class="small">@quote.ServiceType</strong>
                                             </div>
                                         </div>
                                     </div>
@@ -107,20 +98,61 @@
                                     <div class="alert alert-success border-0 py-2 px-3 mb-3">
                                         <i class="fas fa-check-circle me-2"></i>
                                         <strong>@quote.ProposalCount</strong> proposta(s) recebida(s)
+                                        @if (!isAdmin)
+                                        {
+                                            <small class="d-block text-success">
+                                                <i class="fas fa-star me-1"></i>A empresa respondeu!
+                                            </small>
+                                        }
                                     </div>
                                 }
                                 else if (quote.Status == "Pendente")
                                 {
                                     <div class="alert alert-warning border-0 py-2 px-3 mb-3">
                                         <i class="fas fa-clock me-2"></i>
-                                        Aguardando resposta da empresa
+                                        @if (isAdmin)
+                                        {
+                                            <text>Aguardando análise da empresa</text>
+                                        }
+                                        else
+                                        {
+                                            <text>Sua solicitação foi enviada</text>
+                                            <small class="d-block text-warning">
+                                                <i class="fas fa-hourglass-half me-1"></i>Aguardando resposta...
+                                            </small>
+                                        }
+                                    </div>
+                                }
+                                else if (quote.Status == "Em Análise")
+                                {
+                                    <div class="alert alert-info border-0 py-2 px-3 mb-3">
+                                        <i class="fas fa-eye me-2"></i>
+                                        @if (isAdmin)
+                                        {
+                                            <text>Em análise pela empresa</text>
+                                        }
+                                        else
+                                        {
+                                            <text>Sua solicitação está sendo analisada</text>
+                                            <small class="d-block text-info">
+                                                <i class="fas fa-search me-1"></i>A empresa está preparando uma resposta
+                                            </small>
+                                        }
                                     </div>
                                 }
                             </div>
                             <div class="card-footer bg-transparent border-0 pt-0">
                                 <a asp-action="Details" asp-route-id="@quote.QuoteId" 
                                    class="btn btn-solar-orange w-100">
-                                    <i class="fas fa-eye me-2"></i>Ver Detalhes
+                                    <i class="fas fa-eye me-2"></i>
+                                    @if (isAdmin)
+                                    {
+                                        <text>Ver Detalhes Administrativos</text>
+                                    }
+                                    else
+                                    {
+                                        <text>Ver Detalhes e Propostas</text>
+                                    }
                                 </a>
                             </div>
                         </div>
@@ -135,33 +167,45 @@
                     <div class="card border-0 shadow-sm">
                         <div class="card-body text-center py-5">
                             <div class="mb-4">
-                                <i class="fas fa-file-signature fa-4x text-solar-orange opacity-50"></i>
-                            </div>
-                            <h4 class="text-solar-blue fw-bold mb-3">
-                                @if (isCompany)
+                                @if (isAdmin)
                                 {
-                                    <text>Nenhuma solicitação recebida</text>
+                                    <i class="fas fa-chart-bar fa-4x text-solar-orange opacity-50"></i>
                                 }
                                 else
                                 {
-                                    <text>Nenhum orçamento solicitado</text>
+                                    <i class="fas fa-file-signature fa-4x text-solar-orange opacity-50"></i>
+                                }
+                            </div>
+                            <h4 class="text-solar-blue fw-bold mb-3">
+                                @if (isAdmin)
+                                {
+                                    <text>Nenhuma solicitação encontrada</text>
+                                }
+                                else
+                                {
+                                    <text>Você ainda não solicitou orçamentos</text>
                                 }
                             </h4>
                             <p class="text-muted mb-4">
-                                @if (isCompany)
+                                @if (isAdmin)
                                 {
-                                    <text>Quando clientes solicitarem orçamentos, eles aparecerão aqui.</text>
+                                    <text>Quando clientes solicitarem orçamentos, eles aparecerão aqui para supervisão.</text>
                                 }
                                 else
                                 {
-                                    <text>Você ainda não solicitou nenhum orçamento. Explore as empresas disponíveis.</text>
+                                    <text>Explore nossa rede de empresas parceiras e solicite orçamentos personalizados para seu projeto de energia solar.</text>
                                 }
                             </p>
-                            @if (!isCompany)
+                            @if (!isAdmin)
                             {
-                                <a asp-controller="Home" asp-action="SearchCompanies" class="btn btn-solar-orange">
-                                    <i class="fas fa-search me-2"></i>Buscar Empresas
-                                </a>
+                                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                                    <a asp-controller="Home" asp-action="SearchCompanies" class="btn btn-solar-orange">
+                                        <i class="fas fa-search me-2"></i>Buscar Empresas
+                                    </a>
+                                    <a asp-controller="Home" asp-action="Simulation" class="btn btn-outline-solar-orange">
+                                        <i class="fas fa-calculator me-2"></i>Fazer Simulação
+                                    </a>
+                                </div>
                             }
                         </div>
                     </div>
@@ -179,6 +223,13 @@
 .quote-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.info-card {
+    background: #f8f9fa;
+    border-left: 4px solid var(--bs-orange);
+    padding: 0.75rem;
+    border-radius: 0.375rem;
 }
 </style>
 

@@ -22,15 +22,19 @@
   --solar-blue-secondary-rgb: 44, 74, 107; /* RGB do azul secundário */
   --solar-gray-rgb: 107, 114, 128;     /* RGB do cinza */
   
-  /* Gradientes inspirados na logo */
-  --solar-gradient: linear-gradient(135deg, #1a2b3d 0%, #2c4a6b 50%, #3d5a7a 100%);
-  --solar-gradient-reverse: linear-gradient(135deg, #3d5a7a 0%, #2c4a6b 50%, #1a2b3d 100%);
-  --solar-gradient-subtle: linear-gradient(135deg, #1a2b3d 0%, rgba(28, 43, 61, 0.95) 100%);
+  /* Gradientes inspirados na logo - ATUALIZADOS para harmonia */
+  --solar-gradient: linear-gradient(135deg, #1a2b3d 0%, #0f172a 50%, #0f1419 100%);
+  --solar-gradient-reverse: linear-gradient(135deg, #0f1419 0%, #0f172a 50%, #1a2b3d 100%);
+  --solar-gradient-subtle: linear-gradient(135deg, #1a2b3d 0%, rgba(15, 23, 42, 0.95) 100%);
+  
+  /* Gradiente específico para navbar e footer */
+  --solar-dark-gradient: linear-gradient(135deg, #1a2b3d 0%, #0f172a 100%);
 }
 
 html {
   font-size: 14px;
   scroll-behavior: smooth;
+  height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -40,10 +44,19 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  margin: 0; /* Remove margin-bottom que estava causando o espaço */
+  padding: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
   color: var(--solar-gray-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Layout para garantir que o footer fique no final */
+main {
+  flex: 1;
 }
 
 /* ========================================
@@ -684,15 +697,35 @@ input[type="search"].form-control:focus {
 }
 
 /* ========================================
-   Navegação (inspirada na logo)
+   Navegação (inspirada na logo) - ATUALIZADA
    ======================================== */
 
 .navbar {
-  background: var(--solar-gradient) !important;
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+  background: var(--solar-dark-gradient) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 3px solid rgba(255, 107, 53, 0.4);
   z-index: 1030 !important;
   position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Efeito de textura no navbar */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="navbar-grid" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="0.8" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23navbar-grid)"/></svg>');
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.navbar .container {
+  position: relative;
+  z-index: 2;
 }
 
 .navbar-dark .navbar-nav .nav-link {
@@ -736,17 +769,31 @@ input[type="search"].form-control:focus {
   font-weight: 700;
   font-size: 1.5rem;
   color: var(--solar-white) !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
 /* ========================================
-   Enhanced Navbar Styles
+   Enhanced Navbar Styles - ATUALIZADO
    ======================================== */
 
 .navbar-enhanced {
-    border-bottom: 3px solid rgba(255, 107, 53, 0.3);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--solar-dark-gradient) !important;
+    border-bottom: 3px solid rgba(255, 107, 53, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="navbar-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.06)"/></pattern></defs><rect width="100" height="100" fill="url(%23navbar-pattern)"/></svg>');
+    opacity: 0.6;
+    pointer-events: none;
 }
 
 .navbar-enhanced .navbar-brand {
@@ -1426,12 +1473,33 @@ input[type="search"].form-control:focus {
 }
 
 /* ========================================
-   Footer (tema da logo)
+   Footer (tema da logo) - ATUALIZADO
    ======================================== */
 
 footer {
-  background: var(--solar-gradient) !important;
+  background: var(--solar-dark-gradient) !important;
   border-top: 3px solid var(--solar-orange);
+  margin-top: auto; /* Empurra o footer para o final */
+  position: relative;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Efeito de textura no footer */
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="footer-grid" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="0.8" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23footer-grid)"/></svg>');
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+footer .container {
+  position: relative;
+  z-index: 2;
 }
 
 footer .social-links a {
@@ -1442,6 +1510,32 @@ footer .social-links a {
 footer .social-links a:hover {
   color: var(--solar-orange) !important;
   transform: translateY(-3px) scale(1.1);
+}
+
+/* Links do footer melhorados */
+footer .footer-links a {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+footer .footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--solar-orange);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+footer .footer-links a:hover::after {
+  width: 100%;
+}
+
+footer .footer-links a:hover {
+  color: var(--solar-orange) !important;
 }
 
 /* ========================================
@@ -1546,4 +1640,240 @@ footer .social-links a:hover {
 
 .pulse-on-hover:hover {
   animation: pulse 2s infinite;
+}
+
+/* ========================================
+   Economy simulator styles
+   ======================================== */
+
+.economy-simulator .solar-card {
+  border-radius: 16px;
+  border: 1px solid rgba(26, 43, 61, 0.08);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+}
+
+.economy-simulator .simulator-section {
+  background: rgba(26, 43, 61, 0.03);
+  border-radius: 14px;
+  border: 1px solid rgba(26, 43, 61, 0.08);
+  padding: 1.5rem;
+}
+
+.economy-simulator .simulator-section-title {
+  font-weight: 700;
+  color: var(--solar-blue-primary);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.economy-simulator .metrics-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .economy-simulator .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.economy-simulator .chart-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 320px;
+}
+
+.economy-simulator .chart-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.economy-simulator .simulator-summary {
+  background: rgba(26, 43, 61, 0.03);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.economy-simulator .simulator-summary-grid {
+  display: grid;
+  gap: 1.25rem 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.economy-simulator .simulator-summary-grid .summary-label-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.economy-simulator .simulator-summary-grid .label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--solar-blue-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.economy-simulator .summary-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(26, 43, 61, 0.08);
+  color: var(--solar-blue-primary);
+  font-size: 0.75rem;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.economy-simulator .summary-info:hover,
+.economy-simulator .summary-info:focus {
+  background: rgba(26, 43, 61, 0.16);
+  color: var(--solar-orange);
+  outline: none;
+}
+
+.economy-simulator .simulator-summary-grid .value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 0.35rem;
+}
+
+.economy-simulator .simulator-summary-grid .caption {
+  font-size: 0.85rem;
+}
+
+.economy-simulator .simulator-coverage .progress {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: rgba(26, 43, 61, 0.08);
+}
+
+.economy-simulator .simulator-progress .progress-bar {
+  background: linear-gradient(90deg, var(--solar-orange) 0%, var(--solar-orange-light) 100%);
+  border-radius: 999px;
+}
+
+.economy-simulator .simulator-hints {
+  border-top: 1px solid rgba(26, 43, 61, 0.08);
+}
+
+.economy-simulator .simulator-hints .hint-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem 0;
+}
+
+.economy-simulator .simulator-hints .hint-item:first-child {
+  padding-top: 0.5rem;
+}
+
+.economy-simulator .insight-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(26, 43, 61, 0.08);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.1);
+}
+
+.economy-simulator .insight-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.economy-simulator .insight-header .insight-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.2);
+}
+
+.economy-simulator .insight-header .badge {
+  margin-left: auto;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.economy-simulator .insight-list {
+  list-style: none;
+  padding: 1.5rem 0 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.economy-simulator .insight-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(26, 43, 61, 0.14);
+}
+
+.economy-simulator .insight-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.economy-simulator .insight-list span {
+  color: var(--solar-blue-primary);
+  font-weight: 600;
+}
+
+.economy-simulator .insight-list strong {
+  font-weight: 700;
+  color: var(--solar-black);
+}
+
+.bg-status-online {
+  background-color: rgba(34, 197, 94, 0.15) !important;
+  color: #166534 !important;
+}
+
+.bg-status-warning {
+  background-color: rgba(250, 204, 21, 0.2) !important;
+  color: #92400e !important;
+}
+
+.bg-status-alert {
+  background-color: rgba(59, 130, 246, 0.18) !important;
+  color: #1d4ed8 !important;
+}
+
+.badge-positive {
+  background-color: rgba(34, 197, 94, 0.2) !important;
+  color: #15803d !important;
+}
+
+.badge-negative {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #b91c1c !important;
+}
+
+@media (max-width: 991.98px) {
+  .economy-simulator .insight-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .economy-simulator .insight-list strong {
+    font-size: 1.05rem;
+  }
 }

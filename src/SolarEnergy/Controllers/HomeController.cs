@@ -41,8 +41,8 @@ namespace SolarEnergy.Controllers
                 {
                     return user.UserType switch
                     {
-                        UserType.Company => RedirectToAction(nameof(CompanyRedirect)),
-                        UserType.Administrator => RedirectToAction(nameof(AdminDashboard)),
+                        UserType.Company => RedirectToAction(nameof(Leads)), // Empresas vão direto para Leads
+                        UserType.Administrator => RedirectToAction(nameof(AdminDashboard)), // Admin mantém AdminDashboard
                         UserType.Client => RedirectToAction(nameof(SearchCompanies)), // Cliente vai direto para buscar empresas
                         _ => RedirectToAction(nameof(SearchCompanies))
                     };
@@ -87,6 +87,14 @@ namespace SolarEnergy.Controllers
         [Authorize]
         public async Task<IActionResult> Dashboard()
         {
+            var user = await _userManager.GetUserAsync(User);
+            
+            // Redirecionar empresas para a tela de Leads (sua página inicial)
+            if (user != null && user.UserType == UserType.Company)
+            {
+                return RedirectToAction(nameof(Leads));
+            }
+
             await SetUserTypeInViewData();
             return View();
         }
@@ -94,8 +102,54 @@ namespace SolarEnergy.Controllers
         [Authorize]
         public async Task<IActionResult> Leads()
         {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null || user.UserType != UserType.Company)
+            {
+                return RedirectToAction(nameof(SearchCompanies));
+            }
+
+            // Buscar todas as solicitações (quotes) recebidas pela empresa
+            var quotes = await _context.Quotes
+                .Include(q => q.Client)
+                .Include(q => q.Proposals)
+                .Where(q => q.CompanyId == user.Id)
+                .OrderByDescending(q => q.RequestDate)
+                .Select(q => new QuoteLeadViewModel
+                {
+                    QuoteId = q.QuoteId,
+                    ClientName = q.Client.FullName,
+                    ClientEmail = q.Client.Email ?? "",
+                    ClientPhone = q.Client.Phone ?? "",
+                    ClientLocation = q.Client.Location ?? "Não informado",
+                    MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
+                    ServiceType = q.ServiceType,
+                    Message = q.Message,
+                    RequestDate = q.RequestDate,
+                    Status = q.Status,
+                    HasProposal = q.Proposals.Any(),
+                    ProposalCount = q.Proposals.Count()
+                })
+                .ToListAsync();
+
+            // Estatísticas para o dashboard
+            var stats = new LeadsStatsViewModel
+            {
+                Total = quotes.Count,
+                Novos = quotes.Count(q => q.Status == "Pendente"),
+                EmAnalise = quotes.Count(q => q.Status == "Em Análise"),
+                PropostasEnviadas = quotes.Count(q => q.HasProposal),
+                ConversaoPercentual = quotes.Count > 0 ? (quotes.Count(q => q.HasProposal) * 100 / quotes.Count) : 0
+            };
+
+            var model = new CompanyLeadsViewModel
+            {
+                Stats = stats,
+                Quotes = quotes,
+                CompanyServiceType = user.ServiceType
+            };
+
             await SetUserTypeInViewData();
-            return View();
+            return View(model);
         }
 
         [Authorize]
@@ -115,8 +169,54 @@ namespace SolarEnergy.Controllers
         [Authorize]
         public async Task<IActionResult> Evaluations()
         {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null || user.UserType != UserType.Company)
+            {
+                return RedirectToAction(nameof(SearchCompanies));
+            }
+
+            // Buscar todas as avaliações recebidas pela empresa
+            var reviews = await _context.CompanyReviews
+                .Include(r => r.Reviewer)
+                .Where(r => r.CompanyId == user.Id)
+                .OrderByDescending(r => r.CreatedAt)
+                .Select(r => new CompanyEvaluationViewModel
+                {
+                    Id = r.Id,
+                    ReviewerName = r.Reviewer.FullName,
+                    ReviewerLocation = r.Reviewer.Location ?? "Não informado",
+                    Rating = r.Rating,
+                    Comment = r.Comment,
+                    CreatedAt = r.CreatedAt,
+                    UpdatedAt = r.UpdatedAt
+                })
+                .ToListAsync();
+
+            // Calcular estatísticas
+            var ratingsWithValues = reviews.Where(r => r.Rating.HasValue).ToList();
+            var stats = new EvaluationStatsViewModel
+            {
+                TotalReviews = reviews.Count,
+                TotalRatings = ratingsWithValues.Count,
+                AverageRating = ratingsWithValues.Any() ? ratingsWithValues.Average(r => r.Rating!.Value) : 0,
+                FiveStars = ratingsWithValues.Count(r => r.Rating == 5),
+                FourStars = ratingsWithValues.Count(r => r.Rating == 4),
+                ThreeStars = ratingsWithValues.Count(r => r.Rating == 3),
+                TwoStars = ratingsWithValues.Count(r => r.Rating == 2),
+                OneStar = ratingsWithValues.Count(r => r.Rating == 1),
+                CommentsOnly = reviews.Count(r => !r.Rating.HasValue),
+                RecentReviews = reviews.Count(r => r.CreatedAt >= DateTime.Now.AddDays(-30))
+            };
+
+            var model = new CompanyEvaluationsViewModel
+            {
+                Stats = stats,
+                Reviews = reviews,
+                CompanyName = user.CompanyTradeName ?? user.CompanyLegalName ?? user.FullName
+            };
+
             await SetUserTypeInViewData();
-            return View();
+            return View(model);
         }
 
         [Authorize]
@@ -210,6 +310,15 @@ namespace SolarEnergy.Controllers
             var currentUser = await _userManager.GetUserAsync(User);
             var currentUserId = currentUser?.Id;
 
+            // Verificar se o usuário já tem orçamento com esta empresa
+            Quote? existingQuote = null;
+            if (currentUser != null && currentUser.UserType == UserType.Client)
+            {
+                existingQuote = await _context.Quotes
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(q => q.ClientId == currentUserId && q.CompanyId == id);
+            }
+
             // Buscar avaliações da empresa
             var reviews = await _context.CompanyReviews
                 .AsNoTracking()
@@ -254,7 +363,9 @@ namespace SolarEnergy.Controllers
                 TotalReviews = ratingsWithValues.Count,
                 Reviews = reviews,
                 CanUserReview = canUserReview,
-                HasUserAlreadyRated = hasUserAlreadyRated
+                HasUserAlreadyRated = hasUserAlreadyRated,
+                HasExistingQuote = existingQuote != null,
+                ExistingQuoteId = existingQuote?.QuoteId
             };
 
             await SetUserTypeInViewData();
@@ -348,6 +459,129 @@ namespace SolarEnergy.Controllers
             ViewBag.CompanyName = user.CompanyTradeName ?? user.CompanyLegalName ?? user.FullName;
             await SetUserTypeInViewData();
             return View();
+        }
+
+        [Authorize]
+        [HttpGet]
+        public async Task<IActionResult> ViewQuoteDetails(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null || user.UserType != UserType.Company)
+            {
+                return Forbid();
+            }
+
+            var quote = await _context.Quotes
+                .Include(q => q.Client)
+                .Include(q => q.Proposals)
+                .FirstOrDefaultAsync(q => q.QuoteId == id && q.CompanyId == user.Id);
+
+            if (quote == null)
+            {
+                return NotFound();
+            }
+
+            // Marcar como "Em Análise" se ainda estiver pendente
+            if (quote.Status == "Pendente")
+            {
+                quote.Status = "Em Análise";
+                await _context.SaveChangesAsync();
+            }
+
+            var model = new QuoteDetailForCompanyViewModel
+            {
+                QuoteId = quote.QuoteId,
+                ClientName = quote.Client.FullName,
+                ClientEmail = quote.Client.Email ?? "",
+                ClientPhone = quote.Client.Phone ?? "",
+                ClientLocation = quote.Client.Location ?? "Não informado",
+                MonthlyConsumptionKwh = quote.MonthlyConsumptionKwh,
+                ServiceType = quote.ServiceType,
+                Message = quote.Message,
+                RequestDate = quote.RequestDate,
+                Status = quote.Status,
+                CompanyServiceType = user.ServiceType,
+                HasProposal = quote.Proposals.Any(),
+                Proposals = quote.Proposals.Select(p => new ProposalViewModel
+                {
+                    ProposalId = p.ProposalId,
+                    Value = p.Value,
+                    Description = p.Description,
+                    InstallationTimeframe = p.InstallationTimeframe,
+                    Warranty = p.Warranty,
+                    EstimatedMonthlySavings = p.EstimatedMonthlySavings,
+                    ProposalDate = p.ProposalDate,
+                    ValidUntil = p.ValidUntil,
+                    Status = p.Status
+                }).ToList()
+            };
+
+            await SetUserTypeInViewData();
+            return View(model);
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SendCompanyResponse(CompanyResponseViewModel model)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null || user.UserType != UserType.Company)
+            {
+                return Forbid();
+            }
+
+            var quote = await _context.Quotes
+                .Include(q => q.Client)
+                .FirstOrDefaultAsync(q => q.QuoteId == model.QuoteId && q.CompanyId == user.Id);
+
+            if (quote == null)
+            {
+                return NotFound();
+            }
+
+            if (model.ResponseType == "Message")
+            {
+                // Para empresas de aluguel - enviar mensagem e salvar no CompanyResponseMessage
+                if (string.IsNullOrWhiteSpace(model.Message))
+                {
+                    TempData["ErrorMessage"] = "Por favor, digite uma mensagem para o cliente.";
+                    return RedirectToAction(nameof(ViewQuoteDetails), new { id = model.QuoteId });
+                }
+
+                // Usar o método existente na model Quote para definir a resposta da empresa
+                quote.SetCompanyResponse(model.Message);
+                TempData["SuccessMessage"] = "Mensagem enviada com sucesso!";
+            }
+            else if (model.ResponseType == "Proposal")
+            {
+                // Para empresas de venda - criar proposta
+                if (!ModelState.IsValid)
+                {
+                    TempData["ErrorMessage"] = "Por favor, preencha todos os campos obrigatórios.";
+                    return RedirectToAction(nameof(ViewQuoteDetails), new { id = model.QuoteId });
+                }
+
+                var proposal = new Proposal
+                {
+                    QuoteId = model.QuoteId,
+                    Value = model.Value ?? 0,
+                    Description = model.Description,
+                    InstallationTimeframe = model.InstallationTimeframe,
+                    Warranty = model.Warranty,
+                    EstimatedMonthlySavings = model.EstimatedMonthlySavings,
+                    ValidUntil = model.ValidUntil,
+                    ProposalDate = DateTime.Now,
+                    Status = "Ativa"
+                };
+
+                _context.Proposals.Add(proposal);
+                quote.Status = "Proposta Enviada";
+                TempData["SuccessMessage"] = "Proposta enviada com sucesso!";
+            }
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Leads));
         }
 
         private async Task SetUserTypeInViewData()

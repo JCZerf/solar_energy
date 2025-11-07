@@ -220,11 +220,38 @@
                     <!-- Botão Solicitar Orçamento -->
                     <div class="card border-0 shadow-sm mb-4">
                         <div class="card-body text-center p-4">
-                            <h5 class="text-solar-blue fw-bold mb-3">Interessado nos serviços?</h5>
-                            <p class="text-muted small mb-4">Solicite um orçamento personalizado e gratuito para seu projeto de energia solar.</p>
-                            <a href="@Url.Action("Request", "Quote", new { companyId = Model.Id })" class="btn btn-solar-orange btn-lg w-100">
-                                <i class="fas fa-file-signature me-2"></i>SOLICITAR ORÇAMENTO
-                            </a>
+                            @{
+                                var userType = ViewData["UserType"] as SolarEnergy.Models.UserType?;
+                                var isClient = userType == SolarEnergy.Models.UserType.Client;
+                            }
+                            
+                            @if (isClient)
+                            {
+                                @if (Model.HasExistingQuote)
+                                {
+                                    <h5 class="text-solar-blue fw-bold mb-3">Orçamento Solicitado</h5>
+                                    <p class="text-muted small mb-4">Você já possui um orçamento solicitado com esta empresa. Acompanhe o status e veja as propostas recebidas.</p>
+                                    <a href="@Url.Action("Details", "Quote", new { id = Model.ExistingQuoteId })" class="btn btn-solar-orange btn-lg w-100">
+                                        <i class="fas fa-eye me-2"></i>VER ORÇAMENTO SOLICITADO
+                                    </a>
+                                }
+                                else
+                                {
+                                    <h5 class="text-solar-blue fw-bold mb-3">Interessado nos serviços?</h5>
+                                    <p class="text-muted small mb-4">Solicite um orçamento personalizado e gratuito para seu projeto de energia solar.</p>
+                                    <a href="@Url.Action("Request", "Quote", new { companyId = Model.Id })" class="btn btn-solar-orange btn-lg w-100">
+                                        <i class="fas fa-file-signature me-2"></i>SOLICITAR ORÇAMENTO
+                                    </a>
+                                }
+                            }
+                            else
+                            {
+                                <h5 class="text-solar-blue fw-bold mb-3">Área Restrita</h5>
+                                <p class="text-muted small mb-4">Apenas clientes podem solicitar orçamentos. Faça login como cliente para continuar.</p>
+                                <a href="@Url.Action("Login", "Auth")" class="btn btn-outline-solar-orange btn-lg w-100">
+                                    <i class="fas fa-sign-in-alt me-2"></i>FAZER LOGIN
+                                </a>
+                            }
                         </div>
                     </div>
 

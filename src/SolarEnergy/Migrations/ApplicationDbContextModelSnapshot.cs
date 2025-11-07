@@ -405,6 +405,13 @@ namespace SolarEnergy.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<DateTime?>("CompanyResponseDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CompanyResponseMessage")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
                     b.Property<string>("Message")
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");

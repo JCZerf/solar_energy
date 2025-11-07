@@ -22,8 +22,18 @@
     var isAdmin = userTypeEnum == SolarEnergy.Models.UserType.Administrator;
     var isClient = userTypeEnum == SolarEnergy.Models.UserType.Client;
 
-    // Active state para Início - incluir CompanyRedirect
-    var isHomeActive = (currentController == "Home" && (currentAction == "Index" || currentAction == "CompanyRedirect"));
+    // Active state para Início - ajustar conforme tipo de usuário
+    var isHomeActive = false;
+    if (isCompany)
+    {
+        // Para empresas: Início está ativo quando estiver na tela de Leads
+        isHomeActive = (currentController == "Home" && currentAction == "Leads");
+    }
+    else if (isAdmin)
+    {
+        // Para admin: Início está ativo quando estiver no Index ou AdminDashboard
+        isHomeActive = (currentController == "Home" && (currentAction == "Index" || currentAction == "AdminDashboard"));
+    }
 }
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-solar-blue shadow-sm navbar-enhanced">
@@ -39,30 +49,13 @@
                     <ul class="navbar-nav me-auto align-items-lg-center">
                         @if (isAuthenticated)
                         {
-                            @if (isCompany || isAdmin)
-                            {
-                                <!-- Início - apenas para empresas e administradores -->
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(isHomeActive ? "active" : string.Empty)" asp-controller="Home" asp-action="Index">
-                                        <i class="fas fa-home me-2"></i>
-                                        <span>Início</span>
-                                    </a>
-                                </li>
-                            }
-
                             @if (isCompany)
                             {
-                                <!-- Menu específico para EMPRESAS -->
+                                <!-- Menu específico para EMPRESAS - Sem Painel, apenas funcionalidades essenciais -->
                                 <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
-                                        <i class="fas fa-chart-dashboard me-2"></i>
-                                        <span>Painel</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Quote" && currentAction == "MyQuotes" ? "active" : string.Empty)" asp-controller="Quote" asp-action="MyQuotes">
-                                        <i class="fas fa-file-invoice me-2"></i>
-                                        <span>Solicitações</span>
+                                    <a class="nav-link nav-link-enhanced @(isHomeActive ? "active" : string.Empty)" asp-controller="Home" asp-action="Leads">
+                                        <i class="fas fa-home me-2"></i>
+                                        <span>Início</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
@@ -77,13 +70,6 @@
                                         <span>Avaliações</span>
                                     </a>
                                 </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Leads" ? "active" : string.Empty)" asp-controller="Home" asp-action="Leads">
-                                        <i class="fas fa-users me-2"></i>
-                                        <span>Leads</span>
-                                    </a>
-                                </li>
-
                                 <li class="nav-item">
                                     <a class="nav-link nav-link-enhanced @(currentController == "Reports" && currentAction == "MonthlyReport" ? "active" : string.Empty)" asp-controller="Reports" asp-action="MonthlyReport">
                                         <i class="fas fa-chart-bar me-2"></i>
@@ -91,44 +77,16 @@
                                     </a>
                                 </li>
                             }
-                            else if (isClient)
-                            {
-                                <!-- Menu específico para CLIENTES - SEM Início -->
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "SearchCompanies" ? "active" : string.Empty)" asp-controller="Home" asp-action="SearchCompanies">
-                                        <i class="fas fa-search me-2"></i>
-                                        <span>Buscar Empresas</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
-                                        <i class="fas fa-chart-dashboard me-2"></i>
-                                        <span>Painel</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Quote" && currentAction == "MyQuotes" ? "active" : string.Empty)" asp-controller="Quote" asp-action="MyQuotes">
-                                        <i class="fas fa-file-invoice me-2"></i>
-                                        <span>Orçamentos</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation">
-                                        <i class="fas fa-calculator me-2"></i>
-                                        <span>Simulador</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Evaluations" ? "active" : string.Empty)" asp-controller="Home" asp-action="Evaluations">
-                                        <i class="fas fa-star me-2"></i>
-                                        <span>Avaliações</span>
-                                    </a>
-                                </li>
-                            }
                             else if (isAdmin)
                             {
                                 <!-- Menu específico para ADMINISTRADORES -->
                                 <li class="nav-item">
+                                    <a class="nav-link nav-link-enhanced @(isHomeActive ? "active" : string.Empty)" asp-controller="Home" asp-action="AdminDashboard">
+                                        <i class="fas fa-home me-2"></i>
+                                        <span>Início</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
                                     <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "SearchCompanies" ? "active" : string.Empty)" asp-controller="Home" asp-action="SearchCompanies">
                                         <i class="fas fa-search me-2"></i>
                                         <span>Buscar Empresas</span>
@@ -136,14 +94,14 @@
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link nav-link-enhanced @(currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
-                                        <i class="fas fa-chart-dashboard me-2"></i>
+                                        <i class="fas fa-tachometer-alt me-2"></i>
                                         <span>Painel</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link nav-link-enhanced @(currentController == "Quote" && currentAction == "MyQuotes" ? "active" : string.Empty)" asp-controller="Quote" asp-action="MyQuotes">
-                                        <i class="fas fa-file-invoice me-2"></i>
-                                        <span>Orçamentos</span>
+                                        <i class="fas fa-list me-2"></i>
+                                        <span>Todos os Orçamentos</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
@@ -168,6 +126,34 @@
                                     <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "AdminDashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="AdminDashboard">
                                         <i class="fas fa-shield-alt me-2"></i>
                                         <span>Admin</span>
+                                    </a>
+                                </li>
+                            }
+                            else if (isClient)
+                            {
+                                <!-- Menu específico para CLIENTES -->
+                                <li class="nav-item">
+                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "SearchCompanies" ? "active" : string.Empty)" asp-controller="Home" asp-action="SearchCompanies">
+                                        <i class="fas fa-search me-2"></i>
+                                        <span>Buscar Empresas</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link nav-link-enhanced @(currentAction == "Dashboard" ? "active" : string.Empty)" asp-controller="Home" asp-action="Dashboard">
+                                        <i class="fas fa-tachometer-alt me-2"></i>
+                                        <span>Painel</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link nav-link-enhanced @(currentController == "Quote" && currentAction == "MyQuotes" ? "active" : string.Empty)" asp-controller="Quote" asp-action="MyQuotes">
+                                        <i class="fas fa-file-invoice me-2"></i>
+                                        <span>Meus Orçamentos</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link nav-link-enhanced @(currentController == "Home" && currentAction == "Simulation" ? "active" : string.Empty)" asp-controller="Home" asp-action="Simulation">
+                                        <i class="fas fa-calculator me-2"></i>
+                                        <span>Simulador</span>
                                     </a>
                                 </li>
                             }

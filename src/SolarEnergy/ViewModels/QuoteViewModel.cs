@@ -46,12 +46,17 @@ namespace SolarEnergy.ViewModels
         public int QuoteId { get; set; }
         public string CompanyName { get; set; } = string.Empty;
         public string CompanyId { get; set; } = string.Empty;
+        public string? CompanyProfileImagePath { get; set; }
         public int MonthlyConsumptionKwh { get; set; }
         public string ServiceType { get; set; } = string.Empty;
         public string? Message { get; set; }
         public DateTime RequestDate { get; set; }
         public string Status { get; set; } = string.Empty;
         public List<ProposalViewModel> Proposals { get; set; } = new();
+        
+        // Campos para resposta da empresa
+        public string? CompanyResponseMessage { get; set; }
+        public DateTime? CompanyResponseDate { get; set; }
     }
 
     public class ProposalViewModel
