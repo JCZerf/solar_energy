@@ -147,51 +147,16 @@ namespace SolarEnergy.Controllers
                 return RedirectToAction("Login", "Auth");
             }
 
+            // Redirecionar empresas para a tela de Leads
+            if (currentUser.UserType == UserType.Company)
+            {
+                return RedirectToAction("Leads", "Home");
+            }
+
+            // Administradores podem ver todos os orçamentos
             List<QuoteListViewModel> quotes;
 
-            if (currentUser.UserType == UserType.Client)
-            {
-                // Cliente vê seus orçamentos solicitados
-                quotes = await _context.Quotes
-                    .Include(q => q.Company)
-                    .Include(q => q.Proposals)
-                    .Where(q => q.ClientId == currentUser.Id)
-                    .OrderByDescending(q => q.RequestDate)
-                    .Select(q => new QuoteListViewModel
-                    {
-                        QuoteId = q.QuoteId,
-                        CompanyName = q.Company.CompanyTradeName ?? q.Company.CompanyLegalName ?? q.Company.FullName,
-                        MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
-                        ServiceType = q.ServiceType,
-                        RequestDate = q.RequestDate,
-                        Status = q.Status,
-                        HasProposal = q.Proposals.Any(),
-                        ProposalCount = q.Proposals.Count
-                    })
-                    .ToListAsync();
-            }
-            else if (currentUser.UserType == UserType.Company)
-            {
-                // Empresa vê orçamentos recebidos
-                quotes = await _context.Quotes
-                    .Include(q => q.Client)
-                    .Include(q => q.Proposals)
-                    .Where(q => q.CompanyId == currentUser.Id)
-                    .OrderByDescending(q => q.RequestDate)
-                    .Select(q => new QuoteListViewModel
-                    {
-                        QuoteId = q.QuoteId,
-                        CompanyName = q.Client.FullName, // Para empresa, mostra o nome do cliente
-                        MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
-                        ServiceType = q.ServiceType,
-                        RequestDate = q.RequestDate,
-                        Status = q.Status,
-                        HasProposal = q.Proposals.Any(),
-                        ProposalCount = q.Proposals.Count
-                    })
-                    .ToListAsync();
-            }
-            else
+            if (currentUser.UserType == UserType.Administrator)
             {
                 // Administrador vê todos os orçamentos
                 quotes = await _context.Quotes
@@ -203,6 +168,27 @@ namespace SolarEnergy.Controllers
                     {
                         QuoteId = q.QuoteId,
                         CompanyName = $"{q.Client.FullName} ? {(q.Company.CompanyTradeName ?? q.Company.CompanyLegalName ?? q.Company.FullName)}",
+                        MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
+                        ServiceType = q.ServiceType,
+                        RequestDate = q.RequestDate,
+                        Status = q.Status,
+                        HasProposal = q.Proposals.Any(),
+                        ProposalCount = q.Proposals.Count
+                    })
+                    .ToListAsync();
+            }
+            else
+            {
+                // Cliente vê apenas seus orçamentos solicitados
+                quotes = await _context.Quotes
+                    .Include(q => q.Company)
+                    .Include(q => q.Proposals)
+                    .Where(q => q.ClientId == currentUser.Id)
+                    .OrderByDescending(q => q.RequestDate)
+                    .Select(q => new QuoteListViewModel
+                    {
+                        QuoteId = q.QuoteId,
+                        CompanyName = q.Company.CompanyTradeName ?? q.Company.CompanyLegalName ?? q.Company.FullName,
                         MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
                         ServiceType = q.ServiceType,
                         RequestDate = q.RequestDate,

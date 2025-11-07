@@ -270,8 +270,8 @@ namespace SolarEnergy.Controllers
 
             IActionResult destination = user.UserType switch
             {
-                UserType.Company => RedirectToAction("CompanyRedirect", "Home"),
-                UserType.Administrator => RedirectToAction("AdminDashboard", "Home"),
+                UserType.Company => RedirectToAction("Leads", "Home"), // Empresas vão direto para Leads
+                UserType.Administrator => RedirectToAction("AdminDashboard", "Home"), // Admin mantém AdminDashboard
                 _ => RedirectToAction("SearchCompanies", "Home")
             };
 
