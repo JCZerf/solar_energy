@@ -542,10 +542,15 @@ namespace SolarEnergy.Controllers
 
             if (model.ResponseType == "Message")
             {
-                // Para empresas de aluguel - enviar apenas mensagem
-                // Aqui você pode implementar um sistema de mensagens
-                // Por enquanto, vamos atualizar o status
-                quote.Status = "Respondido";
+                // Para empresas de aluguel - enviar mensagem e salvar no CompanyResponseMessage
+                if (string.IsNullOrWhiteSpace(model.Message))
+                {
+                    TempData["ErrorMessage"] = "Por favor, digite uma mensagem para o cliente.";
+                    return RedirectToAction(nameof(ViewQuoteDetails), new { id = model.QuoteId });
+                }
+
+                // Usar o método existente na model Quote para definir a resposta da empresa
+                quote.SetCompanyResponse(model.Message);
                 TempData["SuccessMessage"] = "Mensagem enviada com sucesso!";
             }
             else if (model.ResponseType == "Proposal")

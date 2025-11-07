@@ -53,7 +53,7 @@ namespace SolarEnergy.ViewModels
     {
         public int QuoteId { get; set; }
         public string ResponseType { get; set; } = string.Empty; // "Message" ou "Proposal"
-        public string Message { get; set; } = string.Empty;
+        public string? Message { get; set; }
         
         // Para propostas (venda de painéis)
         public decimal? Value { get; set; }

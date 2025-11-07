@@ -245,6 +245,8 @@ namespace SolarEnergy.Controllers
                 Message = quote.Message,
                 RequestDate = quote.RequestDate,
                 Status = quote.Status,
+                CompanyResponseMessage = quote.CompanyResponseMessage,
+                CompanyResponseDate = quote.CompanyResponseDate,
                 Proposals = quote.Proposals.OrderByDescending(p => p.ProposalDate).Select(p => new ProposalViewModel
                 {
                     ProposalId = p.ProposalId,
