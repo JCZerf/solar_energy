@@ -8,10 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="wwwroot\lib\jquery-validation\NovaPasta\**" />
-    <Content Remove="wwwroot\lib\jquery-validation\NovaPasta\**" />
-    <EmbeddedResource Remove="wwwroot\lib\jquery-validation\NovaPasta\**" />
-    <None Remove="wwwroot\lib\jquery-validation\NovaPasta\**" />
+    <Compile Remove="Views\NovaPasta\**" />
+    <Content Remove="Views\NovaPasta\**" />
+    <EmbeddedResource Remove="Views\NovaPasta\**" />
+    <None Remove="Views\NovaPasta\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,6 +26,11 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Views\NovaPasta1\" />
+    <Folder Include="Views\Orcamento\" />
   </ItemGroup>
 
 </Project>
