@@ -54,8 +54,8 @@ namespace SolarEnergy.Models
         [StringLength(14)]
         public string? ResponsibleCPF { get; set; }
 
-        [Display(Name = "Localização")]
-        [StringLength(120)]
+        [Display(Name = "Área de Atendimento")]
+        [StringLength(120, ErrorMessage = "Informe as cidades/estados onde sua empresa atende")]
         public string? Location { get; set; }
 
         [Display(Name = "Foto de Perfil")]
@@ -69,6 +69,9 @@ namespace SolarEnergy.Models
         [Display(Name = "Tipo de Usuário")]
         public UserType UserType { get; set; } = UserType.Client;
 
+        [Display(Name = "Tipo de Serviço Solar")]
+        public SolarServiceType? ServiceType { get; set; }
+
         [Display(Name = "Data de Cadastro")]
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
@@ -80,5 +83,17 @@ namespace SolarEnergy.Models
         Client = 1,
         Company = 2,
         Administrator = 3
+    }
+
+    public enum SolarServiceType
+    {
+        [Display(Name = "Venda de Painéis Solares")]
+        PanelSales = 1,
+
+        [Display(Name = "Aluguel de Energia Solar")]
+        EnergyRental = 2,
+
+        [Display(Name = "Venda e Aluguel")]
+        Both = 3
     }
 }
