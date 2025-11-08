@@ -47,8 +47,12 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Adicionar os serviços
 builder.Services.AddScoped<SolarEnergy.Services.ILeadService, SolarEnergy.Services.LeadService>();
-builder.Services.AddScoped<SolarEnergy.Services.IReportService, SolarEnergy.Services.ReportService>(); // Adicione esta linha
-builder.Services.AddScoped<SolarEnergy.Services.IExportService, SolarEnergy.Services.ExportService>(); // Add this line
+builder.Services.AddScoped<SolarEnergy.Services.IReportService, SolarEnergy.Services.ReportService>();
+
+// Register export services
+builder.Services.AddScoped<SolarEnergy.Services.ExportService>();
+builder.Services.AddScoped<SolarEnergy.Services.SimpleExportService>();
+builder.Services.AddScoped<SolarEnergy.Services.IExportService, SolarEnergy.Services.ExportService>();
 
 var app = builder.Build();
 

@@ -55,14 +55,41 @@ namespace SolarEnergy.Controllers
                     return BadRequest("Dados de requisição inválidos");
                 }
 
-                var reportData = await _reportService.ExportReportAsync(user.Id, request);
+                byte[] reportData = null;
+                
+                try
+                {
+                    reportData = await _reportService.ExportReportAsync(user.Id, request);
+                }
+                catch (Exception ex)
+                {
+                    // Try to generate a simple fallback report
+                    try
+                    {
+                        var report = await _reportService.GenerateMonthlyReportAsync(user.Id, request.Month);
+                        var simpleExportService = new SimpleExportService();
+                        
+                        if (request.Format.ToLower() == "pdf")
+                        {
+                            reportData = await simpleExportService.ExportToPdfAsync(report);
+                        }
+                        else
+                        {
+                            reportData = await simpleExportService.ExportToCsvAsync(report);
+                        }
+                    }
+                    catch (Exception fallbackEx)
+                    {
+                        return BadRequest($"Falha na geração do relatório: {fallbackEx.Message}");
+                    }
+                }
                 
                 if (reportData == null || reportData.Length == 0)
                 {
                     return BadRequest("Falha na geração do relatório - dados vazios");
                 }
                 
-                var fileName = $"relatorio-{request.Month:yyyy-MM}-{user.CompanyTradeName?.Replace(" ", "-") ?? "empresa"}.{request.Format}";
+                var fileName = $"relatorio-{request.Month:yyyy-MM}-{user.CompanyTradeName?.Replace(" ", "-") ?? "empresa"}.{request.Format.ToLower()}";
                 var contentType = request.Format.ToLower() switch
                 {
                     "pdf" => "application/pdf",
@@ -70,14 +97,18 @@ namespace SolarEnergy.Controllers
                     _ => "application/octet-stream"
                 };
 
+                // For PDF fallback (HTML), set proper content type
+                if (request.Format.ToLower() == "pdf" && reportData.Length < 10000) // Likely HTML fallback
+                {
+                    contentType = "text/html; charset=utf-8";
+                    fileName = fileName.Replace(".pdf", ".html");
+                }
+
                 Response.Headers.Add("Content-Disposition", $"attachment; filename=\"{fileName}\"");
                 return File(reportData, contentType, fileName);
             }
             catch (Exception ex)
             {
-                // Log the error
-                System.Diagnostics.Debug.WriteLine($"Export error: {ex}");
-                
                 return BadRequest($"Erro na exportação: {ex.Message}");
             }
         }
