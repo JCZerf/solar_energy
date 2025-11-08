@@ -45,6 +45,11 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
+// Adicionar os serviços
+builder.Services.AddScoped<SolarEnergy.Services.ILeadService, SolarEnergy.Services.LeadService>();
+builder.Services.AddScoped<SolarEnergy.Services.IReportService, SolarEnergy.Services.ReportService>(); // Adicione esta linha
+builder.Services.AddScoped<SolarEnergy.Services.IExportService, SolarEnergy.Services.ExportService>(); // Add this line
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
