@@ -7,23 +7,24 @@ using Microsoft.Extensions.Logging;
 using SolarEnergy.Data;
 using SolarEnergy.Models;
 using SolarEnergy.ViewModels;
+using SolarEnergy.Services;
 
 namespace SolarEnergy.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
-        private readonly UserManager<ApplicationUser> _userManager;
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ILeadService _leadService;
 
-        public HomeController(
-            ILogger<HomeController> logger,
-            UserManager<ApplicationUser> userManager,
-            ApplicationDbContext context)
+        public HomeController(ILogger<HomeController> logger, ApplicationDbContext context, 
+            UserManager<ApplicationUser> userManager, ILeadService leadService)
         {
             _logger = logger;
-            _userManager = userManager;
             _context = context;
+            _userManager = userManager;
+            _leadService = leadService;
         }
 
         // Páginas públicas
@@ -108,28 +109,48 @@ namespace SolarEnergy.Controllers
                 return RedirectToAction(nameof(SearchCompanies));
             }
 
+            // Buscar saldo de leads da empresa
+            var leadBalance = await _leadService.GetCompanyLeadBalanceAsync(user.Id);
+            var purchaseHistory = await _leadService.GetPurchaseHistoryAsync(user.Id);
+
             // Buscar todas as solicitações (quotes) recebidas pela empresa
-            var quotes = await _context.Quotes
+            var quotesQuery = await _context.Quotes
                 .Include(q => q.Client)
                 .Include(q => q.Proposals)
+                .Include(q => q.Messages)
                 .Where(q => q.CompanyId == user.Id)
                 .OrderByDescending(q => q.RequestDate)
-                .Select(q => new QuoteLeadViewModel
+                .ToListAsync();
+
+            var quotes = new List<QuoteLeadViewModel>();
+            
+            foreach (var q in quotesQuery)
+            {
+                var hasAccess = await _leadService.HasAccessToLeadAsync(user.Id, q.QuoteId);
+                
+                var quoteViewModel = new QuoteLeadViewModel
                 {
                     QuoteId = q.QuoteId,
-                    ClientName = q.Client.FullName,
-                    ClientEmail = q.Client.Email ?? "",
-                    ClientPhone = q.Client.Phone ?? "",
-                    ClientLocation = q.Client.Location ?? "Não informado",
+                    ClientName = hasAccess ? q.Client.FullName : _leadService.MaskSensitiveData(q.Client.FullName, 1),
+                    ClientEmail = hasAccess ? (q.Client.Email ?? "") : _leadService.MaskSensitiveData(q.Client.Email ?? "email", 1),
+                    ClientPhone = hasAccess ? (q.Client.Phone ?? "") : _leadService.MaskSensitiveData(q.Client.Phone ?? "telefone", 1),
+                    ClientLocation = hasAccess ? (q.Client.Location ?? "Não informado") : _leadService.MaskSensitiveData(q.Client.Location ?? "localização", 1),
                     MonthlyConsumptionKwh = q.MonthlyConsumptionKwh,
                     ServiceType = q.ServiceType,
-                    Message = q.Message,
+                    Message = hasAccess ? q.Message : "🔒 Desbloqueie este lead para ver a mensagem completa",
                     RequestDate = q.RequestDate,
                     Status = q.Status,
                     HasProposal = q.Proposals.Any(),
-                    ProposalCount = q.Proposals.Count()
-                })
-                .ToListAsync();
+                    ProposalCount = q.Proposals.Count(),
+                    UnreadMessagesCount = q.Messages.Where(m => m.SenderId != user.Id && !m.ReadDate.HasValue).Count(),
+                    LastMessageDate = q.Messages.Any() ? q.Messages.OrderByDescending(m => m.SentDate).First().SentDate : (DateTime?)null,
+                    LastMessage = q.Messages.Any() ? q.Messages.OrderByDescending(m => m.SentDate).First().Message : null,
+                    HasAccess = hasAccess,
+                    CanPurchaseAccess = leadBalance.AvailableLeads > 0 || hasAccess
+                };
+                
+                quotes.Add(quoteViewModel);
+            }
 
             // Estatísticas para o dashboard
             var stats = new LeadsStatsViewModel
@@ -144,6 +165,14 @@ namespace SolarEnergy.Controllers
             var model = new CompanyLeadsViewModel
             {
                 Stats = stats,
+                LeadBalance = new CompanyLeadBalanceInfo
+                {
+                    AvailableLeads = leadBalance.AvailableLeads,
+                    ConsumedLeads = leadBalance.ConsumedLeads,
+                    TotalPurchasedLeads = leadBalance.TotalPurchasedLeads,
+                    LastPurchaseDate = purchaseHistory.FirstOrDefault()?.PurchaseDate,
+                    TotalSpent = purchaseHistory.Sum(p => p.TotalAmount)
+                },
                 Quotes = quotes,
                 CompanyServiceType = user.ServiceType
             };
@@ -474,12 +503,17 @@ namespace SolarEnergy.Controllers
             var quote = await _context.Quotes
                 .Include(q => q.Client)
                 .Include(q => q.Proposals)
+                .Include(q => q.Messages)
                 .FirstOrDefaultAsync(q => q.QuoteId == id && q.CompanyId == user.Id);
 
             if (quote == null)
             {
                 return NotFound();
             }
+
+            // Verificar se a empresa tem acesso a este lead
+            var hasAccess = await _leadService.HasAccessToLeadAsync(user.Id, quote.QuoteId);
+            var leadBalance = await _leadService.GetCompanyLeadBalanceAsync(user.Id);
 
             // Marcar como "Em Análise" se ainda estiver pendente
             if (quote.Status == "Pendente")
@@ -491,17 +525,21 @@ namespace SolarEnergy.Controllers
             var model = new QuoteDetailForCompanyViewModel
             {
                 QuoteId = quote.QuoteId,
-                ClientName = quote.Client.FullName,
-                ClientEmail = quote.Client.Email ?? "",
-                ClientPhone = quote.Client.Phone ?? "",
-                ClientLocation = quote.Client.Location ?? "Não informado",
+                ClientName = hasAccess ? quote.Client.FullName : _leadService.MaskSensitiveData(quote.Client.FullName, 1),
+                ClientEmail = hasAccess ? (quote.Client.Email ?? "") : _leadService.MaskSensitiveData(quote.Client.Email ?? "email", 1),
+                ClientPhone = hasAccess ? (quote.Client.Phone ?? "") : _leadService.MaskSensitiveData(quote.Client.Phone ?? "telefone", 1),
+                ClientLocation = hasAccess ? (quote.Client.Location ?? "Não informado") : _leadService.MaskSensitiveData(quote.Client.Location ?? "localização", 1),
                 MonthlyConsumptionKwh = quote.MonthlyConsumptionKwh,
                 ServiceType = quote.ServiceType,
-                Message = quote.Message,
+                Message = hasAccess ? quote.Message : "🔒 Desbloqueie este lead para ver a mensagem completa",
                 RequestDate = quote.RequestDate,
                 Status = quote.Status,
                 CompanyServiceType = user.ServiceType,
                 HasProposal = quote.Proposals.Any(),
+                UnreadMessagesCount = quote.Messages.Where(m => m.SenderId != user.Id && !m.ReadDate.HasValue).Count(),
+                HasChatMessages = quote.Messages.Any(),
+                HasAccess = hasAccess,
+                CanPurchaseAccess = leadBalance.AvailableLeads > 0 || hasAccess,
                 Proposals = quote.Proposals.Select(p => new ProposalViewModel
                 {
                     ProposalId = p.ProposalId,

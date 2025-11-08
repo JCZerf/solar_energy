@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Chat CSS</title>
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <aside class="chat-sidebar">
+            <div class="sidebar-section">
+                <h6><i class="fas fa-file-invoice"></i> Informações do Orçamento</h6>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Número</span>
+                        <span class="info-value">#000001</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Status</span>
+                        <span class="info-badge status-pending">
+                            <i class="fas fa-clock"></i> Pendente
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat -->
+        <main class="chat-main">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="chat-header-content">
+                    <h1 class="chat-title">
+                        <i class="fas fa-comments"></i>
+                        Chat do Orçamento
+                    </h1>
+                    <p class="chat-subtitle">Conversa com Empresa Teste</p>
+                    <div class="chat-status">
+                        <span class="status-indicator"></span>
+                        Online
+                    </div>
+                </div>
+            </header>
+
+            <!-- Messages -->
+            <div class="messages-container">
+                <div class="message-item incoming">
+                    <div class="message-avatar">E</div>
+                    <div class="message-bubble">
+                        <div class="message-header">
+                            <span class="message-sender">Empresa</span>
+                            <span class="message-time">10:30</span>
+                        </div>
+                        <div class="message-content">Olá! Recebemos sua solicitação de orçamento.</div>
+                    </div>
+                </div>
+
+                <div class="message-item outgoing">
+                    <div class="message-avatar">C</div>
+                    <div class="message-bubble">
+                        <div class="message-header">
+                            <span class="message-sender">Cliente</span>
+                            <span class="message-time">10:35</span>
+                        </div>
+                        <div class="message-content">Perfeito! Quando podemos conversar?</div>
+                        <div class="message-status">
+                            <i class="fas fa-check-double"></i>
+                            <span>Lida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <footer class="message-input-area">
+                <div class="message-input-container">
+                    <div class="message-input-wrapper">
+                        <textarea class="message-input" placeholder="Digite sua mensagem..." rows="1"></textarea>
+                        <div class="message-input-hint">
+                            <i class="fas fa-keyboard"></i>
+                            <span>Ctrl + Enter para enviar</span>
+                        </div>
+                    </div>
+                    <button class="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
