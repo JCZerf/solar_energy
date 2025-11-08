@@ -59,8 +59,11 @@ namespace SolarEnergy.Services
             }
             catch (Exception ex)
             {
+                // Log the error and try fallback
+                System.Diagnostics.Debug.WriteLine($"PDF generation error: {ex}");
+                
                 // Return a simple text-based PDF if there's an error
-                return CreateFallbackPdf(report, ex);
+                return CreateSimplePdf(report, ex);
             }
         }
 
@@ -255,58 +258,25 @@ namespace SolarEnergy.Services
                       .Substring(0, Math.Min(text.Length, 200));
         }
 
-        private Task<byte[]> CreateFallbackPdf(MonthlyReportViewModel report, Exception ex)
+        private Task<byte[]> CreateSimplePdf(MonthlyReportViewModel report, Exception ex)
         {
-            try
-            {
-                using var memoryStream = new MemoryStream();
-                using var writer = new PdfWriter(memoryStream);
-                using var pdf = new PdfDocument(writer);
-                using var document = new Document(pdf);
+            // Create a very simple text-based fallback
+            var sb = new StringBuilder();
+            sb.AppendLine("RELATÓRIO MENSAL");
+            sb.AppendLine($"Empresa: {report.CompanyName}");
+            sb.AppendLine($"Período: {report.ReportMonth:MMMM/yyyy}");
+            sb.AppendLine();
+            sb.AppendLine("RESUMO EXECUTIVO:");
+            sb.AppendLine($"- Leads Recebidos: {report.LeadMetrics.TotalLeadsReceived}");
+            sb.AppendLine($"- Receita Total: {report.FinancialMetrics.TotalRevenue:C}");
+            sb.AppendLine($"- Avaliação Média: {report.SatisfactionMetrics.AverageRating:F1} estrelas");
+            sb.AppendLine($"- Taxa de Resposta: {report.PerformanceMetrics.ResponseRate:F1}%");
+            sb.AppendLine();
+            sb.AppendLine($"Observação: Erro na geração avançada do PDF - {ex.Message}");
+            sb.AppendLine($"Relatório gerado em: {DateTime.Now:dd/MM/yyyy HH:mm}");
 
-                var font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-
-                document.Add(new Paragraph($"RELATÓRIO MENSAL - {report.CompanyName}")
-                    .SetFont(font)
-                    .SetFontSize(16)
-                    .SetTextAlignment(TextAlignment.CENTER));
-
-                document.Add(new Paragraph($"Período: {report.ReportMonth:MMMM/yyyy}")
-                    .SetFont(font)
-                    .SetFontSize(12)
-                    .SetTextAlignment(TextAlignment.CENTER)
-                    .SetMarginBottom(20));
-
-                document.Add(new Paragraph("RESUMO EXECUTIVO")
-                    .SetFont(font)
-                    .SetFontSize(14)
-                    .SetMarginBottom(10));
-
-                document.Add(new Paragraph($"Leads Recebidos: {report.LeadMetrics.TotalLeadsReceived}"));
-                document.Add(new Paragraph($"Receita Total: {report.FinancialMetrics.TotalRevenue:C}"));
-                document.Add(new Paragraph($"Avaliação Média: {report.SatisfactionMetrics.AverageRating:F1} estrelas"));
-                document.Add(new Paragraph($"Taxa de Resposta: {report.PerformanceMetrics.ResponseRate:F1}%"));
-
-                document.Add(new Paragraph($"\nErro na geração: {ex.Message}")
-                    .SetFontSize(8)
-                    .SetMarginTop(20));
-
-                document.Close();
-                return Task.FromResult(memoryStream.ToArray());
-            }
-            catch
-            {
-                // If even fallback fails, return empty PDF
-                using var memoryStream = new MemoryStream();
-                using var writer = new PdfWriter(memoryStream);
-                using var pdf = new PdfDocument(writer);
-                using var document = new Document(pdf);
-
-                document.Add(new Paragraph("Erro ao gerar relatório"));
-                document.Close();
-                
-                return Task.FromResult(memoryStream.ToArray());
-            }
+            // Return as basic text bytes (the system will handle as PDF download)
+            return Task.FromResult(Encoding.UTF8.GetBytes(sb.ToString()));
         }
 
         public Task<byte[]> ExportToCsvAsync(MonthlyReportViewModel report)

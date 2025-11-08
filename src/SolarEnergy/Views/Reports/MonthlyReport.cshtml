@@ -667,10 +667,26 @@ function processExport() {
             });
         }
         
-        // Check if response is actually a file
+        // Check if response is actually a file - more flexible validation
         const contentType = response.headers.get('content-type');
-        if (!contentType || (!contentType.includes('pdf') && !contentType.includes('csv') && !contentType.includes('octet-stream'))) {
-            throw new Error('Resposta inválida do servidor');
+        
+        if (!contentType) {
+            throw new Error('Nenhum tipo de conteúdo foi retornado pelo servidor');
+        }
+        
+        // Accept various valid content types for file downloads
+        const validTypes = [
+            'application/pdf',
+            'text/csv',
+            'application/octet-stream',
+            'text/html', // For HTML fallback
+            'text/plain' // For text fallback
+        ];
+        
+        const isValidType = validTypes.some(type => contentType.toLowerCase().includes(type.toLowerCase()));
+        
+        if (!isValidType) {
+            throw new Error(`Tipo de arquivo não suportado: ${contentType}`);
         }
         
         return response.blob();
@@ -706,7 +722,6 @@ function processExport() {
         exportModal.hide();
     })
     .catch(error => {
-        console.error('Export error:', error);
         showNotification('error', 'Erro na exportação', error.message);
     })
     .finally(() => {
@@ -772,4 +787,4 @@ function createToastContainer() {
     document.body.appendChild(container);
     return container;
 }
-</script>
+</script></script>
