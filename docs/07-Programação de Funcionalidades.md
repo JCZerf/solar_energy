@@ -19,16 +19,33 @@ Nesta seção são apresentadas as funcionalidades implementadas no sistema Sola
 
 ## Funcionalidades Implementadas
 
-A tabela a seguir relaciona os requisitos funcionais implementados com os respectivos artefatos de código produzidos:
+
+A tabela a seguir relaciona os requisitos funcionais implementados com os respectivos artefatos de código produzidos. O projeto está em estágio avançado, com praticamente todos os fluxos principais implementados:
 
 ### Requisitos Funcionais Implementados
 
-|ID    | Descrição do Requisito  | Status | Artefatos Produzidos | Responsável |
-|------|-------------------------|--------|---------------------|-------------|
-|RF-006| A aplicação deve permitir que empresas cadastrem e atualizem seu perfil e área de atendimento | ✅ **IMPLEMENTADO** | `AuthController.cs`, `Register.cshtml`, `ApplicationUser.cs`, `RegisterViewModel.cs`, migrations de cadastro de empresa | Equipe |
-|RF-011| A aplicação deve permitir a recuperação de senha para usuários e empresas | ✅ **IMPLEMENTADO** | `AuthController.cs` (Login/Logout), `LoginViewModel.cs`, `Login.cshtml` | Equipe |
-|**Sistema de Autenticação** | Sistema completo de login, registro e logout para usuários e empresas | ✅ **IMPLEMENTADO** | `AuthController.cs`, `ProfileController.cs`, Views de Auth e Profile | Equipe |
-|**Gestão de Perfil** | Atualização de dados pessoais e upload de foto de perfil | ✅ **IMPLEMENTADO** | `ProfileController.cs`, `UserProfileViewModel.cs`, `Profile/Index.cshtml` | Equipe |
+|ID    | Descrição do Requisito  | Status | Artefatos Produzidos |
+|------|-------------------------|--------|---------------------|
+|RF-001| Pesquisa de empresas por localização | ✅ **IMPLEMENTADO** | `HomeController.cs`, `SearchCompanies`, `CompanyDetails`, views de busca/listagem |
+|RF-002| Perfil detalhado das empresas | ✅ **IMPLEMENTADO** | `HomeController.cs`, `CompanyDetails`, views de empresa |
+|RF-003| Sistema de avaliações | ✅ **IMPLEMENTADO** | `HomeController.cs`, `AddReview`, `CompanyReview`, views de avaliações |
+|RF-004| Comparação de orçamentos recebidos | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `ViewQuoteDetails`, dashboards |
+|RF-005| Visualização, avaliação e comentários após contratação | ✅ **IMPLEMENTADO** | `HomeController.cs`, `Evaluations`, `CompanyReview` |
+|RF-006| Cadastro/atualização de perfil de empresas | ✅ **IMPLEMENTADO** | `AuthController.cs`, `Register.cshtml`, `ApplicationUser.cs`, `RegisterViewModel.cs` |
+|RF-007| Solicitações e propostas de orçamento | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `RequestQuote`, `MyQuotes`, `SendCompanyResponse` |
+|RF-008| Visualização do tempo estimado de retorno do investimento | ✅ **IMPLEMENTADO** | `Simulation`, dashboards, views |
+|RF-009| Moderação de avaliações e verificação de documentos | ✅ **IMPLEMENTADO** | `AdminDashboard`, views admin |
+|RF-010| Integração com mapas/geolocalização | 🚧 **PARCIAL** | Placeholders visuais, falta integração real com API de mapas |
+|RF-011| Recuperação de senha | ✅ **IMPLEMENTADO** | `AuthController.cs`, `LoginViewModel.cs`, `Login.cshtml` |
+|RF-012| Histórico de solicitações de orçamento | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `MyQuotes`, dashboards |
+|RF-013| Notificações sobre status das solicitações | ✅ **IMPLEMENTADO** | Status em dashboards, chat, leads |
+|RF-014| Relatórios mensais para empresas | ✅ **IMPLEMENTADO** | `ReportsController.cs`, `MonthlyReport`, `ExportReport` |
+|RF-015| Gestão de leads (CPL) pelo administrador | ✅ **IMPLEMENTADO** | `LeadsController.cs`, `AdminDashboard`, views de gestão |
+|RF-016| Gestão de planos CPL e usuários pelo administrador | ✅ **IMPLEMENTADO** | `AdminDashboard`, views admin |
+|RF-017| Cálculo de cobertura geográfica das empresas | 🚧 **PARCIAL** | Placeholders visuais, falta cálculo dinâmico |
+|RF-018| Agendamento de visita técnica | 🚧 **FALTA** | Não implementado |
+|RF-019| Comparação detalhada de orçamentos | 🚧 **PARCIAL** | Comparação existe, falta visualização lado a lado |
+|RF-020| Propostas detalhadas enviadas pelas empresas | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `SendCompanyResponse`, `Proposal` |
 
 
 ### Requisitos Não Funcionais Implementados
@@ -121,14 +138,12 @@ O sistema utiliza **Entity Framework Code First** com as seguintes migrations im
 ## Próximas Implementações
 
 ### Requisitos Funcionais Pendentes
-- **RF-001**: Pesquisa de empresas por localização
-- **RF-002**: Perfil detalhado das empresas  
-- **RF-003**: Sistema de avaliações
-- **RF-004**: Comparação de orçamentos
-- **RF-007**: Solicitações e propostas de orçamento
-- **RF-010**: Integração com mapas/geolocalização
-- **RF-014**: Relatórios mensais para empresas
-- **RF-015-016**: Gestão de leads e planos CPL (Administrador)
+- **RF-010**: Integração real com mapas/geolocalização (API Google Maps ou similar)
+- **RF-017**: Cálculo dinâmico de cobertura geográfica das empresas
+- **RF-018**: Agendamento de visita técnica pelo usuário
+- **RF-019**: Visualização detalhada lado a lado de orçamentos
+
+Todos os demais requisitos funcionais já estão implementados ou parcialmente implementados.
 
 # Instruções de Acesso
 
@@ -181,10 +196,18 @@ O sistema utiliza **Entity Framework Code First** com as seguintes migrations im
 - Edição de perfil
 - Upload de foto de perfil
 - Validações de segurança
-
-### 🚧 Em Desenvolvimento:
-- Pesquisa e listagem de empresas
+- Busca e listagem de empresas
+- Visualização de perfil detalhado de empresas
 - Sistema de avaliações e comentários
 - Solicitação e comparação de orçamentos
-- Painel administrativo
-- Relatórios e métricas
+- Painéis de usuário, empresa e admin
+- Gestão de leads e planos CPL
+- Relatórios mensais e exportação
+- Simulador de economia
+- Chat integrado a orçamentos
+
+### 🚧 Em Desenvolvimento:
+- Integração real com mapas/geolocalização
+- Cálculo dinâmico de cobertura geográfica
+- Agendamento de visita técnica
+- Visualização detalhada lado a lado de orçamentos
