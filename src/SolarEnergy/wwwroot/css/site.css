@@ -409,7 +409,7 @@ input[type="search"].form-control:focus {
     left: 0;
     right: 0;
     bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="0.5" fill="rgba(255,255,255,0.03)"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="0.8" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
 }
 
 .login-form-container {
@@ -1855,4 +1855,126 @@ footer .footer-links a:hover {
   .economy-simulator .insight-list strong {
     font-size: 1.05rem;
   }
+}
+
+/* ========================================
+   Contact Page - Social Media Links
+   ======================================== */
+
+.social-links-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.social-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid var(--solar-orange);
+    border-radius: 50%;
+    color: var(--solar-orange);
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.social-link-btn:hover {
+    background: var(--solar-orange);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+    text-decoration: none;
+}
+
+.social-link-btn i {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* Ensure social links stay within card bounds */
+@media (max-width: 576px) {
+    .social-links-container {
+        gap: 0.5rem;
+    }
+    
+    .social-link-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .social-link-btn i {
+        font-size: 0.9rem;
+    }
+}
+
+/* Contact page general improvements */
+.contact-page .card {
+    overflow: hidden;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.contact-page .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.contact-page .card-body {
+    padding: 1.5rem;
+    position: relative;
+}
+
+/* Ensure all content stays within bounds */
+.contact-page .card-body > * {
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+.contact-page .card-body h5 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.contact-page .card-body p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.contact-page .card-body small {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Icons styling */
+.contact-page .card-body i.fa-2x {
+    transition: all 0.3s ease;
+}
+
+.contact-page .card:hover .card-body i.fa-2x {
+    transform: scale(1.1);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .contact-page .card-body {
+        padding: 1.25rem;
+    }
+    
+    .contact-page .card-body i.fa-2x {
+        font-size: 1.75rem !important;
+    }
+    
+    .contact-page .card-body h5 {
+        font-size: 1rem;
+    }
 }
