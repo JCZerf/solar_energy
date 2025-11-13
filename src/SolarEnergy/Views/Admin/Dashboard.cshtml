@@ -350,132 +350,132 @@
             if (monthlyCtx) {
                 @if (Model.MonthlyStats != null && Model.MonthlyStats.Any())
                 {
-                    <text>
-                    new Chart(monthlyCtx, {
-                        type: 'line',
-                        data: {
-                            labels: [@Html.Raw(string.Join(",", Model.MonthlyStats.Select(m => $"'{m.Month}'").ToArray()))],
-                            datasets: [{
-                                label: 'Novos Usuários',
-                                data: [@string.Join(",", Model.MonthlyStats.Select(m => m.NewUsers))],
-                                borderColor: '#3498db',
-                                backgroundColor: 'rgba(52, 152, 219, 0.1)',
-                                tension: 0.4,
-                                fill: true,
-                                pointBackgroundColor: '#3498db',
-                                pointBorderColor: '#2980b9',
-                                pointHoverBackgroundColor: '#2980b9',
-                                pointHoverBorderColor: '#ffffff'
-                            }, {
-                                label: 'Orçamentos',
-                                data: [@string.Join(",", Model.MonthlyStats.Select(m => m.NewQuotes))],
-                                borderColor: '#27ae60',
-                                backgroundColor: 'rgba(39, 174, 96, 0.1)',
-                                tension: 0.4,
-                                fill: true,
-                                pointBackgroundColor: '#27ae60',
-                                pointBorderColor: '#229954',
-                                pointHoverBackgroundColor: '#229954',
-                                pointHoverBorderColor: '#ffffff'
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    grid: {
-                                        color: 'rgba(0,0,0,0.1)'
+                        <text>
+                        new Chart(monthlyCtx, {
+                            type: 'line',
+                            data: {
+                                labels: [@Html.Raw(string.Join(",", Model.MonthlyStats.Select(m => $"'{m.Month}'").ToArray()))],
+                                datasets: [{
+                                    label: 'Novos Usuários',
+                                    data: [@string.Join(",", Model.MonthlyStats.Select(m => m.NewUsers))],
+                                    borderColor: '#3498db',
+                                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                                    tension: 0.4,
+                                    fill: true,
+                                    pointBackgroundColor: '#3498db',
+                                    pointBorderColor: '#2980b9',
+                                    pointHoverBackgroundColor: '#2980b9',
+                                    pointHoverBorderColor: '#ffffff'
+                                }, {
+                                    label: 'Orçamentos',
+                                    data: [@string.Join(",", Model.MonthlyStats.Select(m => m.NewQuotes))],
+                                    borderColor: '#27ae60',
+                                    backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                                    tension: 0.4,
+                                    fill: true,
+                                    pointBackgroundColor: '#27ae60',
+                                    pointBorderColor: '#229954',
+                                    pointHoverBackgroundColor: '#229954',
+                                    pointHoverBorderColor: '#ffffff'
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        grid: {
+                                            color: 'rgba(0,0,0,0.1)'
+                                        },
+                                        ticks: {
+                                            color: '#6c757d'
+                                        }
                                     },
-                                    ticks: {
-                                        color: '#6c757d'
+                                    x: {
+                                        grid: {
+                                            color: 'rgba(0,0,0,0.1)'
+                                        },
+                                        ticks: {
+                                            color: '#6c757d'
+                                        }
                                     }
                                 },
-                                x: {
-                                    grid: {
-                                        color: 'rgba(0,0,0,0.1)'
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            color: '#2c3e50',
+                                            usePointStyle: true,
+                                            padding: 20
+                                        }
                                     },
-                                    ticks: {
-                                        color: '#6c757d'
-                                    }
-                                }
-                            },
-                            plugins: {
-                                legend: {
-                                    position: 'top',
-                                    labels: {
-                                        color: '#2c3e50',
-                                        usePointStyle: true,
-                                        padding: 20
+                                    tooltip: {
+                                        backgroundColor: 'rgba(44, 62, 80, 0.9)',
+                                        titleColor: '#ffffff',
+                                        bodyColor: '#ffffff',
+                                        borderColor: '#2c3e50',
+                                        borderWidth: 1
                                     }
                                 },
-                                tooltip: {
-                                    backgroundColor: 'rgba(44, 62, 80, 0.9)',
-                                    titleColor: '#ffffff',
-                                    bodyColor: '#ffffff',
-                                    borderColor: '#2c3e50',
-                                    borderWidth: 1
+                                interaction: {
+                                    intersect: false,
+                                    mode: 'index'
                                 }
-                            },
-                            interaction: {
-                                intersect: false,
-                                mode: 'index'
                             }
-                        }
-                    });
-                    </text>
+                        });
+                        </text>
                 }
                 else
                 {
-                    <text>
-                    new Chart(monthlyCtx, {
-                        type: 'line',
-                        data: {
-                            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
-                            datasets: [{
-                                label: 'Novos Usuários',
-                                data: [0, 0, 0, 0, 0, 0],
-                                borderColor: '#3498db',
-                                backgroundColor: 'rgba(52, 152, 219, 0.1)',
-                                tension: 0.4,
-                                fill: true
-                            }, {
-                                label: 'Orçamentos',
-                                data: [0, 0, 0, 0, 0, 0],
-                                borderColor: '#27ae60',
-                                backgroundColor: 'rgba(39, 174, 96, 0.1)',
-                                tension: 0.4,
-                                fill: true
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    ticks: {
-                                        color: '#6c757d'
+                        <text>
+                        new Chart(monthlyCtx, {
+                            type: 'line',
+                            data: {
+                                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+                                datasets: [{
+                                    label: 'Novos Usuários',
+                                    data: [0, 0, 0, 0, 0, 0],
+                                    borderColor: '#3498db',
+                                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                                    tension: 0.4,
+                                    fill: true
+                                }, {
+                                    label: 'Orçamentos',
+                                    data: [0, 0, 0, 0, 0, 0],
+                                    borderColor: '#27ae60',
+                                    backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                                    tension: 0.4,
+                                    fill: true
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: {
+                                            color: '#6c757d'
+                                        }
+                                    },
+                                    x: {
+                                        ticks: {
+                                            color: '#6c757d'
+                                        }
                                     }
                                 },
-                                x: {
-                                    ticks: {
-                                        color: '#6c757d'
-                                    }
-                                }
-                            },
-                            plugins: {
-                                legend: {
-                                    position: 'top',
-                                    labels: {
-                                        color: '#2c3e50'
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            color: '#2c3e50'
+                                        }
                                     }
                                 }
                             }
-                        }
-                    });
-                    </text>
+                        });
+                        </text>
                 }
             }
         });

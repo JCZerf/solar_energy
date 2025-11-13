@@ -180,7 +180,7 @@
                                         {
                                             <span class="table-trend stable">
                                                 <i class="fas fa-star me-1"></i>
-                                                Leads orgánicos
+                                                Leads orgânicos
                                             </span>
                                         }
                                         else
@@ -326,7 +326,22 @@
             initializeCharts();
         });
 
+        // Variáveis globais para armazenar as instâncias dos gráficos
+        let mainChart = null;
+        let distributionChart = null;
+
         function initializeCharts() {
+            // Destruir gráficos existentes se eles existirem
+            if (mainChart) {
+                mainChart.destroy();
+                mainChart = null;
+            }
+            
+            if (distributionChart) {
+                distributionChart.destroy();
+                distributionChart = null;
+            }
+
             // Gráfico Principal - Usuários e Receita
             const mainCtx = document.getElementById('mainChart');
             if (mainCtx) {
@@ -343,18 +358,25 @@
                             const monthName = date.toLocaleDateString('pt-BR', { month: 'short' });
                             
                             chartData.push({
-                                month: monthName,
-                                users: Math.floor(Math.random() * 30) + (6-i) * 5,
-                                revenue: Math.floor(Math.random() * 3000) + (6-i) * 500
+                                Month: monthName,
+                                Users: Math.floor(Math.random() * 30) + (6-i) * 5,
+                                Revenue: Math.floor(Math.random() * 3000) + (6-i) * 500
                             });
                         }
                     }
 
-                    const months = chartData.map(m => m.month || 'N/A');
-                    const users = chartData.map(m => m.users || 0);
-                    const revenue = chartData.map(m => m.revenue || 0);
+                    // Usar as propriedades corretas dos dados (maiúsculo)
+                    const months = chartData.map(m => m.Month || m.month || 'N/A');
+                    const users = chartData.map(m => m.Users || m.users || 0);
+                    const revenue = chartData.map(m => m.Revenue || m.revenue || 0);
 
-                    new Chart(mainCtx, {
+                    console.log('Dados processados para o gráfico:', {
+                        months: months,
+                        users: users,
+                        revenue: revenue
+                    });
+
+                    mainChart = new Chart(mainCtx, {
                         type: 'line',
                         data: {
                             labels: months,
@@ -461,10 +483,11 @@
             const distributionCtx = document.getElementById('distributionChart');
             if (distributionCtx) {
                 try {
+               
                     const total = clientCount + companyCount;
                     
                     if (total > 0) {
-                        new Chart(distributionCtx, {
+                        distributionChart = new Chart(distributionCtx, {
                             type: 'doughnut',
                             data: {
                                 labels: ['Clientes', 'Empresas'],

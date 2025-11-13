@@ -600,6 +600,62 @@ namespace SolarEnergy.Controllers
             return View(model);
         }
 
+        // Endpoint para notificações (usado pelo JavaScript)
+        [HttpGet]
+        public async Task<IActionResult> GetNotifications()
+        {
+            try
+            {
+                var notifications = new List<object>();
+
+                // Verificar empresas pendentes de aprovação
+                var pendingCompanies = await _context.Users
+                    .CountAsync(u => u.UserType == UserType.Company && !u.IsActive);
+
+                if (pendingCompanies > 0)
+                {
+                    notifications.Add(new
+                    {
+                        type = "info",
+                        message = $"Há {pendingCompanies} empresa(s) aguardando aprovação."
+                    });
+                }
+
+                // Verificar orçamentos recentes (últimas 24h)
+                var recentQuotes = await _context.Quotes
+                    .CountAsync(q => q.RequestDate >= DateTime.Now.AddHours(-24));
+
+                if (recentQuotes > 5)
+                {
+                    notifications.Add(new
+                    {
+                        type = "success",
+                        message = $"{recentQuotes} novos orçamentos nas últimas 24 horas."
+                    });
+                }
+
+                // Verificar possíveis problemas com usuários inativos há muito tempo
+                var staleUsers = await _context.Users
+                    .CountAsync(u => !u.IsActive && u.CreatedAt <= DateTime.Now.AddDays(-30));
+
+                if (staleUsers > 10)
+                {
+                    notifications.Add(new
+                    {
+                        type = "warning",
+                        message = $"{staleUsers} usuários inativos há mais de 30 dias."
+                    });
+                }
+
+                return Json(notifications);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Erro ao buscar notificações do admin");
+                return Json(new List<object>());
+            }
+        }
+
         private static string GetUserTypeText(UserType userType)
         {
             return userType switch

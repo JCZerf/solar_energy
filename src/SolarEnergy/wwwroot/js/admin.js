@@ -373,21 +373,33 @@ async function refreshContent(element, url) {
 
 // Real-time notifications
 function initializeRealTimeNotifications() {
-    // This would integrate with SignalR or WebSocket for real-time updates
-    // For now, we'll use polling as a fallback
+    // Sistema de notificações em tempo real habilitado
+    console.log('Sistema de notificações em tempo real: Ativo');
     
-    setInterval(checkForNotifications, 30000); // Check every 30 seconds
+    // Verificar notificações a cada 30 segundos
+    setInterval(checkForNotifications, 30000);
+    
+    // Verificar imediatamente ao carregar
+    checkForNotifications();
 }
 
 // Check for notifications
 async function checkForNotifications() {
     try {
         const response = await fetch('/Admin/GetNotifications');
+        
+        if (!response.ok) {
+            console.warn('Endpoint de notificações retornou:', response.status);
+            return;
+        }
+        
         const notifications = await response.json();
         
-        notifications.forEach(notification => {
-            showNotification(notification.type, notification.message);
-        });
+        if (notifications && notifications.length > 0) {
+            notifications.forEach(notification => {
+                showNotification(notification.type, notification.message);
+            });
+        }
         
     } catch (error) {
         console.error('Error checking notifications:', error);
