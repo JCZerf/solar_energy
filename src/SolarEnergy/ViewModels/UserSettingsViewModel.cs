@@ -7,24 +7,24 @@ namespace SolarEnergy.ViewModels
     {
         public string UserId { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "O nome completo È obrigatÛrio")]
-        [Display(Name = "Nome Completo")]
-        [StringLength(100, ErrorMessage = "O nome deve ter no m·ximo 100 caracteres")]
+    [Required(ErrorMessage = "O nome completo √© obrigat√≥rio")]
+    [Display(Name = "Nome Completo")]
+    [StringLength(100, ErrorMessage = "O nome deve ter no m√°ximo 100 caracteres")]
         public string FullName { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "O email È obrigatÛrio")]
-        [EmailAddress(ErrorMessage = "Email inv·lido")]
-        [Display(Name = "Email")]
-        [StringLength(100, ErrorMessage = "O email deve ter no m·ximo 100 caracteres")]
+    [Required(ErrorMessage = "O email √© obrigat√≥rio")]
+    [EmailAddress(ErrorMessage = "Email inv√°lido")]
+    [Display(Name = "Email")]
+    [StringLength(100, ErrorMessage = "O email deve ter no m√°ximo 100 caracteres")]
         public string Email { get; set; } = string.Empty;
 
-        [Display(Name = "Telefone")]
-        [Phone(ErrorMessage = "Telefone inv·lido")]
-        [StringLength(20, ErrorMessage = "O telefone deve ter no m·ximo 20 caracteres")]
+    [Display(Name = "Telefone")]
+    [Phone(ErrorMessage = "Telefone inv√°lido")]
+    [StringLength(20, ErrorMessage = "O telefone deve ter no m√°ximo 20 caracteres")]
         public string? Phone { get; set; }
 
-        [Display(Name = "LocalizaÁ„o")]
-        [StringLength(120, ErrorMessage = "A localizaÁ„o deve ter no m·ximo 120 caracteres")]
+    [Display(Name = "Localiza√ß√£o")]
+    [StringLength(120, ErrorMessage = "A localiza√ß√£o deve ter no m√°ximo 120 caracteres")]
         public string? Location { get; set; }
 
         [Display(Name = "Foto de Perfil")]
@@ -32,68 +32,68 @@ namespace SolarEnergy.ViewModels
 
         public UserType UserType { get; set; }
 
-        // Campos especÌficos para empresas
-        [Display(Name = "Raz„o Social")]
-        [StringLength(120, ErrorMessage = "A raz„o social deve ter no m·ximo 120 caracteres")]
+    // Campos espec√≠ficos para empresas
+    [Display(Name = "Raz√£o Social")]
+    [StringLength(120, ErrorMessage = "A raz√£o social deve ter no m√°ximo 120 caracteres")]
         public string? CompanyLegalName { get; set; }
 
-        [Display(Name = "Nome Fantasia")]
-        [StringLength(120, ErrorMessage = "O nome fantasia deve ter no m·ximo 120 caracteres")]
+    [Display(Name = "Nome Fantasia")]
+    [StringLength(120, ErrorMessage = "O nome fantasia deve ter no m√°ximo 120 caracteres")]
         public string? CompanyTradeName { get; set; }
 
-        [Display(Name = "Telefone Comercial")]
-        [Phone(ErrorMessage = "Telefone comercial inv·lido")]
-        [StringLength(20, ErrorMessage = "O telefone comercial deve ter no m·ximo 20 caracteres")]
+    [Display(Name = "Telefone Comercial")]
+    [Phone(ErrorMessage = "Telefone comercial inv√°lido")]
+    [StringLength(20, ErrorMessage = "O telefone comercial deve ter no m√°ximo 20 caracteres")]
         public string? CompanyPhone { get; set; }
 
-        [Display(Name = "Website")]
-        [Url(ErrorMessage = "URL inv·lida")]
-        [StringLength(200, ErrorMessage = "O website deve ter no m·ximo 200 caracteres")]
+    [Display(Name = "Website")]
+    [Url(ErrorMessage = "URL inv√°lida")]
+    [StringLength(200, ErrorMessage = "O website deve ter no m√°ximo 200 caracteres")]
         public string? CompanyWebsite { get; set; }
 
-        [Display(Name = "DescriÁ„o da Empresa")]
-        [StringLength(500, ErrorMessage = "A descriÁ„o deve ter no m·ximo 500 caracteres")]
+    [Display(Name = "Descri√ß√£o da Empresa")]
+    [StringLength(500, ErrorMessage = "A descri√ß√£o deve ter no m√°ximo 500 caracteres")]
         public string? CompanyDescription { get; set; }
 
-        [Display(Name = "Tipo de ServiÁo Solar")]
+    [Display(Name = "Tipo de Servi√ßo Solar")]
         public SolarServiceType? ServiceType { get; set; }
 
-        // ConfiguraÁıes de notificaÁ„o
-        [Display(Name = "Receber notificaÁıes por email")]
+    // Configura√ß√µes de notifica√ß√£o
+    [Display(Name = "Receber notifica√ß√µes por email")]
         public bool EmailNotifications { get; set; } = true;
 
-        [Display(Name = "Receber notificaÁıes por SMS")]
+    [Display(Name = "Receber notifica√ß√µes por SMS")]
         public bool SmsNotifications { get; set; } = false;
 
-        [Display(Name = "NotificaÁıes de propostas")]
+    [Display(Name = "Notifica√ß√µes de propostas")]
         public bool ProposalNotifications { get; set; } = true;
 
-        [Display(Name = "NotificaÁıes de mensagens")]
+    [Display(Name = "Notifica√ß√µes de mensagens")]
         public bool MessageNotifications { get; set; } = true;
 
-        [Display(Name = "Receber emails de marketing")]
+    [Display(Name = "Receber emails de marketing")]
         public bool MarketingEmails { get; set; } = false;
 
-        [Display(Name = "Alertas de seguranÁa")]
+    [Display(Name = "Alertas de seguran√ßa")]
         public bool SecurityAlerts { get; set; } = true;
     }
 
     public class ChangePasswordViewModel
     {
-        [Required(ErrorMessage = "A senha atual È obrigatÛria")]
+    [Required(ErrorMessage = "A senha atual √© obrigat√≥ria")]
         [DataType(DataType.Password)]
         [Display(Name = "Senha Atual")]
         public string CurrentPassword { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "A nova senha È obrigatÛria")]
-        [StringLength(100, ErrorMessage = "A senha deve ter pelo menos {2} e no m·ximo {1} caracteres.", MinimumLength = 6)]
+    [Required(ErrorMessage = "A nova senha √© obrigat√≥ria")]
+    [StringLength(100, ErrorMessage = "A senha deve ter pelo menos {2} e no m√°ximo {1} caracteres.", MinimumLength = 6)]
         [DataType(DataType.Password)]
         [Display(Name = "Nova Senha")]
         public string NewPassword { get; set; } = string.Empty;
 
         [DataType(DataType.Password)]
         [Display(Name = "Confirmar Nova Senha")]
-        [Compare("NewPassword", ErrorMessage = "A nova senha e a confirmaÁ„o n„o coincidem.")]
+    [Compare("NewPassword", ErrorMessage = "A nova senha e a confirma√ß√£o n√£o coincidem.")]
         public string ConfirmPassword { get; set; } = string.Empty;
     }
 }

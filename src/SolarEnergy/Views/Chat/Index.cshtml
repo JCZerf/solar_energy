@@ -1,24 +1,24 @@
 @model SolarEnergy.ViewModels.QuoteChatViewModel
 @{
-    ViewData["Title"] = $"Chat - Orçamento #{Model.QuoteId.ToString("D6")}";
+    ViewData["Title"] = $"Chat - OrÃ§amento #{Model.QuoteId.ToString("D6")}";
 }
 
 <!-- Chat CSS -->
 <link rel="stylesheet" href="~/css/chat.css" />
 
 <div class="chat-container">
-    <!-- Sidebar com informações do orçamento -->
+    <!-- Sidebar com informaÃ§Ãµes do orÃ§amento -->
     <aside class="chat-sidebar">
-        <!-- Informações do Orçamento -->
+    <!-- InformaÃ§Ãµes do OrÃ§amento -->
         <div class="sidebar-section">
             <h6>
                 <i class="fas fa-file-invoice"></i>
-                Informações do Orçamento
+                InformaÃ§Ãµes do OrÃ§amento
             </h6>
             
             <div class="info-grid">
                 <div class="info-item">
-                    <span class="info-label">Número</span>
+                    <span class="info-label">NÃºmero</span>
                     <span class="info-value">#@Model.QuoteId.ToString("D6")</span>
                 </div>
                 
@@ -31,11 +31,11 @@
                             Pendente
                         </span>
                     }
-                    else if (Model.Status == "Em Análise")
+                    else if (Model.Status == "Em AnÃ¡lise")
                     {
                         <span class="info-badge status-analysis">
                             <i class="fas fa-search"></i>
-                            Em Análise
+                            Em AnÃ¡lise
                         </span>
                     }
                     else if (Model.HasProposal)
@@ -62,7 +62,7 @@
                 </div>
                 
                 <div class="info-item">
-                    <span class="info-label">Serviço</span>
+                    <span class="info-label">ServiÃ§o</span>
                     <span class="info-value">@Model.ServiceType</span>
                 </div>
                 
@@ -136,14 +136,14 @@
         }
     </aside>
 
-    <!-- Área Principal do Chat -->
+    <!-- Ãrea Principal do Chat -->
     <main class="chat-main">
         <!-- Header do Chat -->
         <header class="chat-header">
             <div class="chat-header-content">
                 <h1 class="chat-title">
                     <i class="fas fa-comments"></i>
-                    Chat do Orçamento
+                    Chat do OrÃ§amento
                 </h1>
                 <p class="chat-subtitle">
                     Conversa com @(Model.CurrentUserType == "Client" ? Model.CompanyName : Model.ClientName)
@@ -155,7 +155,7 @@
             </div>
         </header>
 
-        <!-- Área de Mensagens -->
+    <!-- Ãrea de Mensagens -->
         <div class="messages-container chat-scroll-smooth" id="messagesContainer">
             @if (Model.Messages.Any())
             {
@@ -233,13 +233,13 @@
                     <h3 class="empty-state-title">Nenhuma mensagem ainda</h3>
                     <p class="empty-state-text">
                         Inicie a conversa enviando uma mensagem. 
-                        Esta é uma linha direta de comunicação entre você e @(Model.CurrentUserType == "Client" ? Model.CompanyName : Model.ClientName).
+                        Esta Ã© uma linha direta de comunicaÃ§Ã£o entre vocÃª e @(Model.CurrentUserType == "Client" ? Model.CompanyName : Model.ClientName).
                     </p>
                 </div>
             }
         </div>
 
-        <!-- Área de Input -->
+    <!-- Ãrea de Input -->
         <footer class="message-input-area">
             <form asp-controller="Chat" asp-action="SendMessage" method="post" id="chatForm">
                 @Html.AntiForgeryToken()
@@ -270,13 +270,13 @@
     </main>
 </div>
 
-<!-- Navegação -->
+<!-- NavegaÃ§Ã£o -->
 <div class="container mt-3 mb-4">
     <div class="text-center">
         @if (Model.CurrentUserType == "Client")
         {
             <a asp-controller="Quote" asp-action="MyQuotes" class="btn btn-outline-secondary">
-                <i class="fas fa-arrow-left me-2"></i>Voltar aos Meus Orçamentos
+                <i class="fas fa-arrow-left me-2"></i>Voltar aos Meus OrÃ§amentos
             </a>
         }
         else if (Model.CurrentUserType == "Company")
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Auto scroll para a última mensagem
+    // Auto scroll para a Ãºltima mensagem
     function scrollToBottom(smooth = true) {
         if (messagesContainer) {
             const scrollOptions = {
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', function() {
             setTimeout(autoResize, 0);
         });
 
-        // Disable/enable send button baseado no conteúdo
+    // Disable/enable send button baseado no conteÃºdo
         messageTextarea.addEventListener('input', function() {
             const hasContent = this.value.trim().length > 0;
             if (sendButton) {
@@ -341,7 +341,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Focus no input ao carregar a página
+    // Focus no input ao carregar a pÃ¡gina
         messageTextarea.focus();
         
         // Initialize textarea
@@ -351,7 +351,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Marcar mensagens como lidas quando a página carrega
+    // Marcar mensagens como lidas quando a pÃ¡gina carrega
     fetch('/Chat/MarkAsRead', {
         method: 'POST',
         headers: {
@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(response => response.json())
             .then(data => {
                 if (data.count > 0) {
-                    // Reload apenas se houver novas mensagens e o usuário não estiver digitando
+                    // Reload apenas se houver novas mensagens e o usuÃ¡rio nÃ£o estiver digitando
                     if (!messageTextarea || !messageTextarea.value.trim()) {
                         location.reload();
                     }

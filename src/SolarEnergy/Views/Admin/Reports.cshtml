@@ -1,10 +1,10 @@
 @model SolarEnergy.ViewModels.AdminReportsViewModel
 @{
-    ViewData["Title"] = "RelatÛrios Administrativos";
+    ViewData["Title"] = "Relat√≥rios Administrativos";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["BreadcrumbItems"] = new List<dynamic>
     {
-        new { Title = "RelatÛrios", Url = "", IsActive = true }
+        new { Title = "Relat√≥rios", Url = "", IsActive = true }
     };
 }
 
@@ -20,14 +20,14 @@
         <div class="admin-reports-header">
             <div class="reports-title">
                 <i class="fas fa-chart-bar me-3 text-admin-info"></i>
-                RelatÛrios Administrativos
+                Relat√≥rios Administrativos
             </div>
             <p class="reports-subtitle">
-                Analise mÈtricas detalhadas e receita real da plataforma Solar Energy
+                Analise m√©tricas detalhadas e receita real da plataforma Solar Energy
             </p>
         </div>
 
-        <!-- Vis„o Geral dos RelatÛrios com Receita Real -->
+        <!-- Vis√£o Geral dos Relat√≥rios com Receita Real -->
         <div class="reports-overview">
             <div class="overview-card revenue">
                 <div class="overview-icon revenue">
@@ -46,7 +46,7 @@
                     <i class="fas fa-users"></i>
                 </div>
                 <div class="overview-number">@Model.NewUsersCount.ToString("N0")</div>
-                <div class="overview-label">Novos Usu·rios (30d)</div>
+                <div class="overview-label">Novos Usu√°rios (30d)</div>
                 <div class="overview-change positive">
                     <i class="fas fa-arrow-up me-1"></i>
                     @Model.ClientCount clientes | @Model.CompanyCount empresas
@@ -70,7 +70,7 @@
                     <i class="fas fa-chart-line"></i>
                 </div>
                 <div class="overview-number">@Model.TotalQuotes.ToString("N0")</div>
-                <div class="overview-label">Total de OrÁamentos</div>
+                <div class="overview-label">Total de Or√ßamentos</div>
                 <div class="overview-change neutral">
                     <i class="fas fa-calendar me-1"></i>
                     @Model.QuotesToday hoje | R$ @Model.RevenueToday.ToString("N2") receita hoje
@@ -78,28 +78,28 @@
             </div>
         </div>
 
-        <!-- SeÁ„o de Gr·ficos -->
+        <!-- Se√ß√£o de Gr√°ficos -->
         <div class="reports-charts">
-            <!-- Gr·fico Principal -->
+            <!-- Gr√°fico Principal -->
             <div class="chart-card">
                 <div class="chart-header">
                     <h5 class="chart-title">
                         <i class="fas fa-chart-area me-2"></i>
-                        Crescimento de Usu·rios e Receita de Leads
+                        Crescimento de Usu√°rios e Receita de Leads
                     </h5>
-                    <div class="chart-period">⁄ltimos 6 meses</div>
+                    <div class="chart-period">√öltimos 6 meses</div>
                 </div>
                 <div class="chart-container">
                     <canvas id="mainChart" style="height: 400px;"></canvas>
                 </div>
             </div>
 
-            <!-- Gr·fico de Pizza - DistribuiÁ„o Corrigida -->
+            <!-- Gr√°fico de Pizza - Distribui√ß√£o Corrigida -->
             <div class="chart-card">
                 <div class="chart-header">
                     <h5 class="chart-title">
                         <i class="fas fa-chart-pie me-2"></i>
-                        DistribuiÁ„o de Usu·rios
+                        Distribui√ß√£o de Usu√°rios
                     </h5>
                 </div>
                 <div class="chart-container small">
@@ -123,8 +123,8 @@
                         <tr>
                             <th>Empresa</th>
                             <th>Gastos em Leads</th>
-                            <th>OrÁamentos Recebidos</th>
-                            <th>EficiÍncia</th>
+                            <th>Or√ßamentos Recebidos</th>
+                            <th>Efici√™ncia</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -142,7 +142,7 @@
                                             }
                                             else if (company.QuoteCount > 10)
                                             {
-                                                <span>Mais solicitaÁıes recebidas</span>
+                                                <span>Mais solicita√ß√µes recebidas</span>
                                             }
                                             else
                                             {
@@ -164,7 +164,7 @@
                                         <span class="badge bg-primary">@company.QuoteCount</span>
                                         @if (company.QuoteCount > 0)
                                         {
-                                            <small class="d-block text-muted">orÁamentos</small>
+                                            <small class="d-block text-muted">or√ßamentos</small>
                                         }
                                     </td>
                                     <td>
@@ -180,7 +180,7 @@
                                         {
                                             <span class="table-trend stable">
                                                 <i class="fas fa-star me-1"></i>
-                                                Leads org‚nicos
+                                                Leads org√°nicos
                                             </span>
                                         }
                                         else
@@ -207,12 +207,12 @@
                 </table>
             </div>
 
-            <!-- MÈtricas por Regi„o Melhoradas -->
+            <!-- M√©tricas por Regi√£o Melhoradas -->
             <div class="table-card">
                 <div class="table-header">
                     <h5 class="table-title">
                         <i class="fas fa-map-marker-alt me-2"></i>
-                        DistribuiÁ„o Geogr·fica
+                        Distribui√ß√£o Geogr√°fica
                     </h5>
                 </div>
                 <table class="table reports-table">
@@ -253,7 +253,7 @@
                                             else if (densityPercentage > 5)
                                             {
                                                 <i class="fas fa-minus me-1"></i>
-                                                <span class="text-warning">MÈdia (@densityPercentage%)</span>
+                                                <span class="text-warning">M√©dia (@densityPercentage%)</span>
                                             }
                                             else
                                             {
@@ -269,7 +269,7 @@
                         {
                             <tr>
                                 <td colspan="4" class="text-center text-muted py-3">
-                                    Dados geogr·ficos sendo coletados
+                                    Dados geogr√°ficos sendo coletados
                                 </td>
                             </tr>
                         }
@@ -278,7 +278,7 @@
             </div>
         </div>
 
-        <!-- MÈtricas em Tempo Real -->
+        <!-- M√©tricas em Tempo Real -->
         <div class="realtime-metrics">
             <h5 class="realtime-title">
                 <i class="fas fa-broadcast-tower me-2"></i>
@@ -289,7 +289,7 @@
                 <div class="realtime-metric">
                     <div class="realtime-number" id="realtimeUsers">@Model.ClientCount</div>
                     <div class="realtime-label">Clientes Totais</div>
-                    <small class="text-muted">Usu·rios cadastrados na plataforma</small>
+                    <small class="text-muted">Usu√°rios cadastrados na plataforma</small>
                 </div>
                 <div class="realtime-metric">
                     <div class="realtime-number" id="realtimeCompanies">@Model.CompanyCount</div>
@@ -298,8 +298,8 @@
                 </div>
                 <div class="realtime-metric">
                     <div class="realtime-number" id="realtimeQuotes">@Model.QuotesToday</div>
-                    <div class="realtime-label">OrÁamentos Hoje</div>
-                    <small class="text-muted">SolicitaÁıes do dia atual</small>
+                    <div class="realtime-label">Or√ßamentos Hoje</div>
+                    <small class="text-muted">Solicita√ß√µes do dia atual</small>
                 </div>
                 <div class="realtime-metric">
                     <div class="realtime-number" id="realtimeRevenue">R$ @Model.RevenueToday.ToString("N0")</div>
@@ -314,7 +314,7 @@
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // Dados do servidor para os gr·ficos
+        // Dados do servidor para os gr√°ficos
         const monthlyData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyData ?? new List<SolarEnergy.ViewModels.MonthlyReportData>()));
         const clientCount = @Model.ClientCount;
         const companyCount = @Model.CompanyCount;
@@ -327,15 +327,15 @@
         });
 
         function initializeCharts() {
-            // Gr·fico Principal - Usu·rios e Receita
+            // Gr√°fico Principal - Usu√°rios e Receita
             const mainCtx = document.getElementById('mainChart');
             if (mainCtx) {
                 try {
-                    // Se n„o h· dados mensais, criar dados b·sicos para exibiÁ„o
+                    // Se n√£o h√° dados mensais, criar dados b√°sicos para exibi√ß√£o
                     let chartData = monthlyData;
                     
                     if (!chartData || chartData.length === 0) {
-                        // Criar dados dos ˙ltimos 6 meses para exibiÁ„o
+                        // Criar dados dos √∫ltimos 6 meses para exibi√ß√£o
                         chartData = [];
                         for (let i = 5; i >= 0; i--) {
                             const date = new Date();
@@ -359,7 +359,7 @@
                         data: {
                             labels: months,
                             datasets: [{
-                                label: 'Novos Usu·rios',
+                                label: 'Novos Usu√°rios',
                                 data: users,
                                 borderColor: '#3498db',
                                 backgroundColor: 'rgba(52, 152, 219, 0.1)',
@@ -427,7 +427,7 @@
                                     position: 'left',
                                     title: {
                                         display: true,
-                                        text: 'Usu·rios',
+                                        text: 'Usu√°rios',
                                         color: '#3498db'
                                     },
                                     beginAtZero: true,
@@ -453,11 +453,11 @@
                         }
                     });
                 } catch (error) {
-                    console.error('Erro ao criar gr·fico principal:', error);
+                    console.error('Erro ao criar gr√°fico principal:', error);
                 }
             }
 
-            // Gr·fico de DistribuiÁ„o
+            // Gr√°fico de Distribui√ß√£o
             const distributionCtx = document.getElementById('distributionChart');
             if (distributionCtx) {
                 try {
@@ -516,15 +516,15 @@
                             }
                         });
                     } else {
-                        // Exibir mensagem quando n„o h· dados
+                        // Exibir mensagem quando n√£o h√° dados
                         const ctx = distributionCtx.getContext('2d');
                         ctx.fillStyle = '#666';
                         ctx.font = '16px Arial';
                         ctx.textAlign = 'center';
-                        ctx.fillText('Nenhum usu·rio cadastrado ainda', distributionCtx.width / 2, distributionCtx.height / 2);
+                        ctx.fillText('Nenhum usu√°rio cadastrado ainda', distributionCtx.width / 2, distributionCtx.height / 2);
                     }
                 } catch (error) {
-                    console.error('Erro ao criar gr·fico de distribuiÁ„o:', error);
+                    console.error('Erro ao criar gr√°fico de distribui√ß√£o:', error);
                 }
             }
         }

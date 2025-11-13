@@ -25,7 +25,7 @@
             </p>
         </div>
 
-        <!-- Estatísticas das Empresas -->
+        <!-- EstatÃ­sticas das Empresas -->
         <div class="companies-stats">
             <div class="company-stat-card">
                 <div class="company-stat-icon">
@@ -57,14 +57,14 @@
             </div>
         </div>
 
-        <!-- Ações de Verificação -->
+        <!-- AÃ§Ãµes de VerificaÃ§Ã£o -->
         @if (Model.PendingCompanies > 0)
         {
             <div class="companies-actions">
                 <div class="actions-header">
                     <h5 class="actions-title">
                         <i class="fas fa-tasks me-2"></i>
-                        Ações em Massa
+                        AÃ§Ãµes em Massa
                     </h5>
                     <div class="bulk-actions" style="display: none;">
                         <button type="button" class="bulk-action-btn approve" onclick="bulkApproveCompanies()">
@@ -79,7 +79,7 @@
                 </div>
                 <p class="text-muted mb-0">
                     <i class="fas fa-info-circle me-1"></i>
-                    Selecione empresas na lista abaixo para usar as ações em massa
+                    Selecione empresas na lista abaixo para usar as AÃ§Ãµes em massa
                 </p>
             </div>
         }
@@ -91,14 +91,14 @@
                 <div class="filter-header">
                     <div class="filter-title">
                         <i class="fas fa-filter me-2 text-solar-orange"></i>
-                        <span>Filtros Avançados</span>
+                        <span>Filtros AvanÃ§ados</span>
                     </div>
                     <div class="filter-actions">
                         <button type="button" class="btn btn-outline-secondary btn-sm" onclick="clearAllFilters()">
                             <i class="fas fa-times me-1"></i>Limpar Filtros
                         </button>
                         <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#advancedFilters">
-                            <i class="fas fa-cog me-1"></i>Avançado
+                            <i class="fas fa-cog me-1"></i>AvanÃ§ado
                         </button>
                     </div>
                 </div>
@@ -169,11 +169,11 @@
                         </div>
                     </div>
 
-                    <!-- Filtros Avançados (Colapsáveis) -->
+                    <!-- Filtros AvanÃ§ados (ColapsÃ¡veis) -->
                     <div class="collapse @((!string.IsNullOrEmpty(ViewBag.StateFilter?.ToString())) ? "show" : "")" id="advancedFilters">
                         <div class="advanced-filters">
                             <div class="advanced-filter-grid">
-                                <!-- Localização -->
+                                <!-- LocalizaÃ§Ã£o -->
                                 <div class="filter-group-modern">
                                     <label class="filter-label-modern">
                                         <i class="fas fa-map-marker-alt me-2"></i>Estado
@@ -182,29 +182,29 @@
                                         <option value="">Todos os estados</option>
                                         <option value="AC" selected="@(ViewBag.StateFilter?.ToString() == "AC")">Acre</option>
                                         <option value="AL" selected="@(ViewBag.StateFilter?.ToString() == "AL")">Alagoas</option>
-                                        <option value="AP" selected="@(ViewBag.StateFilter?.ToString() == "AP")">Amapá</option>
+                                        <option value="AP" selected="@(ViewBag.StateFilter?.ToString() == "AP")">AmapÃ¡</option>
                                         <option value="AM" selected="@(ViewBag.StateFilter?.ToString() == "AM")">Amazonas</option>
                                         <option value="BA" selected="@(ViewBag.StateFilter?.ToString() == "BA")">Bahia</option>
-                                        <option value="CE" selected="@(ViewBag.StateFilter?.ToString() == "CE")">Ceará</option>
+                                        <option value="CE" selected="@(ViewBag.StateFilter?.ToString() == "CE")">CearÃ¡</option>
                                         <option value="DF" selected="@(ViewBag.StateFilter?.ToString() == "DF")">Distrito Federal</option>
-                                        <option value="ES" selected="@(ViewBag.StateFilter?.ToString() == "ES")">Espírito Santo</option>
-                                        <option value="GO" selected="@(ViewBag.StateFilter?.ToString() == "GO")">Goiás</option>
-                                        <option value="MA" selected="@(ViewBag.StateFilter?.ToString() == "MA")">Maranhão</option>
+                                        <option value="ES" selected="@(ViewBag.StateFilter?.ToString() == "ES")">EspÃ­rito Santo</option>
+                                        <option value="GO" selected="@(ViewBag.StateFilter?.ToString() == "GO")">GoiÃ¡s</option>
+                                        <option value="MA" selected="@(ViewBag.StateFilter?.ToString() == "MA")">MaranhÃ£o</option>
                                         <option value="MT" selected="@(ViewBag.StateFilter?.ToString() == "MT")">Mato Grosso</option>
                                         <option value="MS" selected="@(ViewBag.StateFilter?.ToString() == "MS")">Mato Grosso do Sul</option>
                                         <option value="MG" selected="@(ViewBag.StateFilter?.ToString() == "MG")">Minas Gerais</option>
-                                        <option value="PA" selected="@(ViewBag.StateFilter?.ToString() == "PA")">Pará</option>
-                                        <option value="PB" selected="@(ViewBag.StateFilter?.ToString() == "PB")">Paraíba</option>
-                                        <option value="PR" selected="@(ViewBag.StateFilter?.ToString() == "PR")">Paraná</option>
+                                        <option value="PA" selected="@(ViewBag.StateFilter?.ToString() == "PA")">ParÃ¡</option>
+                                        <option value="PB" selected="@(ViewBag.StateFilter?.ToString() == "PB")">ParaÃ­ba</option>
+                                        <option value="PR" selected="@(ViewBag.StateFilter?.ToString() == "PR")">ParanÃ¡</option>
                                         <option value="PE" selected="@(ViewBag.StateFilter?.ToString() == "PE")">Pernambuco</option>
-                                        <option value="PI" selected="@(ViewBag.StateFilter?.ToString() == "PI")">Piauí</option>
+                                        <option value="PI" selected="@(ViewBag.StateFilter?.ToString() == "PI")">PiauÃ­</option>
                                         <option value="RJ" selected="@(ViewBag.StateFilter?.ToString() == "RJ")">Rio de Janeiro</option>
                                         <option value="RN" selected="@(ViewBag.StateFilter?.ToString() == "RN")">Rio Grande do Norte</option>
                                         <option value="RS" selected="@(ViewBag.StateFilter?.ToString() == "RS")">Rio Grande do Sul</option>
-                                        <option value="RO" selected="@(ViewBag.StateFilter?.ToString() == "RO")">Rondônia</option>
+                                        <option value="RO" selected="@(ViewBag.StateFilter?.ToString() == "RO")">RondÃ´nia</option>
                                         <option value="RR" selected="@(ViewBag.StateFilter?.ToString() == "RR")">Roraima</option>
                                         <option value="SC" selected="@(ViewBag.StateFilter?.ToString() == "SC")">Santa Catarina</option>
-                                        <option value="SP" selected="@(ViewBag.StateFilter?.ToString() == "SP")">São Paulo</option>
+                                        <option value="SP" selected="@(ViewBag.StateFilter?.ToString() == "SP")">SÃ£o Paulo</option>
                                         <option value="SE" selected="@(ViewBag.StateFilter?.ToString() == "SE")">Sergipe</option>
                                         <option value="TO" selected="@(ViewBag.StateFilter?.ToString() == "TO")">Tocantins</option>
                                     </select>
@@ -216,22 +216,22 @@
                                         <i class="fas fa-calendar me-2"></i>Data de Cadastro
                                     </label>
                                     <select name="dateRange" class="filter-select-modern">
-                                        <option value="">Qualquer período</option>
+                                        <option value="">Qualquer perÃ­odo</option>
                                         <option value="today" selected="@(ViewBag.DateRange?.ToString() == "today")">Hoje</option>
-                                        <option value="week" selected="@(ViewBag.DateRange?.ToString() == "week")">Última semana</option>
-                                        <option value="month" selected="@(ViewBag.DateRange?.ToString() == "month")">Último mês</option>
-                                        <option value="quarter" selected="@(ViewBag.DateRange?.ToString() == "quarter")">Último trimestre</option>
-                                        <option value="year" selected="@(ViewBag.DateRange?.ToString() == "year")">Último ano</option>
+                                        <option value="week" selected="@(ViewBag.DateRange?.ToString() == "week")">Ãšltima semana</option>
+                                        <option value="month" selected="@(ViewBag.DateRange?.ToString() == "month")">Ãšltimo mÃªs</option>
+                                        <option value="quarter" selected="@(ViewBag.DateRange?.ToString() == "quarter")">Ãšltimo trimestre</option>
+                                        <option value="year" selected="@(ViewBag.DateRange?.ToString() == "year")">Ãšltimo ano</option>
                                     </select>
                                 </div>
 
-                                <!-- Avaliação -->
+                                <!-- AvaliaÃ§Ã£o -->
                                 <div class="filter-group-modern">
                                     <label class="filter-label-modern">
-                                        <i class="fas fa-star me-2"></i>Avaliação Mínima
+                                        <i class="fas fa-star me-2"></i>AvaliaÃ§Ã£o MÃ­nima
                                     </label>
                                     <select name="rating" class="filter-select-modern">
-                                        <option value="">Qualquer avaliação</option>
+                                        <option value="">Qualquer avaliaÃ§Ã£o</option>
                                         <option value="5" selected="@(ViewBag.RatingFilter?.ToString() == "5")">????? (5 estrelas)</option>
                                         <option value="4" selected="@(ViewBag.RatingFilter?.ToString() == "4")">???? (4+ estrelas)</option>
                                         <option value="3" selected="@(ViewBag.RatingFilter?.ToString() == "3")">??? (3+ estrelas)</option>
@@ -240,7 +240,7 @@
                                     </select>
                                 </div>
 
-                                <!-- Ordenação -->
+                                <!-- OrdenaÃ§Ã£o -->
                                 <div class="filter-group-modern">
                                     <label class="filter-label-modern">
                                         <i class="fas fa-sort me-2"></i>Ordenar por
@@ -250,12 +250,12 @@
                                         <option value="oldest" selected="@(ViewBag.SortBy?.ToString() == "oldest")">Mais antigas</option>
                                         <option value="name" selected="@(ViewBag.SortBy?.ToString() == "name")">Nome A-Z</option>
                                         <option value="rating" selected="@(ViewBag.SortBy?.ToString() == "rating")">Melhor avaliadas</option>
-                                        <option value="location" selected="@(ViewBag.SortBy?.ToString() == "location")">Localização</option>
+                                        <option value="location" selected="@(ViewBag.SortBy?.ToString() == "location")">LocalizaÃ§Ã£o</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <!-- Botões de Ação dos Filtros Avançados -->
+                            <!-- BotÃµes de AÃ§Ã£o dos Filtros AvanÃ§ados -->
                             <div class="advanced-filter-actions">
                                 <button type="submit" class="btn btn-solar-orange">
                                     <i class="fas fa-filter me-2"></i>Aplicar Filtros
@@ -325,10 +325,10 @@
                     Lista de Empresas
                 </h5>
                 <div class="companies-view-toggle">
-                    <button class="view-toggle-btn active" data-view="grid" title="Visualização em Grade">
+                    <button class="view-toggle-btn active" data-view="grid" title="VisualizaÃ§Ã£o em Grade">
                         <i class="fas fa-th"></i>
                     </button>
-                    <button class="view-toggle-btn" data-view="list" title="Visualização em Lista">
+                    <button class="view-toggle-btn" data-view="list" title="VisualizaÃ§Ã£o em Lista">
                         <i class="fas fa-list"></i>
                     </button>
                 </div>
@@ -370,11 +370,11 @@
                                     </div>
                                     <div class="company-info-item">
                                         <i class="fas fa-phone"></i>
-                                        <span>@(company.Phone ?? "Não informado")</span>
+                                        <span>@(company.Phone ?? "NÃ£o informado")</span>
                                     </div>
                                     <div class="company-info-item">
                                         <i class="fas fa-id-card"></i>
-                                        <span>@(company.CNPJ ?? "CNPJ não informado")</span>
+                                        <span>@(company.CNPJ ?? "CNPJ nÃ£o informado")</span>
                                     </div>
                                     @if (company.AverageRating.HasValue)
                                     {
@@ -385,7 +385,7 @@
                                                     <i class="fas fa-star @(i <= company.AverageRating ? "" : "text-muted")"></i>
                                                 }
                                             </div>
-                                            <span class="rating-text">@company.AverageRating.Value.ToString("N1") (@company.ReviewCount avaliações)</span>
+                                            <span class="rating-text">@company.AverageRating.Value.ToString("N1") (@company.ReviewCount avaliaÃ§Ãµes)</span>
                                         </div>
                                     }
                                 </div>
@@ -425,11 +425,11 @@
                                     <input type="checkbox" id="select-all" class="form-check-input">
                                 </th>
                                 <th>Empresa</th>
-                                <th>Localização</th>
+                                <th>LocalizaÃ§Ã£o</th>
                                 <th>Status</th>
-                                <th>Verificação</th>
-                                <th>Avaliação</th>
-                                <th>Ações</th>
+                                <th>VerificaÃ§Ã£o</th>
+                                <th>AvaliaÃ§Ã£o</th>
+                                <th>AÃ§Ãµes</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -504,7 +504,7 @@
                                         }
                                         else
                                         {
-                                            <small class="text-muted">Sem avaliações</small>
+                                            <small class="text-muted">Sem avaliaÃ§Ãµes</small>
                                         }
                                     </td>
                                     <td>
@@ -540,7 +540,7 @@
                         <i class="fas fa-building"></i>
                     </div>
                     <h4>Nenhuma empresa encontrada</h4>
-                    <p class="text-muted">Não há empresas que correspondam aos critérios de busca.</p>
+                    <p class="text-muted">NÃ£o hÃ¡ empresas que correspondam aos critÃ©rios de busca.</p>
                 </div>
             }
         </div>
@@ -559,7 +559,7 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body" id="companyDetailsContent">
-                <!-- Conteúdo será carregado via AJAX -->
+                <!-- ConteÃºdo serÃ¡ carregado via AJAX -->
             </div>
         </div>
     </div>
@@ -704,7 +704,7 @@
         // Approve company
         function approveCompany(companyId) {
             AdminJS.showConfirmationModal(
-                'Tem certeza que deseja aprovar esta empresa? Ela poderá receber leads após a aprovação.',
+                'Tem certeza que deseja aprovar esta empresa? Ela poderÃ¡ receber leads apÃ³s a aprovaÃ§Ã£o.',
                 () => updateCompanyStatus(companyId, 'approve')
             );
         }
@@ -712,7 +712,7 @@
         // Reject company
         function rejectCompany(companyId) {
             AdminJS.showConfirmationModal(
-                'Tem certeza que deseja rejeitar esta empresa? Ela não poderá usar a plataforma.',
+                'Tem certeza que deseja rejeitar esta empresa? Ela nÃ£o poderÃ¡ usar a plataforma.',
                 () => updateCompanyStatus(companyId, 'reject')
             );
         }
@@ -787,7 +787,7 @@
                 }
             } catch (error) {
                 console.error('Error in bulk operation:', error);
-                AdminJS.showNotification('error', 'Erro na operação em massa');
+                AdminJS.showNotification('error', 'Erro na operaÃ§Ã£o em massa');
             }
         }
 

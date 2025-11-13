@@ -1,6 +1,6 @@
 @model SolarEnergy.ViewModels.UserSettingsViewModel
 @{
-    ViewData["Title"] = "Configurações";
+    ViewData["Title"] = "ConfiguraÃ§Ãµes";
 }
 
 @section Styles {
@@ -14,9 +14,9 @@
             <div class="header-content">
                 <h1 class="page-title">
                     <i class="fas fa-cog"></i>
-                    Configurações
+                    ConfiguraÃ§Ãµes
                 </h1>
-                <p class="page-subtitle">Gerencie segurança e preferências de notificação</p>
+                <p class="page-subtitle">Gerencie seguranÃ§a e preferÃªncias de notificaÃ§Ã£o</p>
             </div>
         </div>
 
@@ -25,11 +25,11 @@
             <nav class="nav nav-pills" id="settings-tab" role="tablist">
                 <a class="nav-link active" id="security-tab" data-bs-toggle="pill" href="#security" role="tab" aria-controls="security" aria-selected="true">
                     <i class="fas fa-shield-alt"></i>
-                    Segurança
+                    SeguranÃ§a
                 </a>
                 <a class="nav-link" id="notifications-tab" data-bs-toggle="pill" href="#notifications" role="tab" aria-controls="notifications" aria-selected="false">
                     <i class="fas fa-bell"></i>
-                    Notificações
+                    NotificaÃ§Ãµes
                 </a>
                 @if (Model.UserType == SolarEnergy.Models.UserType.Company)
                 {
@@ -84,12 +84,12 @@
 
                             <!-- Security Tips -->
                             <div class="security-tips">
-                                <h4>Dicas de Segurança</h4>
+                                <h4>Dicas de SeguranÃ§a</h4>
                                 <ul>
                                     <li><i class="fas fa-check"></i> Use pelo menos 8 caracteres</li>
-                                    <li><i class="fas fa-check"></i> Combine letras maiúsculas e minúsculas</li>
-                                    <li><i class="fas fa-check"></i> Inclua números e símbolos</li>
-                                    <li><i class="fas fa-check"></i> Evite informações pessoais óbvias</li>
+                                    <li><i class="fas fa-check"></i> Combine letras maiÃºsculas e minÃºsculas</li>
+                                    <li><i class="fas fa-check"></i> Inclua nÃºmeros e sÃ­mbolos</li>
+                                    <li><i class="fas fa-check"></i> Evite informaÃ§Ãµes pessoais Ã³bvias</li>
                                 </ul>
                             </div>
                         </div>
@@ -102,9 +102,9 @@
                         <div class="card-header">
                             <h3 class="card-title">
                                 <i class="fas fa-bell-slash"></i>
-                                Preferências de Notificação
+                                PreferÃªncias de NotificaÃ§Ã£o
                             </h3>
-                            <p class="card-description">Controle como e quando você recebe notificações</p>
+                            <p class="card-description">Controle como e quando vocÃª recebe notificaÃ§Ãµes</p>
                         </div>
                         
                         <div class="card-content">
@@ -117,12 +117,12 @@
                                 <input type="hidden" asp-for="Location" />
                                 
                                 <div class="notification-section">
-                                    <h4>Notificações Gerais</h4>
+                                    <h4>NotificaÃ§Ãµes Gerais</h4>
                                     
                                     <div class="notification-item">
                                         <div class="notification-info">
-                                            <h5>Notificações por Email</h5>
-                                            <p>Receba atualizações importantes por email</p>
+                                            <h5>NotificaÃ§Ãµes por Email</h5>
+                                            <p>Receba atualizaÃ§Ãµes importantes por email</p>
                                         </div>
                                         <div class="notification-toggle">
                                             <label class="switch">
@@ -134,7 +134,7 @@
 
                                     <div class="notification-item">
                                         <div class="notification-info">
-                                            <h5>Notificações por SMS</h5>
+                                            <h5>NotificaÃ§Ãµes por SMS</h5>
                                             <p>Receba alertas urgentes via SMS</p>
                                         </div>
                                         <div class="notification-toggle">
@@ -147,8 +147,8 @@
 
                                     <div class="notification-item">
                                         <div class="notification-info">
-                                            <h5>Alertas de Segurança</h5>
-                                            <p>Notificações sobre atividades da conta (recomendado)</p>
+                                            <h5>Alertas de SeguranÃ§a</h5>
+                                            <p>NotificaÃ§Ãµes sobre atividades da conta (recomendado)</p>
                                         </div>
                                         <div class="notification-toggle">
                                             <label class="switch">
@@ -160,12 +160,12 @@
                                 </div>
 
                                 <div class="notification-section">
-                                    <h4>Notificações de Negócios</h4>
+                                    <h4>NotificaÃ§Ãµes de NegÃ³cios</h4>
                                     
                                     <div class="notification-item">
                                         <div class="notification-info">
-                                            <h5>Propostas e Orçamentos</h5>
-                                            <p>Seja notificado sobre novas propostas e atualizações</p>
+                                            <h5>Propostas e OrÃ§amentos</h5>
+                                            <p>Seja notificado sobre novas propostas e atualizaÃ§Ãµes</p>
                                         </div>
                                         <div class="notification-toggle">
                                             <label class="switch">
@@ -178,7 +178,7 @@
                                     <div class="notification-item">
                                         <div class="notification-info">
                                             <h5>Mensagens</h5>
-                                            <p>Receba notificações de novas mensagens</p>
+                                            <p>Receba notificaÃ§Ãµes de novas mensagens</p>
                                         </div>
                                         <div class="notification-toggle">
                                             <label class="switch">
@@ -205,7 +205,7 @@
                                 <div class="form-actions">
                                     <button type="submit" class="btn btn-primary">
                                         <i class="fas fa-save"></i>
-                                        Salvar Preferências
+                                        Salvar PreferÃªncias
                                     </button>
                                 </div>
                             </form>
@@ -221,7 +221,7 @@
                             <div class="card-header">
                                 <h3 class="card-title">
                                     <i class="fas fa-building"></i>
-                                    Informações da Empresa
+                                    InformaÃ§Ãµes da Empresa
                                 </h3>
                                 <p class="card-description">Mantenha os dados da sua empresa atualizados</p>
                             </div>
@@ -272,8 +272,8 @@
                                     <div class="form-group">
                                         <label asp-for="ServiceType" class="form-label"></label>
                                         <select asp-for="ServiceType" class="form-control">
-                                            <option value="">Selecione o tipo de serviço</option>
-                                            <option value="@((int)SolarEnergy.Models.SolarServiceType.PanelSales)">Venda de Painéis Solares</option>
+                                            <option value="">Selecione o tipo de serviÃ§o</option>
+                                            <option value="@((int)SolarEnergy.Models.SolarServiceType.PanelSales)">Venda de PainÃ©is Solares</option>
                                             <option value="@((int)SolarEnergy.Models.SolarServiceType.EnergyRental)">Aluguel de Energia Solar</option>
                                             <option value="@((int)SolarEnergy.Models.SolarServiceType.Both)">Venda e Aluguel</option>
                                         </select>
@@ -282,15 +282,15 @@
 
                                     <div class="form-group">
                                         <label asp-for="CompanyDescription" class="form-label"></label>
-                                        <textarea asp-for="CompanyDescription" class="form-control" rows="4" placeholder="Descreva os serviços e diferenciais da sua empresa..."></textarea>
+                                        <textarea asp-for="CompanyDescription" class="form-control" rows="4" placeholder="Descreva os serviÃ§os e diferenciais da sua empresa..."></textarea>
                                         <span asp-validation-for="CompanyDescription" class="text-danger"></span>
-                                        <small class="form-text">Esta descrição aparecerá no seu perfil público</small>
+                                        <small class="form-text">Esta descriÃ§Ã£o aparecerÃ¡ no seu perfil pÃºblico</small>
                                     </div>
 
                                     <div class="form-actions">
                                         <button type="submit" class="btn btn-primary">
                                             <i class="fas fa-save"></i>
-                                            Salvar Informações da Empresa
+                                            Salvar InformaÃ§Ãµes da Empresa
                                         </button>
                                     </div>
                                 </form>

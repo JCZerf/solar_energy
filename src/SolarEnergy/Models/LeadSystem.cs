@@ -13,7 +13,7 @@ namespace SolarEnergy.Models
         public string CompanyId { get; set; } = string.Empty;
 
         [Required]
-        [Display(Name = "Leads Disponíveis")]
+        [Display(Name = "Leads DisponÃ­veis")]
         public int AvailableLeads { get; set; } = 0;
 
         [Required]
@@ -25,10 +25,10 @@ namespace SolarEnergy.Models
         public int TotalPurchasedLeads { get; set; } = 0;
 
         [Required]
-        [Display(Name = "Data de Criação")]
+        [Display(Name = "Data de CriaÃ§Ã£o")]
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-        [Display(Name = "Última Atualização")]
+        [Display(Name = "Ãšltima AtualizaÃ§Ã£o")]
         public DateTime? UpdatedAt { get; set; }
 
         // Navigation properties
@@ -54,7 +54,7 @@ namespace SolarEnergy.Models
 
         [Required]
         [Column(TypeName = "decimal(18,2)")]
-        [Display(Name = "Preço Unitário")]
+        [Display(Name = "PreÃ§o UnitÃ¡rio")]
         public decimal UnitPrice { get; set; }
 
         [Required]
@@ -77,11 +77,11 @@ namespace SolarEnergy.Models
         public string PaymentStatus { get; set; } = "Completed"; // Para desenvolvimento
 
         [StringLength(100)]
-        [Display(Name = "ID da Transação")]
+        [Display(Name = "ID da TransaÃ§Ã£o")]
         public string? TransactionId { get; set; }
 
         [StringLength(500)]
-        [Display(Name = "Observações")]
+        [Display(Name = "ObservaÃ§Ãµes")]
         public string? Notes { get; set; }
 
         // Navigation properties
@@ -106,7 +106,7 @@ namespace SolarEnergy.Models
         public DateTime ConsumedAt { get; set; } = DateTime.Now;
 
         [StringLength(200)]
-        [Display(Name = "Observações")]
+        [Display(Name = "ObservaÃ§Ãµes")]
         public string? Notes { get; set; }
 
         // Navigation properties

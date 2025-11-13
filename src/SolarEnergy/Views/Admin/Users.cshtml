@@ -1,10 +1,10 @@
 @model SolarEnergy.ViewModels.AdminUsersViewModel
 @{
-    ViewData["Title"] = "Gerenciar Usu·rios";
+    ViewData["Title"] = "Gerenciar Usu√°rios";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["BreadcrumbItems"] = new List<dynamic>
     {
-        new { Title = "Usu·rios", Url = "", IsActive = true }
+    new { Title = "Usu√°rios", Url = "", IsActive = true }
     };
 }
 
@@ -18,10 +18,10 @@
         <div class="admin-users-header">
             <div class="users-title">
                 <i class="fas fa-users me-3 text-admin-info"></i>
-                Gerenciar Usu·rios
+                Gerenciar Usu√°rios
             </div>
             <p class="users-subtitle">
-                Administre todos os usu·rios da plataforma Solar Energy
+                Administre todos os usu√°rios da plataforma Solar Energy
             </p>
         </div>
 
@@ -35,7 +35,7 @@
                                class="filter-input" placeholder="Digite para buscar...">
                     </div>
                     <div class="filter-group">
-                        <label class="filter-label">Tipo de Usu·rio</label>
+                        <label class="filter-label">Tipo de Usu√°rio</label>
                         <select name="userType" class="filter-select">
                             <option value="">Todos os tipos</option>
                             <option value="Client" selected="@(ViewBag.UserTypeFilter == "Client")">Clientes</option>
@@ -62,7 +62,7 @@
             </form>
         </div>
 
-        <!-- EstatÌsticas dos Usu·rios -->
+    <!-- Estat√≠sticas dos Usu√°rios -->
         <div class="users-stats">
             <div class="user-stat-card">
                 <div class="user-stat-icon clients">
@@ -94,16 +94,16 @@
             </div>
         </div>
 
-        <!-- Tabela de Usu·rios -->
+    <!-- Tabela de Usu√°rios -->
         <div class="admin-users-table-container">
             <div class="users-table-header">
                 <h5 class="table-title">
                     <i class="fas fa-list me-2"></i>
-                    Lista de Usu·rios
+                    Lista de Usu√°rios
                 </h5>
                 <a href="@Url.Action("CreateUser", "Admin")" class="add-user-btn">
                     <i class="fas fa-plus me-1"></i>
-                    Novo Usu·rio
+                    Novo Usu√°rio
                 </a>
             </div>
 
@@ -115,12 +115,12 @@
                             <th>
                                 <input type="checkbox" id="select-all" class="form-check-input">
                             </th>
-                            <th>Usu·rio</th>
+                            <th>Usu√°rio</th>
                             <th>Tipo</th>
                             <th>Status</th>
                             <th>Cadastro</th>
-                            <th>⁄ltimo Acesso</th>
-                            <th>AÁıes</th>
+                            <th>√öltimo Acesso</th>
+                            <th>A√ß√µes</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -164,10 +164,10 @@
                                 <td data-label="Cadastro">
                                     @user.CreatedAt.ToString("dd/MM/yyyy")
                                 </td>
-                                <td data-label="⁄ltimo Acesso">
+                                <td data-label="√öltimo Acesso">
                                     @(user.CreatedAt.AddDays(Random.Shared.Next(1, 30)).ToString("dd/MM/yyyy HH:mm"))
                                 </td>
-                                <td data-label="AÁıes">
+                                <td data-label="A√ß√µes">
                                     <div class="user-actions">
                                         <a href="@Url.Action("UserDetails", "Admin", new { id = user.Id })" 
                                            class="action-btn view" title="Ver Detalhes">
@@ -180,7 +180,7 @@
                                         @if (user.UserType != SolarEnergy.Models.UserType.Administrator)
                                         {
                                             <button type="button" class="action-btn delete" 
-                                                    data-confirm="Tem certeza que deseja excluir este usu·rio? Esta aÁ„o n„o pode ser desfeita."
+                                                    data-confirm="Tem certeza que deseja excluir este usu√°rio? Esta a√ß√£o n√£o pode ser desfeita."
                                                     onclick="deleteUser('@user.Id')" title="Excluir">
                                                 <i class="fas fa-trash"></i>
                                             </button>
@@ -192,14 +192,14 @@
                     </tbody>
                 </table>
 
-                <!-- PaginaÁ„o -->
+                <!-- Pagina√ß√£o -->
                 @if (ViewBag.TotalPages != null && (int)ViewBag.TotalPages > 1)
                 {
                     <div class="users-pagination">
                         <div class="pagination-info">
                             Mostrando @((ViewBag.CurrentPage - 1) * ViewBag.PageSize + 1) a 
                             @(Math.Min(ViewBag.CurrentPage * ViewBag.PageSize, ViewBag.TotalUsers)) 
-                            de @ViewBag.TotalUsers usu·rios
+                            de @ViewBag.TotalUsers usu√°rios
                         </div>
                         
                         <nav class="pagination-controls">
@@ -239,17 +239,17 @@
                     <div class="empty-icon">
                         <i class="fas fa-users"></i>
                     </div>
-                    <h4 class="empty-title">Nenhum usu·rio encontrado</h4>
-                    <p class="empty-message">N„o h· usu·rios que correspondam aos critÈrios de busca.</p>
+                    <h4 class="empty-title">Nenhum usu√°rio encontrado</h4>
+                    <p class="empty-message">N√£o h√° usu√°rios que correspondam aos crit√©rios de busca.</p>
                     <a href="@Url.Action("CreateUser", "Admin")" class="btn btn-admin-primary">
                         <i class="fas fa-plus me-1"></i>
-                        Criar Primeiro Usu·rio
+                        Criar Primeiro Usu√°rio
                     </a>
                 </div>
             }
         </div>
 
-        <!-- AÁıes em Massa (aparece quando itens s„o selecionados) -->
+    <!-- A√ß√µes em Massa (aparece quando itens s√£o selecionados) -->
         <div class="bulk-actions" style="display: none;">
             <button type="button" class="bulk-action-btn approve" data-original-text="Ativar Selecionados">
                 <i class="fas fa-check me-1"></i>
@@ -266,8 +266,8 @@
 @section Scripts {
     <script>
         function deleteUser(userId) {
-            if (confirm('Tem certeza que deseja excluir este usu·rio? Esta aÁ„o n„o pode ser desfeita.')) {
-                // Criar form din‚mico para DELETE
+            if (confirm('Tem certeza que deseja excluir este usu√°rio? Esta a√ß√£o n√£o pode ser desfeita.')) {
+                // Criar form din√°mico para DELETE
                 const form = document.createElement('form');
                 form.method = 'POST';
                 form.action = '@Url.Action("DeleteUser", "Admin")';
@@ -289,14 +289,14 @@
             }
         }
 
-        // AÁıes em massa
+    // A√ß√µes em massa
         document.addEventListener('DOMContentLoaded', function() {
             // Bulk activate users
             document.querySelector('.bulk-action-btn.approve')?.addEventListener('click', function() {
                 const selectedUsers = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => cb.value);
                 if (selectedUsers.length === 0) return;
                 
-                if (confirm(`Deseja ativar ${selectedUsers.length} usu·rio(s) selecionado(s)?`)) {
+                if (confirm(`Deseja ativar ${selectedUsers.length} usu√°rio(s) selecionado(s)?`)) {
                     bulkUpdateUsers(selectedUsers, 'activate');
                 }
             });
@@ -306,7 +306,7 @@
                 const selectedUsers = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => cb.value);
                 if (selectedUsers.length === 0) return;
                 
-                if (confirm(`Deseja desativar ${selectedUsers.length} usu·rio(s) selecionado(s)?`)) {
+                if (confirm(`Deseja desativar ${selectedUsers.length} usu√°rio(s) selecionado(s)?`)) {
                     bulkUpdateUsers(selectedUsers, 'deactivate');
                 }
             });

@@ -17,7 +17,7 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item active" aria-current="page">
-                    <i class="fas fa-chart-line"></i> Central de Inteligência
+                    <i class="fas fa-chart-line"></i> Central de InteligÃªncia
                 </li>
             </ol>
         </nav>
@@ -32,7 +32,7 @@
                 <div class="header-info">
                     <h1>
                         <i class="fas fa-chart-line text-solar-primary"></i>
-                        Central de Inteligência
+                        Central de InteligÃªncia
                     </h1>
                     <p>Analise seus investimentos, performance e otimize seus resultados</p>
                 </div>
@@ -57,7 +57,7 @@
                 <div class="summary-metrics">
                     <div class="metric-card available">
                         <div class="metric-value success">@Model.Balance.AvailableLeads</div>
-                        <div class="metric-label">Leads Disponíveis</div>
+                        <div class="metric-label">Leads DisponÃ­veis</div>
                     </div>
                     <div class="metric-card consumed">
                         <div class="metric-value warning">@Model.Balance.ConsumedLeads</div>
@@ -69,17 +69,17 @@
                     </div>
                     <div class="metric-card cost">
                         <div class="metric-value info">@(Model.AverageLeadCost.ToString("C", new System.Globalization.CultureInfo("pt-BR")))</div>
-                        <div class="metric-label">Custo Médio por Lead</div>
+                        <div class="metric-label">Custo MÃ©dio por Lead</div>
                     </div>
                 </div>
                 
                 <div class="summary-insights">
                     <div class="insight-item">
-                        <span class="insight-label">Leads Comprados Este Mês:</span>
+                        <span class="insight-label">Leads Comprados Este MÃªs:</span>
                         <span class="insight-badge success">@Model.LeadsThisMonth leads</span>
                     </div>
                     <div class="insight-item">
-                        <span class="insight-label">Leads Consumidos Este Mês:</span>
+                        <span class="insight-label">Leads Consumidos Este MÃªs:</span>
                         <span class="insight-badge warning">@Model.ConsumedThisMonth leads</span>
                     </div>
                 </div>
@@ -93,7 +93,7 @@
                 <div class="history-section">
                     <div class="history-header">
                         <i class="fas fa-shopping-cart fa-2x text-solar-primary"></i>
-                        <h5 class="history-title">Histórico de Compras</h5>
+                        <h5 class="history-title">HistÃ³rico de Compras</h5>
                     </div>
                     <div class="history-body">
                         @if (Model.PurchaseHistory.Any())
@@ -131,7 +131,7 @@
                                                     }
                                                     else
                                                     {
-                                                        <span style="color: var(--solar-muted);">—</span>
+                                                        <span style="color: var(--solar-muted);">â€”</span>
                                                     }
                                                 </td>
                                             </tr>
@@ -166,7 +166,7 @@
                 <div class="history-section">
                     <div class="history-header">
                         <i class="fas fa-chart-bar fa-2x text-solar-warning"></i>
-                        <h5 class="history-title">Histórico de Consumo</h5>
+                        <h5 class="history-title">HistÃ³rico de Consumo</h5>
                     </div>
                     <div class="history-body">
                         @if (Model.ConsumptionHistory.Any())
@@ -218,7 +218,7 @@
                                 <i class="fas fa-chart-bar empty-icon"></i>
                                 <h6 class="empty-title">Nenhum lead consumido</h6>
                                 <a asp-controller="Home" asp-action="Leads" class="empty-action">
-                                    <i class="fas fa-unlock"></i>Começar a Usar Leads
+                                    <i class="fas fa-unlock"></i>ComeÃ§ar a Usar Leads
                                 </a>
                             </div>
                         }
@@ -231,7 +231,7 @@
         <div class="performance-section">
             <div class="performance-header">
                 <i class="fas fa-analytics fa-2x"></i>
-                <h3 class="summary-title">Análise de Performance</h3>
+                <h3 class="summary-title">AnÃ¡lise de Performance</h3>
             </div>
             <div class="performance-body">
                 <div class="performance-metrics">
@@ -243,7 +243,7 @@
                             }
                             @utilizationRate%
                         </div>
-                        <div class="metric-description">Taxa de Utilização</div>
+                        <div class="metric-description">Taxa de UtilizaÃ§Ã£o</div>
                         <div class="metric-detail">Leads usados vs comprados</div>
                     </div>
                     <div class="performance-metric">
@@ -255,7 +255,7 @@
                             @stockRate%
                         </div>
                         <div class="metric-description">Leads em Estoque</div>
-                        <div class="metric-detail">Leads disponíveis para uso</div>
+                        <div class="metric-detail">Leads disponÃ­veis para uso</div>
                     </div>
                     <div class="performance-metric">
                         <div class="metric-percentage success">
@@ -265,8 +265,8 @@
                             }
                             @monthlyEfficiency%
                         </div>
-                        <div class="metric-description">Eficiência Mensal</div>
-                        <div class="metric-detail">Uso vs compra este mês</div>
+                        <div class="metric-description">EficiÃªncia Mensal</div>
+                        <div class="metric-detail">Uso vs compra este mÃªs</div>
                     </div>
                 </div>
 
@@ -274,7 +274,7 @@
                     <div class="recommendations-column">
                         <h6>
                             <i class="fas fa-lightbulb"></i>
-                            Recomendações
+                            RecomendaÃ§Ãµes
                         </h6>
                         <div class="recommendation-list">
                             @if (Model.Balance.AvailableLeads == 0)
@@ -284,8 +284,8 @@
                                         <i class="fas fa-exclamation-triangle"></i>
                                     </div>
                                     <div class="recommendation-content">
-                                        <strong>Sem leads disponíveis</strong>
-                                        <small>Compre mais leads para continuar desbloqueando clientes e expandir seu negócio.</small>
+                                        <strong>Sem leads disponÃ­veis</strong>
+                                        <small>Compre mais leads para continuar desbloqueando clientes e expandir seu negÃ³cio.</small>
                                     </div>
                                 </div>
                             }
@@ -297,7 +297,7 @@
                                     </div>
                                     <div class="recommendation-content">
                                         <strong>Estoque baixo</strong>
-                                        <small>Considere comprar mais leads para não ficar sem créditos no momento crucial.</small>
+                                        <small>Considere comprar mais leads para nÃ£o ficar sem crÃ©ditos no momento crucial.</small>
                                     </div>
                                 </div>
                             }
@@ -309,8 +309,8 @@
                                         <i class="fas fa-lightbulb"></i>
                                     </div>
                                     <div class="recommendation-content">
-                                        <strong>Leads não utilizados</strong>
-                                        <small>Você tem leads disponíveis. Comece a desbloquear clientes para gerar mais negócios!</small>
+                                        <strong>Leads nÃ£o utilizados</strong>
+                                        <small>VocÃª tem leads disponÃ­veis. Comece a desbloquear clientes para gerar mais negÃ³cios!</small>
                                     </div>
                                 </div>
                             }
@@ -323,7 +323,7 @@
                                     </div>
                                     <div class="recommendation-content">
                                         <strong>Economize com pacotes</strong>
-                                        <small>Pacotes maiores oferecem descontos de até 15%. Otimize seu investimento!</small>
+                                        <small>Pacotes maiores oferecem descontos de atÃ© 15%. Otimize seu investimento!</small>
                                     </div>
                                 </div>
                             }
@@ -332,7 +332,7 @@
                     <div class="recommendations-column">
                         <h6>
                             <i class="fas fa-rocket"></i>
-                            Próximos Passos
+                            PrÃ³ximos Passos
                         </h6>
                         <div class="next-steps">
                             @if (Model.Balance.AvailableLeads == 0)
@@ -341,7 +341,7 @@
                                     <i class="fas fa-shopping-cart"></i>
                                     <div>
                                         <strong>Comprar Leads</strong><br>
-                                        <small>Adquira créditos para continuar crescendo</small>
+                                        <small>Adquira crÃ©ditos para continuar crescendo</small>
                                     </div>
                                 </a>
                             }
@@ -350,8 +350,8 @@
                                 <a asp-controller="Home" asp-action="Leads" class="step-button">
                                     <i class="fas fa-unlock"></i>
                                     <div>
-                                        <strong>Usar Leads Disponíveis</strong><br>
-                                        <small>Desbloqueie clientes e feche mais negócios</small>
+                                        <strong>Usar Leads DisponÃ­veis</strong><br>
+                                        <small>Desbloqueie clientes e feche mais negÃ³cios</small>
                                     </div>
                                 </a>
                             }
@@ -359,7 +359,7 @@
                             <a asp-action="Purchase" class="step-button secondary">
                                 <i class="fas fa-plus"></i>
                                 <div>
-                                    <strong>Expandir Portfólio</strong><br>
+                                    <strong>Expandir PortfÃ³lio</strong><br>
                                     <small>Compre mais leads e acelere o crescimento</small>
                                 </div>
                             </a>

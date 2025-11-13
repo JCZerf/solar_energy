@@ -21,21 +21,21 @@
                 Dashboard Administrativo
             </div>
             <p class="admin-dashboard-subtitle">
-                Visão geral completa da plataforma Solar Energy
+                VisÃ£o geral completa da plataforma Solar Energy
             </p>
         </div>
 
-        <!-- Estatísticas Principais -->
+        <!-- EstatÃ­sticas Principais -->
         <div class="admin-stats-grid">
             <div class="admin-stat-card-modern">
                 <div class="stat-icon">
                     <i class="fas fa-users"></i>
                 </div>
                 <div class="stat-number">@Model.TotalUsers.ToString("N0")</div>
-                <div class="stat-label">Total de Usuários</div>
+                <div class="stat-label">Total de UsuÃ¡rios</div>
                 <div class="stat-change positive">
                     <i class="fas fa-arrow-up me-1"></i>
-                    +@Model.NewUsersLast30Days nos últimos 30 dias
+                    +@Model.NewUsersLast30Days nos Ãºltimos 30 dias
                 </div>
             </div>
 
@@ -47,7 +47,7 @@
                 <div class="stat-label">Receita Total</div>
                 <div class="stat-change positive">
                     <i class="fas fa-arrow-up me-1"></i>
-                    +12% este mês
+                    +12% este mÃªs
                 </div>
             </div>
 
@@ -56,7 +56,7 @@
                     <i class="fas fa-clipboard-list"></i>
                 </div>
                 <div class="stat-number">@Model.PendingQuotes.ToString("N0")</div>
-                <div class="stat-label">Orçamentos Ativos</div>
+                <div class="stat-label">OrÃ§amentos Ativos</div>
                 <div class="stat-change neutral">
                     <i class="fas fa-minus me-1"></i>
                     @Model.TotalQuotes total
@@ -73,7 +73,7 @@
                 {
                     <div class="stat-change negative">
                         <i class="fas fa-exclamation-triangle me-1"></i>
-                        Requer atenção
+                        Requer atenÃ§Ã£o
                     </div>
                 }
                 else
@@ -86,13 +86,13 @@
             </div>
         </div>
 
-        <!-- Gráficos -->
+        <!-- GrÃ¡ficos -->
         <div class="admin-charts-section">
-            <!-- Distribuição de Usuários -->
+            <!-- DistribuiÃ§Ã£o de UsuÃ¡rios -->
             <div class="admin-chart-card">
                 <div class="chart-title">
                     <i class="fas fa-chart-pie me-2"></i>
-                    Distribuição de Usuários
+                    DistribuiÃ§Ã£o de UsuÃ¡rios
                 </div>
                 <div class="chart-container small">
                     <canvas id="userDistributionChart"></canvas>
@@ -118,9 +118,9 @@
                 <div class="chart-header">
                     <div class="chart-title">
                         <i class="fas fa-chart-line me-2"></i>
-                        Crescimento nos Últimos 6 Meses
+                        Crescimento nos Ãºltimos 6 Meses
                     </div>
-                    <div class="chart-period">Últimos 6 meses</div>
+                    <div class="chart-period">Ãšltimos 6 meses</div>
                 </div>
                 <div class="chart-container">
                     <canvas id="monthlyGrowthChart"></canvas>
@@ -128,7 +128,7 @@
             </div>
         </div>
 
-        <!-- Seção de Atividades -->
+        <!-- SeÃ§Ã£o de Atividades -->
         <div class="admin-activity-section">
             <!-- Resumo de Atividades -->
             <div class="activity-card">
@@ -140,12 +140,12 @@
                     <div class="col-md-6">
                         <div class="border-left-primary p-3 rounded">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <div class="stat-label">Orçamentos</div>
+                                <div class="stat-label">OrÃ§amentos</div>
                                 <i class="fas fa-file-alt text-admin-info fs-4"></i>
                             </div>
                             <div class="stat-number">@Model.TotalQuotes</div>
                             <small class="text-muted">
-                                @Model.PendingQuotes pendentes / @Model.CompletedQuotes concluídos
+                                @Model.PendingQuotes pendentes / @Model.CompletedQuotes concluÃ­dos
                             </small>
                         </div>
                     </div>
@@ -161,7 +161,7 @@
                     <div class="col-md-6">
                         <div class="border-left-info p-3 rounded">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <div class="stat-label">Avaliações</div>
+                                <div class="stat-label">AvaliaÃ§Ãµes</div>
                                 <i class="fas fa-star text-admin-warning fs-4"></i>
                             </div>
                             <div class="stat-number">@Model.TotalReviews</div>
@@ -226,11 +226,11 @@
             </div>
         </div>
 
-        <!-- Ações Rápidas -->
+        <!-- AÃ§Ãµes RÃ¡pidas -->
         <div class="admin-quick-actions">
             <h5 class="mb-0">
                 <i class="fas fa-bolt me-2"></i>
-                Ações Administrativas Rápidas
+                AÃ§Ãµes Administrativas RÃ¡pidas
             </h5>
             
             <div class="quick-actions-grid">
@@ -238,7 +238,7 @@
                     <div class="quick-action-icon">
                         <i class="fas fa-users"></i>
                     </div>
-                    <div class="quick-action-label">Gerenciar Usuários</div>
+                    <div class="quick-action-label">Gerenciar UsuÃ¡rios</div>
                 </a>
                 
                 <a href="@Url.Action("Companies", "Admin")" class="quick-action-btn">
@@ -252,14 +252,14 @@
                     <div class="quick-action-icon">
                         <i class="fas fa-star"></i>
                     </div>
-                    <div class="quick-action-label">Moderar Avaliações</div>
+                    <div class="quick-action-label">Moderar AvaliaÃ§Ãµes</div>
                 </a>
                 
                 <a href="@Url.Action("Settings", "Admin")" class="quick-action-btn">
                     <div class="quick-action-icon">
                         <i class="fas fa-cog"></i>
                     </div>
-                    <div class="quick-action-label">Configurações</div>
+                    <div class="quick-action-label">ConfiguraÃ§Ãµes</div>
                 </a>
             </div>
         </div>
@@ -270,19 +270,19 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Gráfico de distribuição de usuários
+            // GrÃ¡fico de distribuiÃ§Ã£o de usuÃ¡rios
             const userDistCtx = document.getElementById('userDistributionChart');
             if (userDistCtx) {
-                // Verificar se há dados válidos
+                // Verificar se hÃ¡ dados vÃ¡lidos
                 const clientsData = @Model.TotalClients;
                 const companiesData = @Model.TotalCompanies;
                 const adminsData = @Model.TotalAdmins;
                 
-                // Se não houver dados, usar valores de exemplo
+                // Se nÃ£o houver dados, usar valores de exemplo
                 const hasData = (clientsData + companiesData + adminsData) > 0;
                 const chartData = hasData ? 
                     [clientsData, companiesData, adminsData] : 
-                    [1, 1, 1]; // Dados de exemplo para mostrar o gráfico
+                    [1, 1, 1]; // Dados de exemplo para mostrar o grÃ¡fico
                 
                 const chartLabels = hasData ? 
                     ['Clientes', 'Empresas', 'Administradores'] : 
@@ -324,7 +324,7 @@
                                 callbacks: {
                                     label: function(context) {
                                         if (!hasData) {
-                                            return 'Nenhum dado disponível';
+                                            return 'Nenhum dado disponÃ­vel';
                                         }
                                         let label = context.label || '';
                                         let value = context.parsed;
@@ -345,7 +345,7 @@
                 });
             }
 
-            // Gráfico de crescimento mensal
+            // GrÃ¡fico de crescimento mensal
             const monthlyCtx = document.getElementById('monthlyGrowthChart');
             if (monthlyCtx) {
                 @if (Model.MonthlyStats != null && Model.MonthlyStats.Any())
@@ -356,7 +356,7 @@
                         data: {
                             labels: [@Html.Raw(string.Join(",", Model.MonthlyStats.Select(m => $"'{m.Month}'").ToArray()))],
                             datasets: [{
-                                label: 'Novos Usuários',
+                                label: 'Novos UsuÃ¡rios',
                                 data: [@string.Join(",", Model.MonthlyStats.Select(m => m.NewUsers))],
                                 borderColor: '#3498db',
                                 backgroundColor: 'rgba(52, 152, 219, 0.1)',
@@ -367,7 +367,7 @@
                                 pointHoverBackgroundColor: '#2980b9',
                                 pointHoverBorderColor: '#ffffff'
                             }, {
-                                label: 'Orçamentos',
+                                label: 'OrÃ§amentos',
                                 data: [@string.Join(",", Model.MonthlyStats.Select(m => m.NewQuotes))],
                                 borderColor: '#27ae60',
                                 backgroundColor: 'rgba(39, 174, 96, 0.1)',
@@ -434,14 +434,14 @@
                         data: {
                             labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
                             datasets: [{
-                                label: 'Novos Usuários',
+                                label: 'Novos UsuÃ¡rios',
                                 data: [0, 0, 0, 0, 0, 0],
                                 borderColor: '#3498db',
                                 backgroundColor: 'rgba(52, 152, 219, 0.1)',
                                 tension: 0.4,
                                 fill: true
                             }, {
-                                label: 'Orçamentos',
+                                label: 'OrÃ§amentos',
                                 data: [0, 0, 0, 0, 0, 0],
                                 borderColor: '#27ae60',
                                 backgroundColor: 'rgba(39, 174, 96, 0.1)',

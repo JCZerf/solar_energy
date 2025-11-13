@@ -150,7 +150,7 @@
                             <div class="leads-grid">
                                 @foreach (var quote in Model.Quotes)
                                 {
-                                    <div class="lead-card @(quote.HasAccess ? "unlocked" : "locked")" data-status="@quote.Status.ToLower().Replace(" ", "-")"">
+                                    <div class="lead-card @(quote.HasAccess ? "unlocked" : "locked")" data-status="@quote.Status.ToLower().Replace(" ", "-")">
                                         <div class="lead-card-header">
                                             <div class="lead-info">
                                                 <h6 class="lead-client-name">

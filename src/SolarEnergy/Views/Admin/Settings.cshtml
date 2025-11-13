@@ -1,10 +1,10 @@
 @model SolarEnergy.ViewModels.AdminSettingsViewModel
 @{
-    ViewData["Title"] = "Configurações do Sistema";
+    ViewData["Title"] = "ConfiguraÃ§Ãµes do Sistema";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["BreadcrumbItems"] = new List<dynamic>
     {
-        new { Title = "Configurações", Url = "", IsActive = true }
+    new { Title = "ConfiguraÃ§Ãµes", Url = "", IsActive = true }
     };
 }
 
@@ -18,20 +18,20 @@
         <div class="admin-settings-header">
             <div class="settings-title">
                 <i class="fas fa-cog me-3 text-admin-secondary"></i>
-                Configurações do Sistema
+                ConfiguraÃ§Ãµes do Sistema
             </div>
             <p class="settings-subtitle">
-                Configure parâmetros gerais da plataforma Solar Energy
+                Configure parÃ¢metros gerais da plataforma Solar Energy
             </p>
         </div>
 
         <form asp-action="UpdateSettings" method="post" class="admin-form">
             <div class="row">
-                <!-- Configurações Gerais -->
+                <!-- ConfiguraÃ§Ãµes Gerais -->
                 <div class="col-lg-6">
                     <div class="settings-section">
                         <div class="section-header">
-                            <h5><i class="fas fa-sliders-h me-2"></i>Configurações Gerais</h5>
+                            <h5><i class="fas fa-sliders-h me-2"></i>ConfiguraÃ§Ãµes Gerais</h5>
                         </div>
                         
                         <div class="admin-form-group">
@@ -53,18 +53,18 @@
                         </div>
 
                         <div class="admin-form-group">
-                            <label class="admin-form-label">Comissão da Plataforma (%)</label>
+                            <label class="admin-form-label">ComissÃ£o da Plataforma (%)</label>
                             <input type="number" asp-for="PlatformCommission" class="admin-form-control" 
                                    min="0" max="100" step="0.1" placeholder="0.0">
                         </div>
                     </div>
                 </div>
 
-                <!-- Configurações de Email -->
+                <!-- ConfiguraÃ§Ãµes de Email -->
                 <div class="col-lg-6">
                     <div class="settings-section">
                         <div class="section-header">
-                            <h5><i class="fas fa-envelope me-2"></i>Configurações de Email</h5>
+                            <h5><i class="fas fa-envelope me-2"></i>ConfiguraÃ§Ãµes de Email</h5>
                         </div>
                         
                         <div class="admin-form-group">
@@ -96,21 +96,21 @@
                     </div>
                 </div>
 
-                <!-- Configurações de Segurança -->
+                <!-- ConfiguraÃ§Ãµes de SeguranÃ§a -->
                 <div class="col-lg-6">
                     <div class="settings-section">
                         <div class="section-header">
-                            <h5><i class="fas fa-shield-alt me-2"></i>Configurações de Segurança</h5>
+                            <h5><i class="fas fa-shield-alt me-2"></i>ConfiguraÃ§Ãµes de SeguranÃ§a</h5>
                         </div>
                         
                         <div class="admin-form-group">
-                            <label class="admin-form-label">Tempo de Sessão (minutos)</label>
+                            <label class="admin-form-label">Tempo de SessÃ£o (minutos)</label>
                             <input type="number" asp-for="SessionTimeout" class="admin-form-control" 
                                    min="15" max="480" placeholder="60">
                         </div>
 
                         <div class="admin-form-group">
-                            <label class="admin-form-label">Máx. Tentativas de Login</label>
+                            <label class="admin-form-label">MÃ¡x. Tentativas de Login</label>
                             <input type="number" asp-for="MaxLoginAttempts" class="admin-form-control" 
                                    min="3" max="10" placeholder="5">
                         </div>
@@ -119,7 +119,7 @@
                             <div class="form-check">
                                 <input type="checkbox" asp-for="RequireTwoFactor" class="form-check-input" id="require2FA">
                                 <label class="form-check-label" for="require2FA">
-                                    Exigir Autenticação de Dois Fatores
+                                    Exigir AutenticaÃ§Ã£o de Dois Fatores
                                 </label>
                             </div>
                         </div>
@@ -135,15 +135,15 @@
                     </div>
                 </div>
 
-                <!-- Configurações de Leads -->
+                <!-- ConfiguraÃ§Ãµes de Leads -->
                 <div class="col-lg-6">
                     <div class="settings-section">
                         <div class="section-header">
-                            <h5><i class="fas fa-coins me-2"></i>Configurações de Leads</h5>
+                            <h5><i class="fas fa-coins me-2"></i>ConfiguraÃ§Ãµes de Leads</h5>
                         </div>
                         
                         <div class="admin-form-group">
-                            <label class="admin-form-label">Preço por Lead (R$)</label>
+                            <label class="admin-form-label">PreÃ§o por Lead (R$)</label>
                             <input type="number" asp-for="LeadPrice" class="admin-form-control" 
                                    min="1" step="0.01" placeholder="50.00">
                         </div>
@@ -164,18 +164,18 @@
                             <div class="form-check">
                                 <input type="checkbox" asp-for="AutoAssignLeads" class="form-check-input" id="autoAssign">
                                 <label class="form-check-label" for="autoAssign">
-                                    Atribuição Automática de Leads
+                                    AtribuiÃ§Ã£o AutomÃ¡tica de Leads
                                 </label>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Configurações de Notificações -->
+                <!-- ConfiguraÃ§Ãµes de NotificaÃ§Ãµes -->
                 <div class="col-lg-12">
                     <div class="settings-section">
                         <div class="section-header">
-                            <h5><i class="fas fa-bell me-2"></i>Configurações de Notificações</h5>
+                            <h5><i class="fas fa-bell me-2"></i>ConfiguraÃ§Ãµes de NotificaÃ§Ãµes</h5>
                         </div>
                         
                         <div class="row">
@@ -184,7 +184,7 @@
                                     <div class="form-check">
                                         <input type="checkbox" asp-for="NotifyNewUser" class="form-check-input" id="notifyNewUser">
                                         <label class="form-check-label" for="notifyNewUser">
-                                            Notificar Novo Usuário
+                                            Notificar Novo UsuÃ¡rio
                                         </label>
                                     </div>
                                 </div>
@@ -204,7 +204,7 @@
                                     <div class="form-check">
                                         <input type="checkbox" asp-for="NotifyNewQuote" class="form-check-input" id="notifyNewQuote">
                                         <label class="form-check-label" for="notifyNewQuote">
-                                            Notificar Novo Orçamento
+                                            Notificar Novo OrÃ§amento
                                         </label>
                                     </div>
                                 </div>
@@ -261,11 +261,11 @@
             <div class="settings-actions">
                 <button type="submit" class="btn btn-admin-primary">
                     <i class="fas fa-save me-1"></i>
-                    Salvar Configurações
+                    Salvar ConfiguraÃ§Ãµes
                 </button>
                 <button type="button" class="btn btn-secondary" onclick="resetToDefaults()">
                     <i class="fas fa-undo me-1"></i>
-                    Restaurar Padrões
+                    Restaurar PadrÃµes
                 </button>
                 <a href="@Url.Action("Dashboard", "Admin")" class="btn btn-outline-secondary">
                     <i class="fas fa-times me-1"></i>
@@ -279,7 +279,7 @@
 @section Scripts {
     <script>
         function resetToDefaults() {
-            if (confirm('Tem certeza que deseja restaurar todas as configurações para os valores padrão?')) {
+            if (confirm('Tem certeza que deseja restaurar todas as configuraÃ§Ãµes para os valores padrÃ£o?')) {
                 // Reset form to default values
                 document.querySelector('input[name="PlatformName"]').value = 'Solar Energy';
                 document.querySelector('input[name="ContactEmail"]').value = 'contato@solarenergy.com';
@@ -319,7 +319,7 @@
             
             if (!isValid) {
                 e.preventDefault();
-                AdminJS.showNotification('error', 'Por favor, preencha todos os campos obrigatórios');
+                AdminJS.showNotification('error', 'Por favor, preencha todos os campos obrigatÃ³rios');
             }
         });
 

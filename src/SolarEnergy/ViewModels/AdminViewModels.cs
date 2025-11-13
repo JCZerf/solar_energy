@@ -23,7 +23,7 @@ namespace SolarEnergy.ViewModels
         public List<AdminActivityViewModel> RecentActivities { get; set; } = new();
     }
 
-    // Estatísticas mensais
+    // EstatÃ­sticas mensais
     public class AdminMonthlyStatViewModel
     {
         public string Month { get; set; } = string.Empty;
@@ -42,7 +42,7 @@ namespace SolarEnergy.ViewModels
         public string UserId { get; set; } = string.Empty;
     }
 
-    // Gerenciamento de usuários
+    // Gerenciamento de usuÃ¡rios
     public class AdminUsersPageViewModel
     {
         public List<AdminUserListViewModel> Users { get; set; } = new();
@@ -68,7 +68,7 @@ namespace SolarEnergy.ViewModels
         public string? Location { get; set; }
     }
 
-    // Detalhes do usuário
+    // Detalhes do usuÃ¡rio
     public class AdminUserDetailsViewModel
     {
         public string Id { get; set; } = string.Empty;
@@ -135,7 +135,7 @@ namespace SolarEnergy.ViewModels
         public double AverageRating { get; set; }
     }
 
-    // Moderação de avaliações
+    // ModeraÃ§Ã£o de avaliaÃ§Ãµes
     public class AdminReviewsPageViewModel
     {
         public List<AdminReviewListViewModel> Reviews { get; set; } = new();
@@ -159,7 +159,7 @@ namespace SolarEnergy.ViewModels
         public string ReviewerId { get; set; } = string.Empty;
     }
 
-    // Relatórios melhorados
+    // RelatÃ³rios melhorados
     public class AdminReportsViewModel
     {
         public decimal TotalRevenue { get; set; }
@@ -185,7 +185,7 @@ namespace SolarEnergy.ViewModels
         public decimal Revenue { get; set; }
     }
 
-    // Melhorando dados das top empresas com informações reais
+    // Melhorando dados das top empresas com informaÃ§Ãµes reais
     public class TopCompanyData
     {
         public string CompanyName { get; set; } = string.Empty;
@@ -240,7 +240,7 @@ namespace SolarEnergy.ViewModels
         public DateTime? LastActivityDate { get; set; }
     }
 
-    // Configurações do sistema
+    // ConfiguraÃ§Ãµes do sistema
     public class AdminSettingsViewModel
     {
         public string? PlatformName { get; set; }

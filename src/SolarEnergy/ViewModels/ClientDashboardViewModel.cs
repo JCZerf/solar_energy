@@ -55,11 +55,11 @@ namespace SolarEnergy.ViewModels
             if (timeSpan.TotalMinutes < 1)
                 return "Agora";
             if (timeSpan.TotalMinutes < 60)
-                return $"Há {(int)timeSpan.TotalMinutes} min";
+                return $"HÃ¡ {(int)timeSpan.TotalMinutes} min";
             if (timeSpan.TotalHours < 24)
-                return $"Há {(int)timeSpan.TotalHours}h";
+                return $"HÃ¡ {(int)timeSpan.TotalHours}h";
             if (timeSpan.TotalDays < 7)
-                return $"Há {(int)timeSpan.TotalDays} dias";
+                return $"HÃ¡ {(int)timeSpan.TotalDays} dias";
             
             return Date.ToString("dd/MM/yyyy");
         }
@@ -67,16 +67,16 @@ namespace SolarEnergy.ViewModels
 
     public enum ActivityType
     {
-        [Display(Name = "Orçamento solicitado")]
+        [Display(Name = "OrÃ§amento solicitado")]
         QuoteRequested,
         
-        [Display(Name = "Orçamento recebido")]
+        [Display(Name = "OrÃ§amento recebido")]
         QuoteReceived,
         
         [Display(Name = "Proposta recebida")]
         ProposalReceived,
         
-        [Display(Name = "Avaliação enviada")]
+        [Display(Name = "AvaliaÃ§Ã£o enviada")]
         ReviewSubmitted,
         
         [Display(Name = "Mensagem enviada")]

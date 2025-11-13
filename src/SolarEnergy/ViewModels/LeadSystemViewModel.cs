@@ -21,7 +21,7 @@ namespace SolarEnergy.ViewModels
         [Display(Name = "Quantidade")]
         public int Quantity => (int)PackageType;
 
-        [Display(Name = "PreÁo Unit·rio")]
+        [Display(Name = "Pre√ßo Unit√°rio")]
         public decimal UnitPrice { get; set; } = 14.99m;
 
         [Display(Name = "Desconto")]

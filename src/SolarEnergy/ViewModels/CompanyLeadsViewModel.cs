@@ -70,7 +70,7 @@ namespace SolarEnergy.ViewModels
         public string ResponseType { get; set; } = string.Empty; // "Message" ou "Proposal"
         public string? Message { get; set; }
 
-        // Para propostas (venda de painéis)
+        // Para propostas (venda de painÃ©is)
         public decimal? Value { get; set; }
         public string? Description { get; set; }
         public int? InstallationTimeframe { get; set; }

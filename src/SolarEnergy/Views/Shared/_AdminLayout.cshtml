@@ -40,7 +40,7 @@
                             <a class="nav-link admin-nav-link @(currentController == "Admin" && currentAction == "Users" ? "active" : "")" 
                                asp-controller="Admin" asp-action="Users">
                                 <i class="fas fa-users me-2"></i>
-                                Usuários
+                                UsuÃ¡rios
                             </a>
                         </li>
                         <li class="nav-item">
@@ -54,21 +54,21 @@
                             <a class="nav-link admin-nav-link @(currentController == "Admin" && currentAction == "Reports" ? "active" : "")" 
                                asp-controller="Admin" asp-action="Reports">
                                 <i class="fas fa-chart-bar me-2"></i>
-                                Relatórios
+                                RelatÃ³rios
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link admin-nav-link @(currentController == "Admin" && currentAction == "Reviews" ? "active" : "")" 
                                asp-controller="Admin" asp-action="Reviews">
                                 <i class="fas fa-star me-2"></i>
-                                Avaliações
+                                AvaliaÃ§Ãµes
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link admin-nav-link @(currentController == "Admin" && currentAction == "Settings" ? "active" : "")" 
                                asp-controller="Admin" asp-action="Settings">
                                 <i class="fas fa-cog me-2"></i>
-                                Configurações
+                                ConfiguraÃ§Ãµes
                             </a>
                         </li>
                     </ul>
@@ -102,7 +102,7 @@
                                 <li>
                                     <a class="dropdown-item d-flex align-items-center" asp-controller="Admin" asp-action="Settings">
                                         <i class="fas fa-cog me-3"></i>
-                                        <span>Configurações</span>
+                                        <span>ConfiguraÃ§Ãµes</span>
                                     </a>
                                 </li>
                                 <li><hr class="dropdown-divider"></li>
@@ -155,7 +155,7 @@
         </div>
     </nav>
     
-    <!-- Notificações -->
+    <!-- NotificaÃ§Ãµes -->
     @if (TempData["SuccessMessage"] != null)
     {
         <div class="alert alert-success alert-dismissible fade show mx-3 mt-3 admin-alert" role="alert">
@@ -204,7 +204,7 @@
                 <div class="col-md-6 text-md-end">
                     <small class="text-muted">
                         <i class="fas fa-clock me-1"></i>
-                        Último acesso: <span id="lastAccess">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</span>
+                        Ãšltimo acesso: <span id="lastAccess">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</span>
                     </small>
                 </div>
             </div>

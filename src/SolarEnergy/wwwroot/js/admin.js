@@ -112,7 +112,7 @@ function showConfirmationModal(message, onConfirm) {
                     <div class="modal-header bg-admin-accent text-white">
                         <h5 class="modal-title">
                             <i class="fas fa-exclamation-triangle me-2"></i>
-                            ConfirmaÁ„o
+                            Confirma√ß√£o
                         </h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -284,20 +284,20 @@ function validateField(field) {
     // Required validation
     if (field.hasAttribute('required') && !value) {
         isValid = false;
-        errorMessage = 'Este campo È obrigatÛrio';
+        errorMessage = 'Este campo √© obrigat√≥rio';
     }
     
     // Email validation
     if (field.type === 'email' && value && !isValidEmail(value)) {
         isValid = false;
-        errorMessage = 'Email inv·lido';
+        errorMessage = 'Email inv√°lido';
     }
     
     // Custom validation
     const pattern = field.getAttribute('pattern');
     if (pattern && value && !new RegExp(pattern).test(value)) {
         isValid = false;
-        errorMessage = field.getAttribute('data-error-message') || 'Formato inv·lido';
+        errorMessage = field.getAttribute('data-error-message') || 'Formato inv√°lido';
     }
     
     // Update field appearance

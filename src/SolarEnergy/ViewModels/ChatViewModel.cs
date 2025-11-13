@@ -36,8 +36,8 @@ namespace SolarEnergy.ViewModels
         [Required]
         public int QuoteId { get; set; }
 
-        [Required(ErrorMessage = "A mensagem È obrigatÛria")]
-        [StringLength(2000, ErrorMessage = "A mensagem deve ter no m·ximo 2000 caracteres")]
+        [Required(ErrorMessage = "A mensagem √© obrigat√≥ria")]
+        [StringLength(2000, ErrorMessage = "A mensagem deve ter no m√°ximo 2000 caracteres")]
         [Display(Name = "Mensagem")]
         public string Message { get; set; } = string.Empty;
     }

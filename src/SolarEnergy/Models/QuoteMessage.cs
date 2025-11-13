@@ -17,7 +17,7 @@ namespace SolarEnergy.Models
 
         [Required]
         [Display(Name = "Mensagem")]
-        [StringLength(2000, ErrorMessage = "A mensagem deve ter no máximo 2000 caracteres")]
+        [StringLength(2000, ErrorMessage = "A mensagem deve ter no mÃ¡ximo 2000 caracteres")]
         public string Message { get; set; } = string.Empty;
 
         [Required]
@@ -38,11 +38,11 @@ namespace SolarEnergy.Models
         [ForeignKey("SenderId")]
         public virtual ApplicationUser Sender { get; set; } = null!;
 
-        // Propriedade computada (não mapeada para o banco)
+        // Propriedade computada (nÃ£o mapeada para o banco)
         [NotMapped]
         public bool IsRead => ReadDate.HasValue;
 
-        // Métodos
+        // MÃ©todos
         public void MarkAsRead()
         {
             if (ReadDate == null)
