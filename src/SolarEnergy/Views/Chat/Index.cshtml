@@ -378,7 +378,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Feedback visual ao enviar
     if (messageForm) {
-        messageForm.addEventListener('submit', function() {
+    messageForm.addEventListener('submit', function() {
+        setTimeout(function() {
             if (sendButton) {
                 sendButton.disabled = true;
                 sendButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
@@ -386,7 +387,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (messageTextarea) {
                 messageTextarea.disabled = true;
             }
-        });
+        }, 100); // 100ms para garantir que o submit já foi processado
+    });
     }
 });
-</script></script>
