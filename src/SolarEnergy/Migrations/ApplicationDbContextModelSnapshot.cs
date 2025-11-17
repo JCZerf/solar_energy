@@ -361,9 +361,6 @@ namespace SolarEnergy.Migrations
                     b.Property<decimal>("MinSystemSizeKwp")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<decimal>("PricePerKwp")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<decimal>("RentalAnnualIncreasePercent")
                         .HasColumnType("decimal(5,2)");
 
@@ -377,6 +374,9 @@ namespace SolarEnergy.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("RentalSetupPerKwp")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("SystemPricePerKwp")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -742,7 +742,7 @@ namespace SolarEnergy.Migrations
             modelBuilder.Entity("SolarEnergy.Models.CompanyParameters", b =>
                 {
                     b.HasOne("SolarEnergy.Models.ApplicationUser", "Company")
-                        .WithOne()
+                        .WithOne("Parameters")
                         .HasForeignKey("SolarEnergy.Models.CompanyParameters", "CompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -854,6 +854,11 @@ namespace SolarEnergy.Migrations
                     b.Navigation("Quote");
 
                     b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("SolarEnergy.Models.ApplicationUser", b =>
+                {
+                    b.Navigation("Parameters");
                 });
 
             modelBuilder.Entity("SolarEnergy.Models.CompanyLeadBalance", b =>
