@@ -82,21 +82,21 @@ https://github.com/user-attachments/assets/13680b5e-c58c-404c-8cce-f43cb7c75d6a
 | **Requisito Associado** | RF-001 - A aplicação deve permitir que o usuário pesquise empresas de energia solar por localização. |
 | **Registro de Evidência** |  |
 
-https://github.com/user-attachments/assets/de507d7e-9531-4f9a-8647-08b214b01af8
+https://github.com/user-attachments/assets/f0e6b7af-40d3-4e94-91d6-c0abfdff2d6d
 
 | **Caso de Teste** | **CT10 – Exibir perfil detalhado das empresas** |
 |:---:|:---:|
 | **Requisito Associado** | RF-002 - A aplicação deve exibir o perfil detalhado das empresas. |
 | **Registro de Evidência** |  |
 
-https://github.com/user-attachments/assets/e42aa440-f667-4d75-b495-1c23a7f63408
+https://github.com/user-attachments/assets/4ddca93a-36b9-41f0-a2ce-94c8ffbef20a
 
 | **Caso de Teste** | **CT11 – Comparar orçamentos de diferentes empresas** |
 |:---:|:---:|
 | **Requisito Associado** | RF-004 - A aplicação deve permitir a comparação de orçamentos recebidos de diferentes empresas. |
 | **Registro de Evidência** |  |
 
-https://github.com/user-attachments/assets/b05d9d87-69a5-4f20-82b7-5cac8615f125
+https://github.com/user-attachments/assets/f6eea7a1-6bad-4896-9df5-2a8417541508
 
 | **Caso de Teste** | **CT12 – Gerar relatório mensal de leads** |
 |:---:|:---:|
