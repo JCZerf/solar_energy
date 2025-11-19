@@ -98,6 +98,12 @@ https://github.com/user-attachments/assets/e42aa440-f667-4d75-b495-1c23a7f63408
 
 https://github.com/user-attachments/assets/b05d9d87-69a5-4f20-82b7-5cac8615f125
 
+| **Caso de Teste** | **CT12 – Gerar relatório mensal de leads** |
+|:---:|:---:|
+| **Requisito Associado** | RF-014 - A aplicação deve permitir a geração de relatório mensal da empresa, exibindo a quantidade de leads recebidos, leads convertidos e taxa de conversão. |
+| **Registro de Evidência** |  |
+
+https://github.com/user-attachments/assets/17a40dd4-bb40-4e96-95bf-8ed16c645213
 
 
 
