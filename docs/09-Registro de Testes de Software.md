@@ -91,6 +91,15 @@ https://github.com/user-attachments/assets/de507d7e-9531-4f9a-8647-08b214b01af8
 
 https://github.com/user-attachments/assets/e42aa440-f667-4d75-b495-1c23a7f63408
 
+| **Caso de Teste** | **CT10 – Exibir perfil detalhado das empresas** |
+|:---:|:---:|
+| **Requisito Associado** | RF-002 - A aplicação deve exibir o perfil detalhado das empresas. |
+| **Registro de Evidência** |  |
+
+https://github.com/user-attachments/assets/b05d9d87-69a5-4f20-82b7-5cac8615f125
+
+
+
 
 
 
