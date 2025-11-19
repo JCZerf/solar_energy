@@ -12,3 +12,4 @@
 | CT-006 | RNF-013 | Mensagens de validação/erro no Login | 1) Digitar e-mail válido e senha incorreta 2) Clicar 'Entrar' | Não autentica; mensagem genérica; permanece na tela de login; tentativa registrada |
 | CT-007 | RNF-004 | Política de senha — rejeitar senha fraca | 1) Em Criar Conta informar senha fora da política | Bloqueia envio; exibe critérios; nenhum usuário/empresa criado |
 | CT-008 | RNF-016 | Login com credenciais válidas | 1) Acessar Login 2) Informar e-mail e senha válidos | Autentica; redireciona ao dashboard; sessão/cookie criado |
+| CT-009 | RF-001 | Pesquisar empresas por localização | 1) Acessar página inicial 2) Localizar campo de pesquisa 3) Inserir cidade ou UF 4) Clicar em "Pesquisar" | Retorna lista de empresas filtradas por cidade/UF; empresas pertencem à localização informada |
