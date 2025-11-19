@@ -77,6 +77,12 @@ https://github.com/user-attachments/assets/e1ecb8c8-8970-41d3-8a46-cbdc51318cef
 
 https://github.com/user-attachments/assets/13680b5e-c58c-404c-8cce-f43cb7c75d6a
 
+| **Caso de Teste** | **CT09 – Pesquisar empresas por localização** |
+|:---:|:---:|
+| **Requisito Associado** | RF-001 - A aplicação deve permitir que o usuário pesquise empresas de energia solar por localização. |
+
+https://github.com/user-attachments/assets/1b275294-932f-4681-9d8a-06fc6dd3b6cc
+
 
 
  
