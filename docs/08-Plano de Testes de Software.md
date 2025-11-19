@@ -13,3 +13,4 @@
 | CT-007 | RNF-004 | Política de senha — rejeitar senha fraca | 1) Em Criar Conta informar senha fora da política | Bloqueia envio; exibe critérios; nenhum usuário/empresa criado |
 | CT-008 | RNF-016 | Login com credenciais válidas | 1) Acessar Login 2) Informar e-mail e senha válidos | Autentica; redireciona ao dashboard; sessão/cookie criado |
 | CT-009 | RF-001 | Pesquisar empresas por localização | 1) Acessar página inicial 2) Localizar campo de pesquisa 3) Inserir cidade ou UF 4) Clicar em "Pesquisar" | Retorna lista de empresas filtradas por cidade/UF; empresas pertencem à localização informada |
+| CT-010 | RF-002 | Exibir perfil detalhado das empresas | 1) Pesquisar empresas por localização 2) Clicar em uma empresa da lista 3) Acessar perfil completo | Exibe informações detalhadas da empresa; dados de contato; serviços; avaliações disponíveis |
