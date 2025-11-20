@@ -104,6 +104,14 @@ Os cenários abaixo foram definidos com base nas principais jornadas do sistema 
 | Usuário 4   | 45                 | 7                        | Sim                      | 0                   | "Excelente responsividade." |
 | Usuário 5   | 90                 | 11                       | Sim                      | 1                   | "Funciona bem, quase cliquei errado algumas vezes, mas no geral é bem adaptado." |
 
+**Cenário 11**: Comparar orçamentos
+| **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|--------------------|--------------------------|--------------------------|---------------------|-------------------------|
+| Usuário 1   | 180                | 8                        | Sim                      | 2                   | "Fiquei confuso com tantas informações, não sabia qual era a melhor opção." |
+| Usuário 2   | 30                 | 6                        | Sim                      | 0                   | "Comparação muito clara, fácil de identificar." |
+| Usuário 3   | 260                | 21                       | Não                      | 8                   | "Muita informação junta, não entendi a diferença entre as propostas." |
+| Usuário 4   | 25                 | 5                        | Sim                      | 0                   | "Interface de comparação excelente." |
+| Usuário 5   | 50                 | 8                        | Sim                      | 1                   | "Boa para comparar, mas fiquei em dúvida em alguns critérios." |
 
 ## Relatório dos testes de usabilidade
 
@@ -121,6 +129,7 @@ Os cenários abaixo foram definidos com base nas principais jornadas do sistema 
 | 8       | 80%             | 128               | 2,0            | 20%              |
 | 9       | 80%             | 75                | 0,8            | 20%              |
 | 10      | 80%             | 147               | 2,6            | 20%              |
+| 11      | 80%             | 118               | 1,6            | 20%              |
 
 ### Principais dificuldades identificadas
 - Usuários com menor letramento digital tiveram dificuldade para diferenciar cadastro de consumidor e empresa.
