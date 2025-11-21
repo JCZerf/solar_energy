@@ -105,7 +105,10 @@ https://github.com/user-attachments/assets/f6eea7a1-6bad-4896-9df5-2a8417541508
 
 https://github.com/user-attachments/assets/17a40dd4-bb40-4e96-95bf-8ed16c645213
 
-
+| **Caso de Teste** | **CT13 – Exibir avaliações e área de atendimento** |
+|:---:|:---:|
+| **Requisito Associado** | RF-003 - A aplicação deve exibir as avaliações e área de atendimento das empresas. |
+| **Registro de Evidência** |  |
 
 
 
