@@ -110,5 +110,7 @@ https://github.com/user-attachments/assets/17a40dd4-bb40-4e96-95bf-8ed16c645213
 | **Requisito Associado** | RF-003 - A aplicação deve exibir as avaliações e área de atendimento das empresas. |
 | **Registro de Evidência** |  |
 
+https://github.com/user-attachments/assets/cf321f39-cbef-4157-901f-d55b3be7a300
+
 
 
