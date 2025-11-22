@@ -48,6 +48,12 @@ builder.Services.ConfigureApplicationCookie(options =>
 // Adicionar os serviços
 builder.Services.AddScoped<SolarEnergy.Services.ILeadService, SolarEnergy.Services.LeadService>();
 builder.Services.AddScoped<SolarEnergy.Services.IReportService, SolarEnergy.Services.ReportService>();
+builder.Services.AddScoped<SolarEnergy.Services.IUserSimulationService, SolarEnergy.Services.UserSimulationService>();
+builder.Services.AddScoped<SolarEnergy.Services.ICompanySimulationService, SolarEnergy.Services.CompanySimulationService>();
+builder.Services.AddScoped<SolarEnergy.Services.IUserSimulationMapper, SolarEnergy.Services.UserSimulationMapper>();
+builder.Services.AddScoped<SolarEnergy.Services.ICompanySimulationMapper, SolarEnergy.Services.CompanySimulationMapper>();
+builder.Services.AddScoped<SolarEnergy.Services.ISimulationExportService, SolarEnergy.Services.SimulationExportService>();
+builder.Services.AddTransient<SolarEnergy.Services.IRazorViewRenderer, SolarEnergy.Services.RazorViewRenderer>();
 
 // Register export services
 builder.Services.AddScoped<SolarEnergy.Services.ExportService>();
