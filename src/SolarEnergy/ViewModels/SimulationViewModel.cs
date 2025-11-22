@@ -1,105 +1,105 @@
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 namespace SolarEnergy.ViewModels
 {
     public class SimulationViewModel
     {
-        public SimulationScenarioInput InstallationInput { get; set; } = SimulationScenarioInput.CreateDefaultInstallation();
-        public SimulationScenarioInput RentalInput { get; set; } = SimulationScenarioInput.CreateDefaultRental();
-
-        public SimulationScenarioResult? InstallationResult { get; set; }
-        public SimulationScenarioResult? RentalResult { get; set; }
-        public SimulationComparisonResult? Comparison { get; set; }
-        public IReadOnlyList<EconomyProjectionPoint> Projection { get; set; } = new List<EconomyProjectionPoint>();
-        public string ActiveScenario { get; set; } = "installation";
-
-        public bool HasResults => InstallationResult != null && RentalResult != null && Comparison != null;
-    }
-
-    public class SimulationScenarioInput
-    {
-        [Display(Name = "Consumo da Rede (kWh/mês)")]
-        [Range(100, 100000, ErrorMessage = "Informe um consumo entre {1} e {2} kWh por mês.")]
-        public double MonthlyConsumption { get; set; }
-
-        [Display(Name = "Cobertura (%)")]
-        [Range(10, 100, ErrorMessage = "Informe uma cobertura entre {1}% e {2}%.")]
-        public int Coverage { get; set; }
-
-        [Display(Name = "Horizonte (anos)")]
-        [Range(1, 30, ErrorMessage = "Informe um horizonte entre {1} e {2} anos.")]
-        public int HorizonYears { get; set; }
-
-        [Display(Name = "Tarifa média da rede (R$/kWh)")]
-        [Range(0.1, 5.0, ErrorMessage = "Informe uma tarifa entre {1} e {2} R$/kWh.")]
-        public double EnergyTariff { get; set; }
-
-        [Display(Name = "Reajuste anual da tarifa (%)")]
-        [Range(0, 30, ErrorMessage = "Informe um reajuste entre {1}% e {2}%.")]
-        public double AnnualTariffIncrease { get; set; }
-
-        public static SimulationScenarioInput CreateDefaultInstallation() => new()
+        public bool IsCompanyUser { get; set; }
+        public string? SelectedCompanyId { get; set; }
+        public string? SelectedCompanyName { get; set; }
+        public IEnumerable<CompanyOptionViewModel> Companies { get; set; } = new List<CompanyOptionViewModel>();
+        public CompanyParametersInputModel? CompanyParameters { get; set; }
+        public string CompanyParametersJson { get; set; } = "null";
+        public SimulationInputModel UserInput { get; set; } = new SimulationInputModel
         {
-            MonthlyConsumption = 3500,
-            Coverage = 80,
+            MonthlyConsumption = 0,
+            EnergyTariff = 0.92,
+            Coverage = 0,
+            Degradation = 0.7,
             HorizonYears = 10,
-            EnergyTariff = 0.92,
-            AnnualTariffIncrease = 6
+            Inflation = 7.5
         };
 
-        public static SimulationScenarioInput CreateDefaultRental() => new()
-        {
-            MonthlyConsumption = 3100,
-            Coverage = 70,
-            HorizonYears = 8,
-            EnergyTariff = 0.92,
-            AnnualTariffIncrease = 5
-        };
+        public decimal AverageMonthlyConsumptionKwh => (decimal)(UserInput?.MonthlyConsumption ?? 0);
+
+        public decimal TariffPerKwh => (decimal)(UserInput?.EnergyTariff ?? 0);
+
+        public decimal CoveragePercent => (decimal)(UserInput?.Coverage ?? 0);
+
+        public decimal DegradationPercent => (decimal)(UserInput?.Degradation ?? 0);
+
+        public int HorizonYears => UserInput?.HorizonYears ?? 0;
+
+        public decimal TariffInflationPercent => (decimal)(UserInput?.Inflation ?? 0);
     }
 
-    public class SimulationScenarioResult
+    public class CompanyOptionViewModel
     {
-        public string Scenario { get; set; } = string.Empty;
+        public string Id { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+    }
+
+    public class SimulationInputModel
+    {
         public double MonthlyConsumption { get; set; }
+        public double EnergyTariff { get; set; }
         public double Coverage { get; set; }
+        public double Degradation { get; set; }
         public int HorizonYears { get; set; }
-        public double MonthlyGeneration { get; set; }
-        public double SystemSizeKw { get; set; }
-        public double Investment { get; set; }
-        public double MonthlyCost { get; set; }
-        public double AnnualCost { get; set; }
-        public double TotalScenarioCosts { get; set; }
-        public double MonthlyGrossSavings { get; set; }
-        public double MonthlyNetSavings { get; set; }
-        public double AnnualGrossSavings { get; set; }
-        public double AnnualNetSavings { get; set; }
-        public double TotalGrossSavings { get; set; }
-        public double TotalNetSavings { get; set; }
-        public double NetGain { get; set; }
-        public double LastYearMonthlyNetSavings { get; set; }
-        public double EmissionOffsetTons { get; set; }
-        public double PaybackYears { get; set; }
-        public IReadOnlyList<double> AnnualNetSavingsTimeline { get; set; } = new List<double>();
-
-        public bool HasPayback => !double.IsNaN(PaybackYears);
+        public double Inflation { get; set; }
     }
 
-    public class SimulationComparisonResult
+    public class UserSimulationInput
     {
-        public double InstallationNetGain { get; set; }
-        public double RentalNetGain { get; set; }
-        public double Difference { get; set; }
-        public string SuggestedOption { get; set; } = string.Empty;
-        public double? InstallationPaybackYears { get; set; }
+        public double AverageMonthlyConsumptionKwh { get; set; }
+        public double TariffPerKwh { get; set; }
+        public double CoveragePercent { get; set; }
+        public double DegradationPercent { get; set; }
+        public int HorizonYears { get; set; }
+        public double InflationPercent { get; set; }
+        public CompanyParametersInputModel? CompanyParameters { get; set; }
+        public string? SelectedCompanyId { get; set; }
+        public string? SelectedCompanyName { get; set; }
+    }
+
+    public class CompanySimulationInput : UserSimulationInput
+    {
+    }
+
+    public class UserSimulationResult
+    {
+        public UserSimulationInput Input { get; set; } = new();
+        public CompanyParametersInputModel? CompanyParameters { get; set; }
+        public string? SelectedCompanyId { get; set; }
+        public string? SelectedCompanyName { get; set; }
+        public List<double> InstallationSavingsTimeline { get; set; } = new();
+        public List<double> RentalSavingsTimeline { get; set; } = new();
+        public List<string> TimelineLabels { get; set; } = new();
+        public double CostWithoutSolar { get; set; }
         public double InstallationInvestment { get; set; }
-        public double RentalTotalCosts { get; set; }
+        public double RentCost { get; set; }
+        public double InstallationSavings { get; set; }
+        public double RentSavings { get; set; }
+        public double AnnualGeneratedEnergyKwh { get; set; }
+        public double MonthlySavingInstallation { get; set; }
+        public double MonthlySavingRent { get; set; }
+        public double AverageAnnualSaving { get; set; }
+        public double? PaybackYears { get; set; }
+        public double InstallationTimeMonths { get; set; }
+        public double InitialRentAmount { get; set; }
+        public double DiscountAppliedPercent { get; set; }
+        public double FiveYearAccumulatedSaving { get; set; }
+        public double TotalInstallCost { get; set; }
+        public double TotalRentalCost { get; set; }
+        public double CoveragePercent { get; set; }
+        public int AnalyzedHorizonYears { get; set; }
+        public double InitialInvestment { get; set; }
+        public double InstallationTotalSavingHorizon { get; set; }
+        public double RentTotalSavingHorizon { get; set; }
+        public double InvestmentRecoveryYears { get; set; }
     }
 
-    public class EconomyProjectionPoint
+    public class CompanySimulationResult : UserSimulationResult
     {
-        public int Year { get; set; }
-        public double InstallationCumulative { get; set; }
-        public double RentalCumulative { get; set; }
     }
 }
