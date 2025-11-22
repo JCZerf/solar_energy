@@ -91,9 +91,9 @@ https://github.com/user-attachments/assets/f0e6b7af-40d3-4e94-91d6-c0abfdff2d6d
 
 https://github.com/user-attachments/assets/4ddca93a-36b9-41f0-a2ce-94c8ffbef20a
 
-| **Caso de Teste** | **CT11 – Comparar orçamentos de diferentes empresas** |
+| **Caso de Teste** | **CT11 – Comparar orçamentos e visualizar histórico** |
 |:---:|:---:|
-| **Requisito Associado** | RF-004 - A aplicação deve permitir a comparação de orçamentos recebidos de diferentes empresas. |
+| **Requisito Associado** | RF-004 - A aplicação deve permitir a comparação de orçamentos recebidos de diferentes empresas. RF-012 - A aplicação deve permitir que o usuário visualize o histórico de solicitações de orçamento realizadas. |
 | **Registro de Evidência** |  |
 
 https://github.com/user-attachments/assets/f6eea7a1-6bad-4896-9df5-2a8417541508
@@ -107,7 +107,7 @@ https://github.com/user-attachments/assets/17a40dd4-bb40-4e96-95bf-8ed16c645213
 
 | **Caso de Teste** | **CT13 – Exibir avaliações e área de atendimento** |
 |:---:|:---:|
-| **Requisito Associado** | RF-003 - A aplicação deve exibir as avaliações e área de atendimento das empresas. e RF-005 - A aplicação deve permitir que o usuário visualize, avalie e comente sobre as empresas após a contratação. |
+| **Requisito Associado** | RF-003 - A aplicação deve exibir as avaliações e área de atendimento das empresas. RF-005 - A aplicação deve permitir que o usuário visualize, avalie e comente sobre as empresas após a contratação. |
 | **Registro de Evidência** |  |
 
 https://github.com/user-attachments/assets/cf321f39-cbef-4157-901f-d55b3be7a300
