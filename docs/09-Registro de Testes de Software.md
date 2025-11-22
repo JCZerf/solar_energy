@@ -112,5 +112,12 @@ https://github.com/user-attachments/assets/17a40dd4-bb40-4e96-95bf-8ed16c645213
 
 https://github.com/user-attachments/assets/cf321f39-cbef-4157-901f-d55b3be7a300
 
+| **Caso de Teste** | **CT14 – Moderar avaliações de empresas** |
+|:---:|:---:|
+| **Requisito Associado** | RF-009 - A aplicação deve permitir que administradores moderem avaliações e verifiquem documentos das empresas. |
+| **Registro de Evidência** |  |
+
+https://github.com/user-attachments/assets/280f1269-8ef7-4360-a6be-797656a747f1
+
 
 
