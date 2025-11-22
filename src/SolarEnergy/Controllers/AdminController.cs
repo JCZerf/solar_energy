@@ -12,7 +12,7 @@ using SolarEnergy.ViewModels;
 
 namespace SolarEnergy.Controllers
 {
-    [Authorize(Roles = "Administrator")]
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -42,7 +42,7 @@ namespace SolarEnergy.Controllers
                 InactiveUsers = await _context.Users.CountAsync(u => !u.IsActive),
                 TotalQuotes = await _context.Quotes.CountAsync(),
                 PendingQuotes = await _context.Quotes.CountAsync(q => q.Status == "Pendente"),
-                CompletedQuotes = await _context.Quotes.CountAsync(q => q.Status == "Aceito" || q.Status == "Concluído"),
+                CompletedQuotes = await _context.Quotes.CountAsync(q => q.Status == "Aceito" || q.Status == "Concluï¿½do"),
                 TotalProposals = await _context.Proposals.CountAsync(),
                 TotalReviews = await _context.CompanyReviews.CountAsync(),
                 PendingCompanies = await _context.Users.CountAsync(u => u.UserType == UserType.Company && !u.IsActive),
@@ -52,7 +52,7 @@ namespace SolarEnergy.Controllers
                     .SumAsync(p => p.TotalAmount)
             };
 
-            // Estatísticas mensais dos últimos 6 meses
+            // Estatï¿½sticas mensais dos ï¿½ltimos 6 meses
             var monthlyStats = new List<AdminMonthlyStatViewModel>();
 
             for (int i = 5; i >= 0; i--)
@@ -79,7 +79,7 @@ namespace SolarEnergy.Controllers
             // Atividades recentes
             var recentActivities = new List<AdminActivityViewModel>();
 
-            // Novos usuários
+            // Novos usuï¿½rios
             var newUsers = await _context.Users
                 .OrderByDescending(u => u.CreatedAt)
                 .Take(10)
@@ -95,7 +95,7 @@ namespace SolarEnergy.Controllers
 
             recentActivities.AddRange(newUsers);
 
-            // Novos orçamentos
+            // Novos orï¿½amentos
             var newQuotes = await _context.Quotes
                 .Include(q => q.Client)
                 .Include(q => q.Company)
@@ -104,7 +104,7 @@ namespace SolarEnergy.Controllers
                 .Select(q => new AdminActivityViewModel
                 {
                     Type = "quote_requested",
-                    Description = $"{q.Client.FullName} solicitou orçamento para {q.Company.CompanyTradeName ?? q.Company.FullName}",
+                    Description = $"{q.Client.FullName} solicitou orï¿½amento para {q.Company.CompanyTradeName ?? q.Company.FullName}",
                     Date = q.RequestDate,
                     UserName = q.Client.FullName,
                     UserId = q.ClientId
@@ -113,7 +113,7 @@ namespace SolarEnergy.Controllers
 
             recentActivities.AddRange(newQuotes);
 
-            // Novas avaliações
+            // Novas avaliaï¿½ï¿½es
             var newReviews = await _context.CompanyReviews
                 .Include(r => r.Reviewer)
                 .Include(r => r.Company)
@@ -139,10 +139,14 @@ namespace SolarEnergy.Controllers
             return View(adminStats);
         }
 
-        // Gerenciamento de usuários
+        // Gerenciamento de usuï¿½rios
         public async Task<IActionResult> Users(string? search, string? userType, string? status, int page = 1, int pageSize = 20)
         {
-            var query = _context.Users.AsQueryable();
+            var baseQuery = _context.Users
+                .Where(u => !u.IsDeleted)
+                .AsQueryable();
+
+            var query = baseQuery;
 
             // Filtros
             if (!string.IsNullOrEmpty(search))
@@ -177,10 +181,10 @@ namespace SolarEnergy.Controllers
             {
                 Users = users,
                 TotalUsers = totalUsers,
-                TotalClients = await _context.Users.CountAsync(u => u.UserType == UserType.Client),
-                TotalCompanies = await _context.Users.CountAsync(u => u.UserType == UserType.Company),
-                TotalAdmins = await _context.Users.CountAsync(u => u.UserType == UserType.Administrator),
-                PendingUsers = await _context.Users.CountAsync(u => !u.IsActive),
+                TotalClients = await baseQuery.CountAsync(u => u.UserType == UserType.Client),
+                TotalCompanies = await baseQuery.CountAsync(u => u.UserType == UserType.Company),
+                TotalAdmins = await baseQuery.CountAsync(u => u.UserType == UserType.Administrator),
+                PendingUsers = await baseQuery.CountAsync(u => !u.IsActive),
                 CurrentPage = page,
                 TotalPages = totalPages,
                 SearchTerm = search,
@@ -199,7 +203,7 @@ namespace SolarEnergy.Controllers
             return View(model);
         }
 
-        // Detalhes do usuário
+        // Detalhes do usuï¿½rio
         public async Task<IActionResult> UserDetails(string id)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
@@ -232,7 +236,7 @@ namespace SolarEnergy.Controllers
 
 
 
-            // Estatísticas específicas por tipo de usuário
+            // Estatï¿½sticas especï¿½ficas por tipo de usuï¿½rio
             if (user.UserType == UserType.Company)
             {
                 model.CompanyStats = new AdminCompanyStatsViewModel
@@ -257,7 +261,7 @@ namespace SolarEnergy.Controllers
             return View(model);
         }
 
-        // Ativar/Desativar usuário
+        // Ativar/Desativar usuï¿½rio
         [HttpPost]
         public async Task<IActionResult> ToggleUserStatus(string id)
         {
@@ -265,7 +269,7 @@ namespace SolarEnergy.Controllers
 
             if (user == null)
             {
-                return Json(new { success = false, message = "Usuário não encontrado" });
+                return Json(new { success = false, message = "Usuï¿½rio nï¿½o encontrado" });
             }
 
             user.IsActive = !user.IsActive;
@@ -283,7 +287,7 @@ namespace SolarEnergy.Controllers
             return Json(new
             {
                 success = true,
-                message = $"Usuário {(user.IsActive ? "ativado" : "desativado")} com sucesso",
+                message = $"Usuï¿½rio {(user.IsActive ? "ativado" : "desativado")} com sucesso",
                 isActive = user.IsActive
             });
         }
@@ -379,7 +383,7 @@ namespace SolarEnergy.Controllers
 
             if (company == null)
             {
-                return Json(new { success = false, message = "Empresa não encontrada" });
+                return Json(new { success = false, message = "Empresa nï¿½o encontrada" });
             }
 
             company.IsActive = true;
@@ -396,7 +400,7 @@ namespace SolarEnergy.Controllers
             return Json(new { success = true, message = "Empresa verificada com sucesso" });
         }
 
-        // Moderação de avaliações
+        // Moderaï¿½ï¿½o de avaliaï¿½ï¿½es
         public async Task<IActionResult> Reviews(string? search, int? rating, int page = 1, int pageSize = 20)
         {
             var query = _context.CompanyReviews
@@ -452,7 +456,7 @@ namespace SolarEnergy.Controllers
             return View(model);
         }
 
-        // Deletar avaliação
+        // Deletar avaliaï¿½ï¿½o
         [HttpPost]
         public async Task<IActionResult> DeleteReview(int id)
         {
@@ -460,7 +464,7 @@ namespace SolarEnergy.Controllers
 
             if (review == null)
             {
-                return Json(new { success = false, message = "Avaliação não encontrada" });
+                return Json(new { success = false, message = "Avaliaï¿½ï¿½o nï¿½o encontrada" });
             }
 
             _context.CompanyReviews.Remove(review);
@@ -474,10 +478,10 @@ namespace SolarEnergy.Controllers
                 review.Id
             );
 
-            return Json(new { success = true, message = "Avaliação removida com sucesso" });
+            return Json(new { success = true, message = "Avaliaï¿½ï¿½o removida com sucesso" });
         }
 
-        // Relatórios melhorados com dados reais
+        // Relatï¿½rios melhorados com dados reais
         public async Task<IActionResult> Reports()
         {
             // Calcular receita real baseada nas compras de leads das empresas
@@ -485,11 +489,11 @@ namespace SolarEnergy.Controllers
                 .Where(p => p.PaymentStatus == "Completed" || p.PaymentStatus == "Paid")
                 .SumAsync(p => p.TotalAmount);
 
-            // Usuários novos no último mês
+            // Usuï¿½rios novos no ï¿½ltimo mï¿½s
             var newUsersCount = await _context.Users
                 .CountAsync(u => u.CreatedAt >= DateTime.Now.AddMonths(-1));
 
-            // Empresas novas no último mês
+            // Empresas novas no ï¿½ltimo mï¿½s
             var newCompaniesCount = await _context.Users
                 .CountAsync(u => u.UserType == UserType.Company && u.CreatedAt >= DateTime.Now.AddMonths(-1));
 
@@ -499,7 +503,7 @@ namespace SolarEnergy.Controllers
                             (p.PaymentStatus == "Completed" || p.PaymentStatus == "Paid"))
                 .SumAsync(p => p.TotalAmount);
 
-            // Dados mensais dos últimos 6 meses
+            // Dados mensais dos ï¿½ltimos 6 meses
             var monthlyData = new List<MonthlyReportData>();
 
             for (int i = 5; i >= 0; i--)
@@ -525,7 +529,7 @@ namespace SolarEnergy.Controllers
                 });
             }
 
-            // Top empresas que mais gastaram e receberam orçamentos
+            // Top empresas que mais gastaram e receberam orï¿½amentos
             var companyData = await _context.Users
                 .Where(u => u.UserType == UserType.Company)
                 .ToListAsync();
@@ -558,7 +562,7 @@ namespace SolarEnergy.Controllers
                 .Take(5)
                 .ToList();
 
-            // Métricas por região baseadas nos dados reais
+            // Mï¿½tricas por regiï¿½o baseadas nos dados reais
             var companyLocations = await _context.Users
                 .Where(u => u.UserType == UserType.Company && !string.IsNullOrEmpty(u.Location))
                 .ToListAsync();
@@ -598,8 +602,8 @@ namespace SolarEnergy.Controllers
                 TotalQuotes = await _context.Quotes.CountAsync(),
                 ClientCount = await _context.Users.CountAsync(u => u.UserType == UserType.Client),
                 CompanyCount = await _context.Users.CountAsync(u => u.UserType == UserType.Company),
-                ActiveUsers = 0,    // Placeholder - seria necessário rastreamento de sessão
-                ActiveSessions = 0, // Placeholder - seria necessário rastreamento de sessão
+                ActiveUsers = 0,    // Placeholder - seria necessï¿½rio rastreamento de sessï¿½o
+                ActiveSessions = 0, // Placeholder - seria necessï¿½rio rastreamento de sessï¿½o
                 QuotesToday = await _context.Quotes.CountAsync(q => q.RequestDate.Date == DateTime.Today),
                 RevenueToday = revenueToday,
                 MonthlyData = monthlyData,
@@ -610,7 +614,7 @@ namespace SolarEnergy.Controllers
             return View(model);
         }
 
-        // Configurações do sistema
+        // Configuraï¿½ï¿½es do sistema
         public IActionResult Settings()
         {
             var model = new AdminSettingsViewModel
@@ -639,7 +643,7 @@ namespace SolarEnergy.Controllers
             return View(model);
         }
 
-        // Endpoint para notificações (usado pelo JavaScript)
+        // Endpoint para notificaï¿½ï¿½es (usado pelo JavaScript)
         [HttpGet]
         public async Task<IActionResult> GetNotifications()
         {
@@ -647,7 +651,7 @@ namespace SolarEnergy.Controllers
             {
                 var notifications = new List<object>();
 
-                // Verificar empresas pendentes de aprovação
+                // Verificar empresas pendentes de aprovaï¿½ï¿½o
                 var pendingCompanies = await _context.Users
                     .CountAsync(u => u.UserType == UserType.Company && !u.IsActive);
 
@@ -656,11 +660,11 @@ namespace SolarEnergy.Controllers
                     notifications.Add(new
                     {
                         type = "info",
-                        message = $"Há {pendingCompanies} empresa(s) aguardando aprovação."
+                        message = $"Hï¿½ {pendingCompanies} empresa(s) aguardando aprovaï¿½ï¿½o."
                     });
                 }
 
-                // Verificar orçamentos recentes (últimas 24h)
+                // Verificar orï¿½amentos recentes (ï¿½ltimas 24h)
                 var recentQuotes = await _context.Quotes
                     .CountAsync(q => q.RequestDate >= DateTime.Now.AddHours(-24));
 
@@ -669,11 +673,11 @@ namespace SolarEnergy.Controllers
                     notifications.Add(new
                     {
                         type = "success",
-                        message = $"{recentQuotes} novos orçamentos nas últimas 24 horas."
+                        message = $"{recentQuotes} novos orï¿½amentos nas ï¿½ltimas 24 horas."
                     });
                 }
 
-                // Verificar possíveis problemas com usuários inativos há muito tempo
+                // Verificar possï¿½veis problemas com usuï¿½rios inativos hï¿½ muito tempo
                 var staleUsers = await _context.Users
                     .CountAsync(u => !u.IsActive && u.CreatedAt <= DateTime.Now.AddDays(-30));
 
@@ -682,7 +686,7 @@ namespace SolarEnergy.Controllers
                     notifications.Add(new
                     {
                         type = "warning",
-                        message = $"{staleUsers} usuários inativos há mais de 30 dias."
+                        message = $"{staleUsers} usuï¿½rios inativos hï¿½ mais de 30 dias."
                     });
                 }
 
@@ -690,7 +694,7 @@ namespace SolarEnergy.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Erro ao buscar notificações do admin");
+                _logger.LogError(ex, "Erro ao buscar notificaï¿½ï¿½es do admin");
                 return Json(new List<object>());
             }
         }
