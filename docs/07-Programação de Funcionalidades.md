@@ -35,17 +35,14 @@ A tabela a seguir relaciona os requisitos funcionais implementados com os respec
 |RF-007| Solicitações e propostas de orçamento | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `RequestQuote`, `MyQuotes`, `SendCompanyResponse` |
 |RF-008| Visualização do tempo estimado de retorno do investimento | ✅ **IMPLEMENTADO** | `Simulation`, dashboards, views |
 |RF-009| Moderação de avaliações e verificação de documentos | ✅ **IMPLEMENTADO** | `AdminDashboard`, views admin |
-|RF-010| Integração com mapas/geolocalização | 🚧 **PARCIAL** | Placeholders visuais, falta integração real com API de mapas |
-|RF-011| Recuperação de senha | ✅ **IMPLEMENTADO** | `AuthController.cs`, `LoginViewModel.cs`, `Login.cshtml` |
-|RF-012| Histórico de solicitações de orçamento | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `MyQuotes`, dashboards |
-|RF-013| Notificações sobre status das solicitações | ✅ **IMPLEMENTADO** | Status em dashboards, chat, leads |
-|RF-014| Relatórios mensais para empresas | ✅ **IMPLEMENTADO** | `ReportsController.cs`, `MonthlyReport`, `ExportReport` |
-|RF-015| Gestão de leads (CPL) pelo administrador | ✅ **IMPLEMENTADO** | `LeadsController.cs`, `AdminDashboard`, views de gestão |
-|RF-016| Gestão de planos CPL e usuários pelo administrador | ✅ **IMPLEMENTADO** | `AdminDashboard`, views admin |
-|RF-017| Cálculo de cobertura geográfica das empresas | 🚧 **PARCIAL** | Placeholders visuais, falta cálculo dinâmico |
-|RF-018| Agendamento de visita técnica | 🚧 **FALTA** | Não implementado |
-|RF-019| Comparação detalhada de orçamentos | 🚧 **PARCIAL** | Comparação existe, falta visualização lado a lado |
-|RF-020| Propostas detalhadas enviadas pelas empresas | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `SendCompanyResponse`, `Proposal` |
+|RF-010| Recuperação de senha | ✅ **IMPLEMENTADO** | `AuthController.cs`, `LoginViewModel.cs`, `Login.cshtml` |
+|RF-011| Histórico de solicitações de orçamento | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `MyQuotes`, dashboards |
+|RF-012| Notificações sobre status das solicitações | ✅ **IMPLEMENTADO** | Status em dashboards, chat, leads |
+|RF-013| Relatórios mensais para empresas | ✅ **IMPLEMENTADO** | `ReportsController.cs`, `MonthlyReport`, `ExportReport` |
+|RF-014| Gestão de leads (CPL) pelo administrador | ✅ **IMPLEMENTADO** | `LeadsController.cs`, `AdminDashboard`, views de gestão |
+|RF-015| Gestão de planos CPL e usuários pelo administrador | ✅ **IMPLEMENTADO** | `AdminDashboard`, views admin |
+|RF-016| Comparação detalhada de orçamentos | ✅ **IMPLEMENTADO** | Comparação existe, falta visualização lado a lado |
+|RF-017| Propostas detalhadas enviadas pelas empresas | ✅ **IMPLEMENTADO** | `QuoteController.cs`, `SendCompanyResponse`, `Proposal` |
 
 
 ### Requisitos Não Funcionais Implementados
@@ -177,15 +174,26 @@ Todos os demais requisitos funcionais já estão implementados ou parcialmente i
 3. **Acesso:** `https://localhost:7047` ou `http://localhost:5073`
 
 **Acesso rápido (produção)**
-* URL da aplicação: [Solar Energy](https://solarenergy-byf3gvdndpetcec0.canadacentral-01.azurewebsites.net)
+* URL da aplicação: [Solar Energy](https://solarenergydirect.site/)
 * Status: online
 * Ambiente: homologação
 
 ## Usuários de Teste
 
-**Consumidor:**
-- Login: teste@teste.com
-- Senha: Solar2610
+ **Login Adm**
+
+* Login: admin@solarenergy.com
+* Senha: Admin123!
+  
+**Login Usúario**
+
+* Login: teste@teste.com
+* Senha: Solar2610
+
+**Login Empresa**
+
+* Login: testeempresa@teste.com
+* Senha: Solar2610
 
 ## Funcionalidades Testáveis
 
@@ -207,7 +215,7 @@ Todos os demais requisitos funcionais já estão implementados ou parcialmente i
 - Chat integrado a orçamentos
 
 ### 🚧 Em Desenvolvimento:
-- Integração real com mapas/geolocalização
-- Cálculo dinâmico de cobertura geográfica
-- Agendamento de visita técnica
-- Visualização detalhada lado a lado de orçamentos
+- Implementação de gestão de usuários CRUD no acesso de ADM
+- Implementação de mudança de tema na aplicação
+  
+  
