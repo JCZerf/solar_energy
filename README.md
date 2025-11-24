@@ -26,7 +26,7 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: [Solar Energy](http://20.220.170.200/)
+* URL da aplicação: [https://solarenergydirect.site/)
 * Status: online
 * Ambiente: homologação
 
