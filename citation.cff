@@ -1,29 +1,26 @@
 message: Please cite this software using these metadata.
-title:
+title: Projeto: Desenvolvimento de uma Aplicação Interativa Solar Energy
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
+  - family-names: Leite
+    given-names: José Carlos Miranda
+  - family-names: Alvim
+    given-names: Juliano Barros
+  - family-names: Feitosa
+    given-names: Savio Araujo
+  - family-names: Ferreira
+    given-names: Hellen Oliveira
+  - family-names: Araújo
+    given-names: Igor José de Oliveira
+  - family-names: Lodron
+    given-names: Guilherme
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Tizzo
+    given-names: Neil Paiva
 keywords:
-  - 
-  - 
-repository-code: 
+  - Solar energy
+  - Interactive application
+repository-code: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-grupo-1-solar-energy
 version: 1.0.0
-date-released: 2023-10-31
+
+date-released: 20025-11-30
