@@ -136,25 +136,31 @@ dotnet run
 - 🟢 **Documentação**: Atualizada
 - 🟢 **Ambiente Docker**: Configurado
 
-# 📚 Documentação
+# Documentação
 
-<div align="center">
+<ol>
+<li><a href="docs/01-Documentação de Contexto.md"> Documentação de Contexto</a></li>
+<li><a href="docs/02-Especificação do Projeto.md"> Especificação do Projeto</a></li>
+<li><a href="docs/03-Metodologia.md"> Metodologia</a></li>
+<li><a href="docs/04-Projeto de Interface.md"> Projeto de Interface</a></li>
+<li><a href="docs/05-Arquitetura da Solução.md"> Arquitetura da Solução</a></li>
+<li><a href="docs/06-Template Padrão da Aplicação.md"> Template Padrão da Aplicação</a></li>
+<li><a href="docs/07-Programação de Funcionalidades.md"> Programação de Funcionalidades</a></li>
+<li><a href="docs/08-Plano de Testes de Software.md"> Plano de Testes de Software</a></li>
+<li><a href="docs/09-Registro de Testes de Software.md"> Registro de Testes de Software</a></li>
+<li><a href="docs/10-Plano de Testes de Usabilidade.md"> Plano de Testes de Usabilidade</a></li>
+<li><a href="docs/11-Registro de Testes de Usabilidade.md"> Registro de Testes de Usabilidade</a></li>
+<li><a href="docs/12-Apresentação do Projeto.md"> Apresentação do Projeto</a></li>
+<li><a href="docs/13-Referências.md"> Referências</a></li>
+</ol>
 
-## [📋 Documentação de Contexto](docs/01-Documentação%20de%20Contexto.md)
-## [🎯 Especificação do Projeto](docs/02-Especificação%20do%20Projeto.md)
-## [🔧 Metodologia](docs/03-Metodologia.md)
-## [🎨 Projeto de Interface](docs/04-Projeto%20de%20Interface.md)
-## [🏗️ Arquitetura da Solução](docs/05-Arquitetura%20da%20Solução.md)
-## [📄 Template Padrão da Aplicação](docs/06-Template%20Padrão%20da%20Aplicação.md)
-## [💻 Programação de Funcionalidades](docs/07-Programação%20de%20Funcionalidades.md)
-## [🧪 Plano de Testes de Software](docs/08-Plano%20de%20Testes%20de%20Software.md)
-## [📝 Registro de Testes de Software](docs/09-Registro%20de%20Testes%20de%20Software.md)
-## [👥 Plano de Testes de Usabilidade](docs/10-Plano%20de%20Testes%20de%20Usabilidade.md)
-## [📊 Registro de Testes de Usabilidade](docs/11-Registro%20de%20Testes%20de%20Usabilidade.md)
-## [🎯 Apresentação do Projeto](docs/12-Apresentação%20do%20Projeto.md)
-## [📚 Referências](docs/13-Referências.md)
+# Código
 
-</div>
+<li><a href="src/README.md"> Código Fonte</a></li>
+
+# Apresentação
+
+<li><a href="docs/12-Apresentação do Projeto.md"> Apresentação do Projeto</a></li>
 
 ## 🆘 Suporte e Desenvolvimento
 
