@@ -121,7 +121,7 @@ https://github.com/user-attachments/assets/280f1269-8ef7-4360-a6be-797656a747f1
 
 | **Caso de Teste** | **CT15 – Fluxo Cliente: Login até Solicitação de Proposta e  Fluxo Empresa: Login até Resposta de Proposta** |
 |:---:|:---:|
-| **Requisito Associado** | RF-001, RF-002, RF-003, RF-006, RF-011, RF-012 - Validar fluxo completo do cliente desde login, uso do simulador, pesquisa de empresas, análise de perfil até solicitação de orçamento |
+| **Requisito Associado** | RF-001, RF-002, RF-003, RF-006, RF-011, RF-012 - Validar fluxo completo do cliente desde login, pesquisa de empresas, análise de perfil até solicitação de orçamento |
 | **Registro de Evidência** | 
 
 https://github.com/user-attachments/assets/a41b1760-26b6-463a-a664-87f787755df7 
