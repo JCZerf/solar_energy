@@ -26,25 +26,12 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: [Solar Energy](https://solarenergydirect.site/)
+* URL da aplicação: [Solar Energy](https://solarenergy-byf3gvdndpetcec0.canadacentral-01.azurewebsites.net)
 * Status: online
 * Ambiente: homologação
 
- **Login Adm**
-
-* Login: admin@solarenergy.com
-* Senha: Admin123!
-  
-**Login Usúario**
-
 * Login: teste@teste.com
 * Senha: Solar2610
-
-**Login Empresa**
-
-* Login: testeempresa@teste.com
-* Senha: Solar2610
-  
 
 # Documentação
 
