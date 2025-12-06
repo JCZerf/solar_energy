@@ -77,8 +77,47 @@ https://github.com/user-attachments/assets/e1ecb8c8-8970-41d3-8a46-cbdc51318cef
 
 https://github.com/user-attachments/assets/13680b5e-c58c-404c-8cce-f43cb7c75d6a
 
+| **Caso de Teste** | **CT09 – Pesquisar empresas por localização** |
+|:---:|:---:|
+| **Requisito Associado** | RF-001 - A aplicação deve permitir que o usuário pesquise empresas de energia solar por localização. |
+| **Registro de Evidência** |  |
 
+https://github.com/user-attachments/assets/f0e6b7af-40d3-4e94-91d6-c0abfdff2d6d
 
- 
+| **Caso de Teste** | **CT10 – Exibir perfil detalhado das empresas** |
+|:---:|:---:|
+| **Requisito Associado** | RF-002 - A aplicação deve exibir o perfil detalhado das empresas. |
+| **Registro de Evidência** |  |
+
+https://github.com/user-attachments/assets/4ddca93a-36b9-41f0-a2ce-94c8ffbef20a
+
+| **Caso de Teste** | **CT11 – Comparar orçamentos e visualizar histórico** |
+|:---:|:---:|
+| **Requisito Associado** | RF-004 - A aplicação deve permitir a comparação de orçamentos recebidos de diferentes empresas. RF-012 - A aplicação deve permitir que o usuário visualize o histórico de solicitações de orçamento realizadas. |
+| **Registro de Evidência** |  |
+
+https://github.com/user-attachments/assets/f6eea7a1-6bad-4896-9df5-2a8417541508
+
+| **Caso de Teste** | **CT12 – Gerar relatório mensal de leads** |
+|:---:|:---:|
+| **Requisito Associado** | RF-014 - A aplicação deve permitir a geração de relatório mensal da empresa, exibindo a quantidade de leads recebidos, leads convertidos e taxa de conversão. |
+| **Registro de Evidência** |  |
+
+https://github.com/user-attachments/assets/17a40dd4-bb40-4e96-95bf-8ed16c645213
+
+| **Caso de Teste** | **CT13 – Exibir avaliações e área de atendimento** |
+|:---:|:---:|
+| **Requisito Associado** | RF-003 - A aplicação deve exibir as avaliações e área de atendimento das empresas. RF-005 - A aplicação deve permitir que o usuário visualize, avalie e comente sobre as empresas após a contratação. |
+| **Registro de Evidência** |  |
+
+https://github.com/user-attachments/assets/cf321f39-cbef-4157-901f-d55b3be7a300
+
+| **Caso de Teste** | **CT14 – Moderar avaliações de empresas** |
+|:---:|:---:|
+| **Requisito Associado** | RF-009 - A aplicação deve permitir que administradores moderem avaliações e verifiquem documentos das empresas. |
+| **Registro de Evidência** |  |
+
+https://github.com/user-attachments/assets/280f1269-8ef7-4360-a6be-797656a747f1
+
 
 
