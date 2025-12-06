@@ -437,7 +437,7 @@ namespace SolarEnergy.Migrations
                     b.HasIndex("CompanyId", "ReviewerId")
                         .IsUnique();
 
-                    b.ToTable("CompanyReviews");
+                    b.ToTable("CompanyReviews", (string)null);
                 });
 
             modelBuilder.Entity("SolarEnergy.Models.LeadConsumption", b =>

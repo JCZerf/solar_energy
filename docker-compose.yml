@@ -3,7 +3,6 @@ services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: solarenergy-sqlserver
-    hostname: sqlserver
     environment:
       SA_PASSWORD: "SolarEnergy123!"
       ACCEPT_EULA: "Y"
@@ -12,9 +11,6 @@ services:
       - "1433:1433"
     volumes:
       - sqlserver_data:/var/opt/mssql
-      - ./database/init-scripts:/docker-entrypoint-initdb.d
-    networks:
-      - solarenergy-network
     restart: unless-stopped
     healthcheck:
       test:
@@ -27,47 +23,6 @@ services:
       retries: 5
       start_period: 30s
 
-  # Redis Cache (opcional para sessões e cache)
-  redis:
-    image: redis:7-alpine
-    container_name: solarenergy-redis
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-    networks:
-      - solarenergy-network
-    restart: unless-stopped
-    command: redis-server --appendonly yes
-
-  # Solar Energy Application
-  solarenergy-app:
-    build:
-      context: ./src
-      dockerfile: Dockerfile
-    container_name: solarenergy-app
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Docker
-      - ASPNETCORE_URLS=http://+:8080
-      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=SolarEnergyDB;User Id=SA;Password=SolarEnergy123!;TrustServerCertificate=true;MultipleActiveResultSets=true
-      - ConnectionStrings__Redis=redis:6379
-    ports:
-      - "8080:8080"
-    depends_on:
-      sqlserver:
-        condition: service_healthy
-      redis:
-        condition: service_started
-    networks:
-      - solarenergy-network
-    restart: unless-stopped
-
 volumes:
   sqlserver_data:
     driver: local
-  redis_data:
-    driver: local
-
-networks:
-  solarenergy-network:
-    driver: bridge

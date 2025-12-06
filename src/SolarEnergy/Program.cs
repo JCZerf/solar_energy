@@ -77,11 +77,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// Desabilitar HTTPS redirection em ambiente Docker
-if (!Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")?.Equals("Docker", StringComparison.OrdinalIgnoreCase) == true)
-{
-    app.UseHttpsRedirection();
-}
+app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 

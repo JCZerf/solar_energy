@@ -114,6 +114,30 @@ namespace SolarEnergy.Data
                 "Carlos Oliveira Lima",
                 "345.678.901-23",
                 "Belo Horizonte, MG");
+
+            await CreateClient(userManager, logger,
+                "ana.costa@cliente.local",
+                "Ana Costa Pereira",
+                "456.789.012-34",
+                "Curitiba, PR");
+
+            await CreateClient(userManager, logger,
+                "pedro.almeida@cliente.local",
+                "Pedro Almeida Souza",
+                "567.890.123-45",
+                "Porto Alegre, RS");
+
+            await CreateClient(userManager, logger,
+                "juliana.ferreira@cliente.local",
+                "Juliana Ferreira Costa",
+                "678.901.234-56",
+                "Salvador, BA");
+
+            await CreateClient(userManager, logger,
+                "roberto.martins@cliente.local",
+                "Roberto Martins Silva",
+                "789.012.345-67",
+                "Fortaleza, CE");
         }
 
         private static async Task CreateUserIfNotExists(UserManager<ApplicationUser> userManager, ILogger logger,
@@ -265,30 +289,52 @@ namespace SolarEnergy.Data
         private static async Task CreateQuotesAndProposals(ApplicationDbContext context, IList<ApplicationUser> companies, IList<ApplicationUser> clients, ILogger logger)
         {
             var random = new Random();
-            var quoteId = 1;
 
             foreach (var client in clients)
             {
-                // Criar 3-5 orçamentos por cliente
-                var quotesCount = random.Next(3, 6);
+                // Cada cliente pode ter no máximo 1 quote por empresa
+                var companiesUsed = new HashSet<string>();
+                
+                // Criar 1-3 orçamentos por cliente (1 por empresa)
+                var quotesCount = Math.Min(random.Next(1, 4), companies.Count);
 
                 for (int i = 0; i < quotesCount; i++)
                 {
-                    var company = companies[random.Next(companies.Count)];
-                    var requestDate = DateTime.Now.AddDays(-random.Next(1, 90));
+                    // Selecionar uma empresa que ainda não foi usada por este cliente
+                    ApplicationUser company;
+                    do
+                    {
+                        company = companies[random.Next(companies.Count)];
+                    }
+                    while (companiesUsed.Contains(company.Id));
+                    
+                    companiesUsed.Add(company.Id);
 
+                    var requestDate = DateTime.Now.AddDays(-random.Next(1, 120)); // Até 4 meses atrás
+
+                    var consumptions = new[] { 150, 200, 300, 450, 600, 800, 1200, 1500, 2000 };
+                    var serviceTypes = new[] { "Venda de Painéis", "Aluguel de Energia", "Ambos" };
+                    
                     var quote = new Quote
                     {
-                        QuoteId = quoteId++,
+                        // Remover QuoteId - deixar auto incrementar
                         ClientId = client.Id,
                         CompanyId = company.Id,
-                        MonthlyConsumptionKwh = random.Next(200, 800),
-                        ServiceType = new[] { "Venda de Painéis", "Aluguel de Energia", "Ambos" }[random.Next(3)],
+                        MonthlyConsumptionKwh = consumptions[random.Next(consumptions.Length)],
+                        ServiceType = serviceTypes[random.Next(serviceTypes.Length)],
                         Message = GetRandomQuoteMessage(),
                         RequestDate = requestDate,
-                        CompanyResponseDate = random.NextDouble() > 0.3 ? requestDate.AddHours(random.Next(4, 48)) : null,
-                        CompanyResponseMessage = random.NextDouble() > 0.3 ? GetRandomResponseMessage(company.CompanyTradeName!) : null
+                        Status = "Pendente",
+                        // 85% das empresas respondem
+                        CompanyResponseDate = random.NextDouble() > 0.15 ? requestDate.AddHours(random.Next(2, 72)) : null,
+                        CompanyResponseMessage = random.NextDouble() > 0.15 ? GetRandomResponseMessage(company.CompanyTradeName!) : null
                     };
+
+                    // Atualizar status se empresa respondeu
+                    if (quote.CompanyResponseDate.HasValue)
+                    {
+                        quote.Status = "Respondido";
+                    }
 
                     context.Quotes.Add(quote);
                     await context.SaveChangesAsync(); // Para obter o ID
@@ -296,13 +342,20 @@ namespace SolarEnergy.Data
                     // Criar proposta se empresa respondeu
                     if (quote.CompanyResponseDate.HasValue)
                     {
+                        // Valores mais realistas baseados no consumo
+                        var baseValue = quote.MonthlyConsumptionKwh * random.Next(45, 85); // R$ 45-85 por kWh/mês de consumo
+                        
                         var proposal = new Proposal
                         {
                             QuoteId = quote.QuoteId,
-                            Value = random.Next(15000, 45000),
-                            InstallationTimeframe = random.Next(15, 60),
+                            Value = baseValue + random.Next(-5000, 10000), // Variação de preço
+                            InstallationTimeframe = random.Next(15, 90), // 15 a 90 dias
                             Description = GetRandomProposalDescription(quote.ServiceType),
-                            Warranty = 25
+                            Warranty = new[] { 20, 25, 30 }[random.Next(3)], // Garantias variadas
+                            EstimatedMonthlySavings = quote.MonthlyConsumptionKwh * 0.8m * random.Next(60, 85) / 100, // Economia mensal estimada
+                            ProposalDate = quote.CompanyResponseDate.Value,
+                            ValidUntil = quote.CompanyResponseDate.Value.AddDays(30),
+                            Status = "Ativa"
                         };
 
                         context.Proposals.Add(proposal);
@@ -321,20 +374,33 @@ namespace SolarEnergy.Data
             // Criar avaliações para empresas que já têm propostas
             var quotesWithProposals = context.Quotes
                 .Where(q => q.CompanyResponseDate.HasValue)
-                .Take(8) // Só algumas viram avaliações
+                .Take(20) // Mais avaliações para dados ricos
                 .ToList();
 
             foreach (var quote in quotesWithProposals)
             {
-                if (random.NextDouble() > 0.4) // 60% chance de ter avaliação
+                if (random.NextDouble() > 0.25) // 75% chance de ter avaliação
                 {
+                    // Ratings mais realistas - a maioria das avaliações são positivas
+                    var rating = random.NextDouble() switch
+                    {
+                        < 0.6 => 5, // 60% nota 5
+                        < 0.8 => 4, // 20% nota 4
+                        < 0.92 => 3, // 12% nota 3
+                        < 0.97 => 2, // 5% nota 2
+                        _ => 1 // 3% nota 1
+                    };
+
+                    var createdDate = quote.CompanyResponseDate!.Value.AddDays(random.Next(7, 60));
+                    
                     context.CompanyReviews.Add(new CompanyReview
                     {
                         CompanyId = quote.CompanyId,
                         ReviewerId = quote.ClientId,
-                        Rating = random.Next(3, 6), // Notas de 3 a 5
-                        Comment = GetRandomReviewComment(),
-                        CreatedAt = quote.CompanyResponseDate!.Value.AddDays(random.Next(7, 30))
+                        Rating = rating,
+                        Comment = GetRandomReviewComment(rating),
+                        CreatedAt = createdDate,
+                        UpdatedAt = createdDate
                     });
                 }
             }
@@ -347,91 +413,190 @@ namespace SolarEnergy.Data
         {
             foreach (var company in companies)
             {
-                // Criar saldo de leads
-                context.CompanyLeadBalances.Add(new CompanyLeadBalance
+                // Criar compras de leads realistas
+                var initialLeads = company.CompanyTradeName switch
+                {
+                    "SolarPro" => 50,
+                    "Green Energy" => 100,
+                    "SunTech Energy" => 75,
+                    _ => 50
+                };
+
+                // Criar histórico de compras de leads
+                context.LeadPurchases.Add(new LeadPurchase
                 {
                     CompanyId = company.Id,
-                    AvailableLeads = new Random().Next(5, 25),
-                    ConsumedLeads = new Random().Next(30, 150),
-                    TotalPurchasedLeads = new Random().Next(50, 200),
-                    CreatedAt = DateTime.Now.AddDays(-new Random().Next(1, 30)),
-                    UpdatedAt = DateTime.Now
+                    LeadQuantity = initialLeads,
+                    UnitPrice = 25.00m,
+                    DiscountPercentage = 0,
+                    TotalAmount = initialLeads * 25.00m,
+                    PurchaseDate = DateTime.Now.AddDays(-30),
+                    PaymentStatus = "Completed",
+                    TransactionId = $"TXN_{company.CompanyTradeName?.Replace(" ", "").ToUpper()}_{DateTime.Now:yyyyMMdd}"
                 });
 
-                // Criar histórico de compras
-                for (int i = 0; i < 3; i++)
-                {
-                    var quantity = new Random().Next(10, 50);
-                    var unitPrice = 25.00m;
-                    context.LeadPurchases.Add(new LeadPurchase
-                    {
-                        CompanyId = company.Id,
-                        LeadQuantity = quantity,
-                        UnitPrice = unitPrice,
-                        DiscountPercentage = 0,
-                        TotalAmount = quantity * unitPrice,
-                        PurchaseDate = DateTime.Now.AddDays(-new Random().Next(1, 60)),
-                        PaymentStatus = "Completed",
-                        TransactionId = $"TXN_{new Random().Next(100000, 999999)}"
-                    });
-                }
+                logger.LogInformation($"Compra de {initialLeads} leads criada para {company.CompanyTradeName}");
             }
 
             await context.SaveChangesAsync();
-            logger.LogInformation("Leads e saldo criados");
+
+            // Criar consumos de leads respeitando o limite por empresa
+            var quotes = context.Quotes.ToList();
+            var quotesByCompany = quotes.GroupBy(q => q.CompanyId).ToList();
+
+            foreach (var companyQuotes in quotesByCompany)
+            {
+                var companyId = companyQuotes.Key;
+                var company = companies.FirstOrDefault(c => c.Id == companyId);
+                
+                if (company == null) continue;
+
+                // Obter limite de leads comprados por esta empresa
+                var companyLeadLimit = company.CompanyTradeName switch
+                {
+                    "SolarPro" => 50,
+                    "Green Energy" => 100,
+                    "SunTech Energy" => 75,
+                    _ => 50
+                };
+
+                // Consumir leads apenas até o limite disponível
+                var quotesToConsume = companyQuotes.Take(companyLeadLimit - 5).ToList(); // Deixar 5 leads livres
+                
+                foreach (var quote in quotesToConsume)
+                {
+                    context.LeadConsumptions.Add(new LeadConsumption
+                    {
+                        CompanyId = quote.CompanyId,
+                        QuoteId = quote.QuoteId,
+                        ConsumedAt = quote.RequestDate.AddHours(new Random().Next(1, 24))
+                    });
+                }
+
+                logger.LogInformation($"{company.CompanyTradeName} consumiu {quotesToConsume.Count} leads de {companyQuotes.Count()} quotes disponíveis");
+            }
+
+            await context.SaveChangesAsync();
+
+            // Calcular e criar saldos corretos baseados nos dados reais
+            foreach (var company in companies)
+            {
+                var totalPurchased = context.LeadPurchases
+                    .Where(lp => lp.CompanyId == company.Id)
+                    .Sum(lp => lp.LeadQuantity);
+
+                var totalConsumed = context.LeadConsumptions
+                    .Where(lc => lc.CompanyId == company.Id)
+                    .Count();
+
+                var available = totalPurchased - totalConsumed;
+
+                context.CompanyLeadBalances.Add(new CompanyLeadBalance
+                {
+                    CompanyId = company.Id,
+                    TotalPurchasedLeads = totalPurchased,
+                    ConsumedLeads = totalConsumed,
+                    AvailableLeads = available,
+                    CreatedAt = DateTime.Now.AddDays(-30),
+                    UpdatedAt = DateTime.Now
+                });
+
+                logger.LogInformation($"Saldo criado para {company.CompanyTradeName}: {totalPurchased} comprados, {totalConsumed} consumidos, {available} disponíveis");
+            }
+
+            await context.SaveChangesAsync();
+            logger.LogInformation("Sistema de leads configurado com consistência total");
         }
 
         private static async Task CreateChatMessages(ApplicationDbContext context, ILogger logger)
         {
-            var quotesWithResponses = context.Quotes
-                .Where(q => q.CompanyResponseDate.HasValue)
-                .Take(5)
+            // Buscar apenas quotes que têm consumo de lead (empresas podem acessar o chat)
+            var quotesWithLeadConsumption = context.Quotes
+                .Where(q => q.CompanyResponseDate.HasValue && 
+                           context.LeadConsumptions.Any(lc => lc.QuoteId == q.QuoteId))
                 .ToList();
 
-            var random = new Random();
-
-            foreach (var quote in quotesWithResponses)
+            var conversations = new[]
             {
-                // Mensagem inicial do cliente
-                context.QuoteMessages.Add(new QuoteMessage
+                // Conversa 1: Dúvidas sobre instalação
+                new[]
                 {
-                    QuoteId = quote.QuoteId,
-                    SenderId = quote.ClientId,
-                    Message = "Olá! Gostaria de mais informações sobre a proposta enviada.",
-                    SentDate = quote.CompanyResponseDate!.Value.AddHours(2),
-                    SenderType = MessageSenderType.Client,
-                    ReadDate = DateTime.Now // Marcar como lida
-                });
+                    (1, "Olá! Recebi a proposta. Tenho algumas dúvidas sobre o processo de instalação."),
+                    (2, "Oi! Claro, estou aqui para esclarecer. Qual sua principal dúvida sobre a instalação?"),
+                    (1, "Quanto tempo demora a instalação e vocês fazem toda a homologação?"),
+                    (2, "A instalação leva de 1 a 2 dias. Sim, cuidamos de toda homologação junto à concessionária, sem custo adicional."),
+                    (1, "Perfeito! E sobre a garantia, como funciona?"),
+                    (2, "Oferecemos 25 anos de garantia nos painéis, 12 anos no inversor e 5 anos na mão de obra.")
+                },
+                // Conversa 2: Dúvidas financeiras
+                new[]
+                {
+                    (1, "Boa tarde! Gostei muito da proposta. Vocês oferecem financiamento?"),
+                    (2, "Boa tarde! Sim, temos parceria com bancos para financiamento de até 120 meses."),
+                    (1, "Qual seria a taxa de juros e qual o valor da entrada?"),
+                    (2, "Taxa a partir de 1,2% ao mês. Entrada mínima de 20% do valor total. Quer simular?"),
+                    (1, "Sim, gostaria da simulação. E aceita como entrada painéis antigos?"),
+                    (2, "Fazemos avaliação de equipamentos usados para desconto. Vou preparar a simulação.")
+                },
+                // Conversa 3: Funcionamento técnico
+                new[]
+                {
+                    (1, "Olá! Preciso entender melhor como funciona o sistema nos dias nublados."),
+                    (2, "Oi! O sistema produz energia mesmo com pouca luz, mas com eficiência reduzida em dias nublados."),
+                    (1, "E se produzir mais energia do que consumo?"),
+                    (2, "O excesso é injetado na rede e vira créditos na sua conta, válidos por 5 anos."),
+                    (1, "Interessante! Vocês fazem monitoramento da produção?"),
+                    (2, "Sim! Incluímos app para monitorar em tempo real a geração e consumo do seu sistema.")
+                },
+                // Conversa 4: Estrutura e segurança
+                new[]
+                {
+                    (1, "Boa tarde! Meu telhado é antigo. Vocês fazem avaliação estrutural?"),
+                    (2, "Boa tarde! Sim, fazemos visita técnica gratuita para avaliar a estrutura do telhado."),
+                    (1, "E se precisar de reforços na estrutura?"),
+                    (2, "Indicamos parceiros especializados. O reforço estrutural tem custo à parte."),
+                    (1, "O sistema oferece algum risco de incêndio ou problema elétrico?"),
+                    (2, "Não! Usamos equipamentos certificados com proteções contra surtos e incêndios.")
+                },
+                // Conversa 5: Manutenção
+                new[]
+                {
+                    (1, "Olá! Qual tipo de manutenção o sistema solar precisa?"),
+                    (2, "Oi! A manutenção é bem simples: limpeza dos painéis e inspeção anual dos equipamentos."),
+                    (1, "Vocês fazem essa manutenção ou preciso contratar separado?"),
+                    (2, "Oferecemos plano de manutenção opcional. Mas você pode fazer a limpeza básica mesmo."),
+                    (1, "Como faço a limpeza dos painéis corretamente?"),
+                    (2, "Água e detergente neutro com escova macia. Evite produtos abrasivos e alta pressão.")
+                }
+            };
 
-                // Resposta da empresa
-                var companyMessage = new QuoteMessage
-                {
-                    QuoteId = quote.QuoteId,
-                    SenderId = quote.CompanyId,
-                    Message = "Olá! Claro, estou à disposição. Qual informação específica gostaria de saber?",
-                    SentDate = quote.CompanyResponseDate!.Value.AddHours(3),
-                    SenderType = MessageSenderType.Company,
-                    ReadDate = random.NextDouble() > 0.5 ? DateTime.Now : null // 50% chance de estar lida
-                };
-                context.QuoteMessages.Add(companyMessage);
+            var conversationIndex = 0;
 
-                // Mais algumas mensagens aleatórias
-                if (random.NextDouble() > 0.5)
+            foreach (var quote in quotesWithLeadConsumption)
+            {
+                var conversation = conversations[conversationIndex % conversations.Length];
+                var baseTime = quote.CompanyResponseDate!.Value.AddHours(2);
+
+                for (int i = 0; i < conversation.Length; i++)
                 {
+                    var (senderType, message) = conversation[i];
+                    
                     context.QuoteMessages.Add(new QuoteMessage
                     {
                         QuoteId = quote.QuoteId,
-                        SenderId = quote.ClientId,
-                        Message = "Qual seria o prazo de instalação e as formas de pagamento disponíveis?",
-                        SentDate = quote.CompanyResponseDate!.Value.AddHours(4),
-                        SenderType = MessageSenderType.Client,
-                        ReadDate = DateTime.Now // Cliente sempre vê as próprias mensagens
+                        SenderId = senderType == 1 ? quote.ClientId : quote.CompanyId,
+                        Message = message,
+                        SentDate = baseTime.AddHours(i * 2), // 2 horas entre mensagens
+                        SenderType = (MessageSenderType)senderType,
+                        ReadDate = senderType == 1 || i < 4 ? DateTime.Now : null
                     });
                 }
+
+                conversationIndex++;
             }
 
             await context.SaveChangesAsync();
-            logger.LogInformation("Mensagens de chat criadas");
+            logger.LogInformation($"Mensagens de chat criadas para {quotesWithLeadConsumption.Count} quotes com lead consumption");
         }
 
         // Métodos auxiliares para gerar conteúdo realista
@@ -445,7 +610,18 @@ namespace SolarEnergy.Data
                 "Preciso reduzir os custos com energia elétrica. Qual seria a melhor solução?",
                 "Gostaria de um orçamento completo para sistema de energia solar residencial.",
                 "Minha empresa está buscando soluções sustentáveis. Podem ajudar?",
-                "Tenho um galpão industrial e gostaria de instalar painéis solares."
+                "Tenho um galpão industrial e gostaria de instalar painéis solares.",
+                "Estou construindo uma casa nova e quero incluir energia solar no projeto.",
+                "Minha padaria tem alto consumo de energia. O sistema solar compensaria?",
+                "Gostaria de saber sobre financiamento para instalação de painéis solares.",
+                "Tenho uma piscina aquecida e ar condicionado. Energia solar reduziria muito os custos?",
+                "Meu condomínio está interessado em energia solar para áreas comuns.",
+                "Preciso de energia limpa para minha fazenda. Vocês atendem zona rural?",
+                "Ouvi falar sobre energia solar por assinatura. Como funciona?",
+                "Minha oficina mecânica gasta muito com energia. Podem fazer um estudo?",
+                "Tenho uma clínica veterinária e quero reduzir custos operacionais.",
+                "Estou interessado em energia solar para meu restaurante.",
+                "Minha loja de autopeças precisa de uma solução sustentável."
             };
             return messages[new Random().Next(messages.Length)];
         }
@@ -457,36 +633,96 @@ namespace SolarEnergy.Data
                 $"Obrigado pelo contato! A {companyName} ficará feliz em atendê-lo. Nossa equipe analisará seu consumo e enviará uma proposta personalizada.",
                 $"Olá! Agradecemos o interesse em nossos serviços. A {companyName} tem as melhores soluções em energia solar da região.",
                 $"Recebemos sua solicitação! Nossa equipe técnica da {companyName} está preparando um orçamento detalhado para você.",
-                $"Muito obrigado pelo contato. A {companyName} tem mais de 10 anos de experiência e será um prazer atendê-lo."
+                $"Muito obrigado pelo contato. A {companyName} tem mais de 10 anos de experiência e será um prazer atendê-lo.",
+                $"Prezado cliente, agradecemos o interesse! A {companyName} oferece as mais modernas tecnologias em energia solar.",
+                $"Olá! Ficamos honrados com seu interesse. A {companyName} tem as melhores condições de pagamento do mercado.",
+                $"Boa tarde! Nossa equipe da {companyName} fará uma análise completa do seu perfil de consumo.",
+                $"Muito obrigado! A {companyName} é referência em energia solar e teremos o maior prazer em atendê-lo.",
+                $"Prezado, recebemos sua solicitação. A {companyName} enviará um consultor técnico para avaliar seu projeto.",
+                $"Olá! Agradecemos a confiança na {companyName}. Nossos especialistas prepararão a melhor proposta para você."
             };
             return responses[new Random().Next(responses.Length)];
         }
 
         private static string GetRandomProposalDescription(string serviceType)
         {
-            if (serviceType.Contains("Aluguel"))
+            if (serviceType.Contains("Aluguel") || serviceType.Contains("Energia"))
             {
-                return "Proposta de aluguel de energia solar sem investimento inicial. Sistema completo com monitoramento, manutenção incluída e economia garantida na sua conta de luz.";
+                var descriptions = new[]
+                {
+                    "Proposta de aluguel de energia solar sem investimento inicial. Sistema completo com monitoramento, manutenção incluída e economia garantida na sua conta de luz.",
+                    "Solução de energia solar por assinatura. Você paga apenas pela energia consumida, sem custos de instalação ou manutenção.",
+                    "Plano de energia limpa sem investimento. Inclui seguro dos equipamentos, monitoramento 24h e suporte técnico especializado.",
+                    "Energia solar por locação com contrato flexível. Garantia de economia mínima de 15% na conta de luz desde o primeiro mês."
+                };
+                return descriptions[new Random().Next(descriptions.Length)];
             }
             else
             {
-                return "Proposta completa para instalação de sistema fotovoltaico. Inclui projeto, equipamentos, instalação, homologação e garantia de 25 anos nos painéis.";
+                var descriptions = new[]
+                {
+                    "Proposta completa para instalação de sistema fotovoltaico. Inclui projeto, equipamentos, instalação, homologação e garantia de 25 anos nos painéis.",
+                    "Sistema solar completo com painéis de alta eficiência, inversor string e estrutura de fixação. Instalação profissional e garantia estendida.",
+                    "Projeto personalizado de energia solar fotovoltaica. Equipamentos tier 1, instalação certificada e acompanhamento pós-venda.",
+                    "Sistema de energia solar dimensionado para seu perfil. Inclui projeto elétrico, equipamentos premium e homologação junto à concessionária."
+                };
+                return descriptions[new Random().Next(descriptions.Length)];
             }
         }
 
-        private static string GetRandomReviewComment()
+        private static string GetRandomReviewComment(int rating)
         {
-            var comments = new[]
+            var random = new Random();
+            
+            var comments5Estrelas = new[]
             {
-                "Excelente atendimento! A instalação foi rápida e a economia na conta de luz superou as expectativas.",
-                "Empresa muito profissional. Cumpriram todos os prazos e a equipe técnica é muito competente.",
-                "Estou muito satisfeito com o sistema. O retorno do investimento está sendo melhor que o previsto.",
-                "Atendimento nota 10! Desde o orçamento até a instalação, tudo foi perfeito.",
-                "Recomendo a empresa. Profissionais qualificados e preço justo.",
-                "Instalação impecável! A equipe foi muito cuidadosa e explicou todo o funcionamento.",
-                "Melhor decisão que tomei! A conta de luz reduziu drasticamente."
+                "Excelente empresa! A instalação foi perfeita e a equipe muito profissional. Super recomendo!",
+                "Atendimento excepcional desde o primeiro contato. Os painéis estão funcionando perfeitamente!",
+                "Superou todas as expectativas. Instalação rápida e sistema funcionando muito bem!",
+                "Equipe técnica muito competente. Explicaram tudo detalhadamente. Estou muito satisfeito!",
+                "Melhor investimento que fiz! A economia na conta de luz já é visível. Empresa séria e confiável!",
+                "Processo todo muito transparente. Cumpriram todos os prazos. Recomendo de olhos fechados!",
+                "Instalação impecável e suporte técnico excelente. Estou economizando muito na energia!"
             };
-            return comments[new Random().Next(comments.Length)];
+
+            var comments4Estrelas = new[]
+            {
+                "Muito boa empresa. Pequenos atrasos na instalação, mas resultado final excelente!",
+                "Atendimento bom, preço justo. Sistema funcionando bem. Recomendo!",
+                "Instalação bem feita, equipe educada. Apenas a comunicação poderia ser melhor.",
+                "Boa empresa, sistema de qualidade. Alguns detalhes de acabamento poderiam ser melhores.",
+                "Serviço de qualidade, mas o prazo foi um pouco maior que o prometido. No geral, satisfeito!",
+                "Bom custo-benefício. A instalação foi profissional e estou economizando como esperado."
+            };
+
+            var comments3Estrelas = new[]
+            {
+                "Serviço ok, mas demorou mais que o esperado. Sistema funcionando normalmente.",
+                "Atendimento razoável. Instalação foi feita corretamente, mas faltou proatividade.",
+                "Preço bom, mas comunicação deixou a desejar. Sistema está funcionando bem.",
+                "Instalação adequada, mas tiveram alguns problemas de agenda. No final deu certo."
+            };
+
+            var comments2Estrelas = new[]
+            {
+                "Instalação demorou muito e tivemos alguns problemas com documentação.",
+                "Atendimento deixou a desejar. Sistema funcionando, mas processo foi complicado."
+            };
+
+            var comments1Estrela = new[]
+            {
+                "Muitos problemas durante a instalação. Demora excessiva e falta de comunicação."
+            };
+
+            return rating switch
+            {
+                5 => comments5Estrelas[random.Next(comments5Estrelas.Length)],
+                4 => comments4Estrelas[random.Next(comments4Estrelas.Length)],
+                3 => comments3Estrelas[random.Next(comments3Estrelas.Length)],
+                2 => comments2Estrelas[random.Next(comments2Estrelas.Length)],
+                1 => comments1Estrela[random.Next(comments1Estrela.Length)],
+                _ => comments5Estrelas[random.Next(comments5Estrelas.Length)]
+            };
         }
     }
 }

@@ -1,11 +1,11 @@
-# 🐳 Ambiente Docker para Desenvolvimento Solar Energy
+# 🐳 Ambiente Híbrido para Desenvolvimento Solar Energy
 
-Este documento descreve como configurar e usar o ambiente Docker para desenvolvimento do projeto Solar Energy.
+Este documento descreve como usar o ambiente híbrido: **SQL Server no Docker** + **Aplicação local**.
 
 ## 📋 Pré-requisitos
 
 1. **Docker Desktop** instalado e rodando no Windows
-2. **.NET 9 SDK** (opcional, apenas se quiser desenvolver fora do container)
+2. **.NET 9 SDK** para executar a aplicação localmente
 3. **Git** para versionamento
 
 ## 🚀 Início Rápido
@@ -17,256 +17,189 @@ git clone <url-do-repositorio>
 cd pmv-ads-2025-2-e2-proj-int-t8-grupo-1-solar-energy
 ```
 
-### 2. Execute o script de inicialização
+### 2. Inicie o SQL Server no Docker
 
 ```bash
-# No Windows (via Prompt de Comando ou PowerShell)
-.\start-dev.bat
-```
-
-### 3. Acesse a aplicação
-
-- **Aplicação**: http://localhost:8080
-- **SQL Server**: localhost:1433 (SA/SolarEnergy123!)
-- **Redis**: localhost:6379
-
-## 🏗️ Arquitetura do Ambiente
-
-O ambiente Docker é composto por:
-
-### 📦 Containers
-
-| Container         | Serviço         | Porta | Descrição                  |
-| ----------------- | --------------- | ----- | -------------------------- |
-| `sqlserver`       | SQL Server 2022 | 1433  | Banco de dados principal   |
-| `solarenergy-app` | .NET 9 App      | 8080  | Aplicação web Solar Energy |
-| `redis`           | Redis           | 6379  | Cache e sessões            |
-
-### 💾 Volumes Persistentes
-
-- `sqlserver_data`: Dados do SQL Server
-- `redis_data`: Dados do Redis
-
-### 🌐 Rede
-
-- Rede interna `solarenergy-network` para comunicação entre containers
-
-## 👥 Usuários de Teste
-
-O ambiente inclui dados de teste pré-populados:
-
-### Administradores
-
-- **Email**: admin@solarenergy.local
-- **Senha**: Admin123!
-- **Perfil**: Administrador do sistema
-
-### Empresas
-
-- **SolarPro**: solarpro@empresa.local / Solar123!
-- **EcoSolar**: ecosolar@empresa.local / Solar123!
-- **SunPower**: sunpower@empresa.local / Solar123!
-
-### Clientes
-
-- **João Silva**: joao.silva@cliente.local / Cliente123!
-- **Maria Santos**: maria.santos@cliente.local / Cliente123!
-- **Carlos Oliveira**: carlos.oliveira@cliente.local / Cliente123!
-- **Ana Costa**: ana.costa@cliente.local / Cliente123!
-
-## 📊 Dados de Teste Inclusos
-
-O ambiente vem com uma base de dados rica para testes:
-
-- ✅ **7 usuários** (1 admin, 3 empresas, 3 clientes)
-- ✅ **15+ orçamentos e propostas** com status variados
-- ✅ **Mensagens de chat** entre usuários
-- ✅ **Avaliações de empresas** com notas de 3-5 estrelas
-- ✅ **Leads CPL** simulando campanhas de marketing
-- ✅ **Simulações de energia** completas
-- ✅ **Configurações de empresa** realistas
-
-## 🛠️ Scripts Disponíveis
-
-### `start-dev.bat`
-
-Inicia todo o ambiente de desenvolvimento:
-
-- Para containers existentes
-- Faz build da aplicação
-- Inicia todos os serviços
-- Aguarda SQL Server ficar pronto
-- Executa migrations e seed de dados
-
-```bash
-# Início normal
+# Windows (PowerShell)
 .\start-dev.bat
 
-# Início com limpeza completa dos volumes
-.\start-dev.bat --clean
+# Linux/Mac (Terminal)
+./start-dev.sh
 ```
 
-### `reset-dev.bat`
+O script irá:
 
-Reset completo do ambiente:
+- Construir e iniciar o container do SQL Server 2022
+- Aguardar o banco estar saudável
+- Aplicar as migrações automaticamente
 
-- Para todos os containers
-- Remove volumes e dados
-- Remove imagens locais
-- Limpa cache do Docker
+### 3. Execute a aplicação localmente
 
 ```bash
-.\reset-dev.bat
+cd src/SolarEnergy
+dotnet run
 ```
 
-## 🔧 Comandos Úteis
+A aplicação estará disponível em: **http://localhost:5226**
 
-### Docker Compose Básico
+## 🧪 Verificação do Ambiente
+
+### 1. Verificar se o SQL Server está funcionando
 
 ```bash
-# Iniciar serviços
-docker-compose up -d
+docker ps
+```
 
-# Parar serviços
+Você deve ver um container com o nome `solar-energy-sql-server`.
+
+### 2. Testar conexão com o banco
+
+```bash
+# Conectar ao SQL Server
+docker exec -it solar-energy-sql-server /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "SolarEnergy2025!" -C
+
+# Listar bancos
+SELECT name FROM sys.databases;
+GO
+
+# Sair
+exit
+```
+
+### 3. Verificar logs do container
+
+```bash
+docker logs solar-energy-sql-server
+```
+
+## 📊 Dados de Teste
+
+O ambiente carrega automaticamente dados de exemplo incluindo:
+
+- **Usuários administradores e clientes**
+- **Empresas de energia solar com parâmetros**
+- **Avaliações e reviews**
+- **Simulações e propostas**
+- **Leads e cotações**
+
+### Acesso de Administrador
+
+- **Email:** admin@solarenergy.com
+- **Senha:** Admin123!
+
+## 🏗️ Estrutura do Ambiente
+
+### SQL Server Container
+
+- **Imagem:** mcr.microsoft.com/mssql/server:2022-latest
+- **Porta:** 1433
+- **Banco:** SolarEnergyDb
+- **Usuário:** sa
+- **Senha:** SolarEnergy2025!
+
+### Aplicação Local
+
+- **Framework:** .NET 9 / ASP.NET Core MVC
+- **Porta:** 5226
+- **ORM:** Entity Framework Core
+- **Autenticação:** ASP.NET Identity
+
+## 🛠️ Comandos Úteis
+
+### Docker
+
+```bash
+# Parar todos os containers
 docker-compose down
 
-# Ver logs
-docker-compose logs -f
+# Reiniciar apenas o SQL Server
+docker restart solar-energy-sql-server
 
-# Ver logs de um serviço específico
-docker-compose logs -f solarenergy-app
+# Ver logs em tempo real
+docker logs -f solar-energy-sql-server
 
-# Rebuild da aplicação
-docker-compose build solarenergy-app
-
-# Executar comando na aplicação
-docker-compose exec solarenergy-app dotnet --version
+# Limpar volumes (CUIDADO: perde dados)
+docker-compose down -v
 ```
 
-### Banco de Dados
+### Aplicação
 
 ```bash
-# Conectar ao SQL Server via container
-docker-compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!" -C
+# Executar em modo de desenvolvimento com hot reload
+dotnet watch run
 
-# Executar migrations
-docker-compose exec solarenergy-app dotnet ef database update
+# Aplicar novas migrações
+dotnet ef database update
 
-# Executar seed de dados
-docker-compose exec solarenergy-app dotnet run --args="seed"
+# Criar nova migração
+dotnet ef migrations add <NomeDaMigração>
 ```
 
-### Debug e Desenvolvimento
-
-```bash
-# Entrar no container da aplicação
-docker-compose exec solarenergy-app bash
-
-# Ver variáveis de ambiente
-docker-compose exec solarenergy-app env
-
-# Reiniciar apenas a aplicação
-docker-compose restart solarenergy-app
-```
-
-## 🔍 Troubleshooting
+## 🐛 Solução de Problemas
 
 ### SQL Server não inicia
 
-```bash
-# Verificar logs do SQL Server
-docker-compose logs sqlserver
+1. Verificar se Docker Desktop está rodando
+2. Verificar se a porta 1433 não está em uso
+3. Verificar logs: `docker logs solar-energy-sql-server`
 
-# Remover volumes e recriar
-docker-compose down -v
-.\start-dev.bat
-```
+### Erro de conexão
 
-### Aplicação não conecta no banco
+1. Aguardar o SQL Server ficar saudável
+2. Verificar string de conexão em `appsettings.json`
+3. Testar conexão manual com sqlcmd
 
-```bash
-# Verificar se SQL Server está pronto
-docker-compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!" -Q "SELECT 1" -C
+### Migrações falhando
 
-# Executar migrations manualmente
-docker-compose exec solarenergy-app dotnet ef database update
-```
+1. Verificar se todas as 26 migrações estão presentes
+2. Verificar ordem das migrações
+3. Resetar banco: `docker-compose down -v` e reiniciar
 
-### Erro de build da aplicação
+### Aplicação não inicia
 
-```bash
-# Rebuild forçando sem cache
-docker-compose build --no-cache solarenergy-app
+1. Verificar se .NET 9 está instalado
+2. Verificar se o SQL Server está rodando
+3. Verificar se a porta 5226 está livre
 
-# Ver logs detalhados do build
-docker-compose build solarenergy-app --progress=plain
-```
+## 🔄 Workflow de Desenvolvimento
 
-### Porta já está em uso
+1. **Iniciar ambiente:** `.\start-dev.bat`
+2. **Desenvolver:** Editar código na pasta `src/SolarEnergy`
+3. **Testar:** Acessar http://localhost:5226
+4. **Migrations:** `dotnet ef migrations add` + `dotnet ef database update`
+5. **Parar ambiente:** `docker-compose down`
 
-```bash
-# Verificar o que está usando a porta
-netstat -ano | findstr :8080
-
-# Parar processo específico
-taskkill /PID <PID> /F
-
-# Ou alterar porta no docker-compose.yml
-```
-
-## 📁 Estrutura de Arquivos Docker
+## 📁 Estrutura de Arquivos
 
 ```
-📁 projeto/
-├── 🐳 docker-compose.yml          # Orquestração dos serviços
-├── 🐳 Dockerfile                  # Imagem da aplicação .NET
-├── 🔧 start-dev.bat              # Script de inicialização Windows
-├── 🔧 reset-dev.bat              # Script de reset completo
-├── 📋 DOCKER-SETUP.md            # Esta documentação
-└── 📁 src/
-    └── 📁 SolarEnergy/
-        └── 📁 Services/
-            └── 🌱 DbSeeder.cs    # Seed de dados
+├── docker-compose.yml          # Configuração do SQL Server
+├── start-dev.bat              # Script Windows para iniciar
+├── start-dev.sh               # Script Linux/Mac para iniciar
+├── src/
+│   └── SolarEnergy/
+│       ├── appsettings.json    # Configuração da aplicação
+│       ├── Program.cs          # Configuração da aplicação
+│       └── ...                 # Código da aplicação
+└── database/
+    └── init-scripts/           # Scripts de inicialização do banco
 ```
 
-## 🔐 Configurações de Segurança
+## 🎯 Vantagens da Arquitetura Híbrida
 
-### Passwords Padrão (apenas desenvolvimento!)
-
-- **SQL Server SA**: SolarEnergy123!
-- **Admin do Sistema**: Admin123!
-- **Usuários de Teste**: Solar123! ou Cliente123!
-
-> ⚠️ **IMPORTANTE**: Estas senhas são apenas para desenvolvimento local.
-> Nunca use essas credenciais em produção!
-
-### Connection Strings
-
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=sqlserver,1433;Database=SolarEnergyDB;User=SA;Password=SolarEnergy123!;TrustServerCertificate=True;"
-  }
-}
-```
-
-## 🎯 Próximos Passos
-
-1. **Execute o ambiente**: `.\start-dev.bat`
-2. **Acesse a aplicação**: http://localhost:8080
-3. **Faça login** com um dos usuários de teste
-4. **Explore as funcionalidades** com dados realistas
-5. **Desenvolva novas features** com ambiente consistente
+- **Simplicidade:** Apenas SQL Server no Docker
+- **Performance:** Aplicação roda nativa no Windows
+- **Debug:** Hot reload e debug nativo do .NET
+- **Flexibilidade:** Fácil de desenvolver e testar
+- **Portabilidade:** SQL Server isolado e consistente
 
 ## 📞 Suporte
 
 Em caso de problemas:
 
-1. **Verifique os logs**: `docker-compose logs -f`
-2. **Consulte o troubleshooting** nesta documentação
-3. **Reset completo**: `.\reset-dev.bat` e `.\start-dev.bat`
-4. **Documente issues** encontradas para melhorar o ambiente
+1. **Verifique os logs**: `docker logs solar-energy-sql-server`
+2. **Reset completo**: `docker-compose down -v` e `.\start-dev.bat`
+3. **Verifique .NET 9**: `dotnet --version`
 
 ---
 
-_Este ambiente Docker foi criado para facilitar o desenvolvimento e testes do projeto Solar Energy, proporcionando um setup consistente e rápido para toda a equipe._
+_Este ambiente híbrido foi criado para simplificar o desenvolvimento, mantendo apenas o essencial no Docker._

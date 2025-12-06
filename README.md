@@ -11,84 +11,105 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 
 ## 📋 Integrantes
 
-* José Carlos Miranda Leite
-* Juliano Barros Alvim
-* Savio Araujo Feitosa
-* Hellen Oliveira Ferreira
-* Igor José de Oliveira Araújo
-* Guilherme Lodron
+- José Carlos Miranda Leite
+- Juliano Barros Alvim
+- Savio Araujo Feitosa
+- Hellen Oliveira Ferreira
+- Igor José de Oliveira Araújo
+- Guilherme Lodron
 
 ## 👨‍🏫 Orientador
 
-* Neil Paiva Tizzo
+- Neil Paiva Tizzo
 
 ## 🚀 Acesso à Aplicação
 
 ### 🌐 Ambiente de Produção
-* **URL**: [https://solarenergydirect.site/](https://solarenergydirect.site/)
-* **Status**: Online
-* **Ambiente**: Homologação
+
+- **URL**: [https://solarenergydirect.site/](https://solarenergydirect.site/)
+- **Status**: Online
+- **Ambiente**: Homologação
 
 ### 👥 Usuários de Teste (Produção)
 
-| Perfil | Email | Senha |
-|--------|-------|-------|
-| **Administrador** | admin@solarenergy.com | Admin123! |
-| **Cliente** | teste@teste.com | Solar2610 |
-| **Empresa** | testeempresa@teste.com | Solar2610 |
+| Perfil            | Email                  | Senha     |
+| ----------------- | ---------------------- | --------- |
+| **Administrador** | admin@solarenergy.com  | Admin123! |
+| **Cliente**       | teste@teste.com        | Solar2610 |
+| **Empresa**       | testeempresa@teste.com | Solar2610 |
 
-## 🐳 Ambiente Docker para Desenvolvimento
+## 🐳 Ambiente Híbrido para Desenvolvimento
 
-Para facilitar o desenvolvimento e testes, criamos um ambiente Docker completo com dados de teste:
+Para facilitar o desenvolvimento, usamos SQL Server no Docker e aplicação rodando localmente:
 
-### 🚀 Início Rápido com Docker
+### 🚀 Início Rápido
 
 1. **Clone o repositório**
+
 ```bash
 git clone <url-do-repositorio>
 cd pmv-ads-2025-2-e2-proj-int-t8-grupo-1-solar-energy
 ```
 
-2. **Execute o ambiente Docker**
+2. **Inicie apenas o SQL Server**
+
 ```bash
-# Windows
+# Windows - SQL Server no Docker
 .\start-dev.bat
+
+# Aplicação local
+cd src\SolarEnergy
+dotnet run
 ```
 
-3. **Acesse a aplicação local**
-   - **Aplicação**: http://localhost:8080
+3. **Acesse a aplicação**
+   - **Aplicação**: http://localhost:5000 ou https://localhost:5001
    - **SQL Server**: localhost:1433 (SA/SolarEnergy123!)
 
 ### 👥 Usuários de Teste (Docker)
 
-| Perfil | Email | Senha |
-|--------|-------|-------|
-| **Administrador** | admin@solarenergy.local | Admin123! |
-| **Empresas** | solarpro@empresa.local | Solar123! |
-| | ecosolar@empresa.local | Solar123! |
-| | sunpower@empresa.local | Solar123! |
-| **Clientes** | joao.silva@cliente.local | Cliente123! |
-| | maria.santos@cliente.local | Cliente123! |
-| | carlos.oliveira@cliente.local | Cliente123! |
+| Perfil            | Email                         | Senha       |
+| ----------------- | ----------------------------- | ----------- |
+| **Administrador** | admin@solarenergy.local       | Admin123!   |
+| **Empresas**      | solarpro@empresa.local        | Solar123!   |
+|                   | ecosolar@empresa.local        | Solar123!   |
+|                   | sunpower@empresa.local        | Solar123!   |
+| **Clientes**      | joao.silva@cliente.local      | Cliente123! |
+|                   | maria.santos@cliente.local    | Cliente123! |
+|                   | carlos.oliveira@cliente.local | Cliente123! |
+
+### 🎯 Usuários para Demonstração Acadêmica
+
+| Perfil           | Email                              | Senha    | Descrição                                            |
+| ---------------- | ---------------------------------- | -------- | ---------------------------------------------------- |
+| **Cliente Demo** | pedro.silva@padariasilveira.com.br | Demo123! | Pedro Silva - Dono da Padaria Silveira (800 kWh/mês) |
+| **Empresa Demo** | contato@ecosolarenergia.com.br     | Demo123! | EcoSolar Energia - 50 leads disponíveis              |
+
+**Cenário Preparado**: Pedro já solicitou um orçamento para sua padaria. A EcoSolar pode responder, consumir leads e iniciar o chat. Ideal para demonstrar o fluxo completo da aplicação.
 
 📖 **Documentação completa do Docker**: [DOCKER-SETUP.md](DOCKER-SETUP.md)
 
 ## 💻 Desenvolvimento Local (sem Docker)
 
 ### Pré-requisitos
+
 - .NET 8 SDK
 - SQL Server (LocalDB ou Express)
 - Visual Studio 2022 ou VS Code
 
 ### Configuração
+
 1. Clone o repositório
 2. Configure a connection string em `appsettings.json`
 3. Execute as migrations:
+
 ```bash
 cd src/SolarEnergy
 dotnet ef database update
 ```
+
 4. Execute a aplicação:
+
 ```bash
 dotnet run
 ```
@@ -96,18 +117,21 @@ dotnet run
 ## 🏗️ Tecnologias Utilizadas
 
 ### Backend
+
 - **Framework**: .NET 8 / ASP.NET Core MVC
 - **Banco de Dados**: SQL Server / Entity Framework Core
 - **Autenticação**: ASP.NET Identity
 - **ORM**: Entity Framework Core (Code First)
 
 ### Frontend
+
 - **HTML5/CSS3/JavaScript ES6+**
 - **Bootstrap 5.3** (Framework CSS)
 - **jQuery** (Interatividade)
 - **Chart.js** (Gráficos e relatórios)
 
 ### Infraestrutura
+
 - **Docker** e **Docker Compose**
 - **SQL Server 2022** (Container)
 - **Redis** (Cache e sessões)
@@ -116,16 +140,16 @@ dotnet run
 
 ### ✅ Implementadas (20/20 requisitos)
 
-| Módulo | Funcionalidades |
-|--------|-----------------|
-| **Autenticação** | Login/logout, registro, perfis de usuário |
-| **Simulação** | Calculadora solar, estimativas de economia |
-| **Orçamentos** | Criação, edição, aprovação de orçamentos |
-| **Chat** | Sistema de mensagens entre usuários |
-| **Relatórios** | Dashboards, exportação, métricas |
-| **Admin** | Gestão de usuários, empresas, configurações |
-| **Leads** | Captura CPL, gestão de campanhas |
-| **Propostas** | Workflow de aprovação empresarial |
+| Módulo           | Funcionalidades                             |
+| ---------------- | ------------------------------------------- |
+| **Autenticação** | Login/logout, registro, perfis de usuário   |
+| **Simulação**    | Calculadora solar, estimativas de economia  |
+| **Orçamentos**   | Criação, edição, aprovação de orçamentos    |
+| **Chat**         | Sistema de mensagens entre usuários         |
+| **Relatórios**   | Dashboards, exportação, métricas            |
+| **Admin**        | Gestão de usuários, empresas, configurações |
+| **Leads**        | Captura CPL, gestão de campanhas            |
+| **Propostas**    | Workflow de aprovação empresarial           |
 
 ## 📊 Status do Projeto
 

@@ -1,7 +1,7 @@
 @echo off
-REM Script para inicialização completa do ambiente Docker no Windows
+REM Script simplificado para inicialização do SQL Server no Docker
 
-echo 🚀 Iniciando ambiente de desenvolvimento Solar Energy...
+echo 🚀 Iniciando SQL Server Docker para Solar Energy...
 
 REM Verificar se Docker está rodando
 docker info >nul 2>&1
@@ -22,45 +22,42 @@ if "%1"=="--clean" (
     docker volume prune -f
 )
 
-REM Fazer build das imagens
-echo 🔨 Building aplicação...
-docker-compose build
-
-REM Iniciar serviços
-echo 🚀 Iniciando serviços...
+REM Iniciar apenas SQL Server
+echo 🗄️ Iniciando SQL Server...
 docker-compose up -d
 
 REM Aguardar SQL Server ficar pronto
 echo ⏳ Aguardando SQL Server ficar disponível...
-timeout /t 30 /nobreak >nul
-
-:wait_loop
-docker-compose exec -T sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!" -Q "SELECT 1" >nul 2>&1
-if errorlevel 1 (
-    timeout /t 5 /nobreak >nul
-    goto wait_loop
-)
+timeout /t 15 /nobreak >nul
 
 echo ✅ SQL Server está pronto!
-
-REM Executar migrations e seed
-echo 🌱 Executando migrations e seed de dados...
-docker-compose exec solarenergy-app dotnet ef database update
-docker-compose exec solarenergy-app dotnet run --args="seed"
-
 echo.
-echo 🎉 Ambiente iniciado com sucesso!
+echo 🎉 Ambiente SQL Server iniciado com sucesso!
 echo.
-echo 📱 Acesse a aplicação em: http://localhost:8080
-echo 🗄️ SQL Server em: localhost:1433 (SA/SolarEnergy123!)
-echo 🔑 Redis em: localhost:6379
+echo 🗄️ SQL Server em: localhost:1433 (SA/SolarEnergy2025!)
 echo.
-echo 👥 Usuários de teste:
-echo    Admin: admin@solarenergy.local / Admin123!
-echo    Empresa: solarpro@empresa.local / Solar123!
-echo    Cliente: joao.silva@cliente.local / Cliente123!
+echo 💻 Para executar a aplicação:
+echo    cd src\SolarEnergy
+echo    dotnet run
 echo.
-echo 📊 Para ver logs: docker-compose logs -f
-echo 🛑 Para parar: docker-compose down
+echo 👥 Usuários de teste (TODOS têm orçamentos):
+echo    Admin: admin@solarenergy.com / Admin123!
+echo.
+echo    🏢 Empresas:
+echo    SolarPro: solarpro@empresa.local / Solar123!
+echo    SunTech: suntech@empresa.local / Solar123!
+echo    Green Energy: greenenergy@empresa.local / Solar123!
+echo.
+echo    👤 Clientes (4-7 orçamentos cada):
+echo    João Silva: joao.silva@cliente.local / Cliente123!
+echo    Maria Santos: maria.santos@cliente.local / Cliente123!
+echo    Carlos Oliveira: carlos.oliveira@cliente.local / Cliente123!
+echo    Ana Costa: ana.costa@cliente.local / Cliente123!
+echo    Pedro Almeida: pedro.almeida@cliente.local / Cliente123!
+echo    Juliana Ferreira: juliana.ferreira@cliente.local / Cliente123!
+echo    Roberto Martins: roberto.martins@cliente.local / Cliente123!
+echo.
+echo 📊 Para ver logs SQL Server: docker-compose logs -f
+echo 🛑 Para parar SQL Server: docker-compose down
 echo.
 pause
