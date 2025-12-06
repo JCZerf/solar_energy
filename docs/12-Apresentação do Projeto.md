@@ -4,57 +4,89 @@
 
 ## Título do Projeto
 
-Nome e marca do projeto
+**SOLAR ENERGY**  
+Sistema de Gestão de Energia Solar
+
+Plataforma Digital para Conexão entre Consumidores e Empresas do Setor de Energia Solar
 
 ## Identidade Visual (Marca, Design)
 
-O grupo deve ter o cuidado em utilizar figuras, imagens, e cores dentro do contexto da solução proposta, de forma a manter a temática do problema.
+A identidade visual da plataforma Solar Energy foi desenvolvida seguindo princípios de design centrado no usuário, com elementos que comunicam sustentabilidade, tecnologia e confiança.
 
-> **Links Úteis**:
-> - [10 dicas de design para slides](https://rockcontent.com/blog/design-para-slides/)
-> - [7 dicas de design para criar apresentações de PowerPoint incríveis e eficientes](https://www.shutterstock.com/pt/blog/7-dicas-de-design-para-criar-apresentacoes-de-powerpoint-incriveis-e-eficientes)
-> - [Especialista do TED dá 10 dicas para criar slides eficazes e bonitos](https://soap.com.br/blog/especialista-do-ted-da-10-dicas-para-criar-slides-eficazes-e-bonitos)
+### Elementos de Design:
 
-## Conjunto de Slides (Estrutura)
+- **Paleta cromática**: Verde (sustentabilidade), azul (tecnologia) e laranja (energia solar)
+- **Tipografia**: Fonte sans-serif moderna para garantir legibilidade
+- **Layout**: Interface limpa e intuitiva com navegação simplificada
+- **Responsividade**: Adaptação completa para dispositivos móveis e desktop
 
-O grupo deve distribuir de forma coerente o conteúdo a ser apresentado, dentro do tempo determinado. Importante ressaltar a importância da descrição clara de todo o andamento do projeto, insumos gerados e requisitos atendidos.
- 
-> **Links Úteis**:
-> - [A regra 10-20-30 para apresentações de sucesso](https://revistapegn.globo.com/Noticias/noticia/2014/07/regra-10-20-30-para-apresentacoes-de-sucesso.html)
-> - [Top Tips for Effective Presentations](https://www.skillsyouneed.com/present/presentation-tips.html)
-> - [How to make a great presentation](https://www.ted.com/playlists/574/how_to_make_a_great_presentation)
->
+### Princípios de UX/UI aplicados:
 
-## Vídeo de apresentação - Etapa 01
+- Arquitetura da informação clara e hierárquica
+- Consistência visual em todos os componentes
+- Acessibilidade seguindo padrões WCAG
+- Otimização para performance e velocidade de carregamento
 
-Inclua aqui o vídeo de APRESENTAÇÃO INICIAL do projeto produzido na Etapa 01.
+## Descrição do Projeto
+
+O projeto Solar Energy é uma plataforma web desenvolvida para conectar consumidores interessados em energia solar com empresas prestadoras de serviços do setor. A aplicação resolve problemas de transparência, acesso à informação e confiança no mercado de energia renovável brasileiro.
+
+### Problema Abordado
+
+O mercado brasileiro de energia solar enfrenta desafios significativos na conexão entre demanda e oferta de serviços. Consumidores interessados enfrentam dificuldades para encontrar empresas confiáveis, comparar propostas e tomar decisões informadas sobre investimentos em energia solar.
+
+### Solução Desenvolvida
+
+Plataforma digital completa que oferece:
+
+- Simulador de economia energética personalizado
+- Sistema de busca e localização de empresas por região
+- Canal de comunicação integrado entre clientes e prestadores
+- Sistema transparente de avaliações e reputação
+- Painel administrativo para gestão de leads e métricas
+
+### Arquitetura Técnica
+
+- **Frontend:** ASP.NET Core MVC com Bootstrap para interface responsiva
+- **Backend:** C# .NET 8 com Entity Framework Core
+- **Banco de Dados:** SQL Server com sistema de migrations
+- **Autenticação:** ASP.NET Identity com múltiplos perfis de usuário
+- **Comunicação em Tempo Real:** SignalR para chat integrado
+- **Geração de Documentos:** iText7 para relatórios em PDF
+
+## Resultados Alcançados
+
+O projeto foi desenvolvido seguindo metodologias de engenharia de software e boas práticas de desenvolvimento web. Os principais resultados incluem:
+
+### Sistema Funcional Completo
+
+- Aplicação web responsiva totalmente operacional
+- Sistema de autenticação seguro com múltiplos perfis
+- Interface intuitiva adaptada para diferentes dispositivos
+- Performance otimizada para experiência fluida do usuário
+
+### Funcionalidades Implementadas
+
+- Simulador de economia energética com cálculos precisos
+- Sistema de busca geolocalizada de empresas
+- Chat em tempo real para comunicação cliente-empresa
+- Painel administrativo para gestão de leads e métricas
+- Sistema de avaliações transparente para reputação
+- Geração automatizada de relatórios em PDF
+
+### Contribuições Técnicas
+
+- Implementação de arquitetura MVC escalável
+- Integração de tecnologias modernas (.NET 8, SignalR, Entity Framework)
+- Aplicação de princípios de UX/UI design
+- Desenvolvimento com foco em segurança e performance
+
+## Acesso ao Sistema
+
+**Aplicação em Produção:** https://solarenergydirect.site/
+
+**Repositório do Projeto:** Documentação técnica completa disponível no GitHub institucional
 
 ## Vídeo de apresentação - Etapa 05
 
-Inclua aqui o vídeo de APRESENTAÇÃO FINAL do projeto produzido na Etapa 05.
-
-### Orientações para Produção do Vídeo Pitch (Etapa 05)
-
-O vídeo, em formato de _pitch_, deve ter no máximo 3 minutos e apresentar, de forma objetiva e envolvente, o problema identificado, sua relevância e a solução desenvolvida. 
-Lembre-se: o objetivo é convencer o público da importância e impacto do seu trabalho.
-
-Para isso, segue uma sugestão de estrutura a ser seguida:
-- Comece com uma frase, dado ou situação que prenda a atenção do público.
-- Evite apresentações longas de equipe — o foco inicial é gerar interesse.
-- Descreva o problema identificado. 
-- Mostre, de preferência com números, como o problema afeta pessoas ou organizações no dia a dia.
-- Descreva consequências, prejuízos ou dificuldades causadas pela situação atual.
-- Reforce a urgência ou relevância de resolvê-lo.
-- Resuma muito brevemente a proposta de solução.
-- Explique de forma simples como a solução funciona.
-- Mostre o diferencial da proposta (o que a torna única ou melhor que alternativas existentes).
-- Gaste, pelo menos, 50% do tempo total do vídeo, apresentando uma demonstração da ferramenta desenvolvida, ressaltando suas funcionalidades, como essas funcionalidades atendem ao problema identificado e foque em interações-chave que reforcem o valor da solução para o usuário final.
-- Finalize com uma frase de impacto ou um convite à ação (por exemplo: “Com nossa solução, empresas e usuários podem…”).
-
-### Dicas extras 
-- Antes de gravar, escreva um roteiro detalhado com falas, tempo estimado e cenas.
-- Treine a apresentação para manter ritmo e naturalidade ou utilize alguma ferramenta de IA para a narração.
-- Grave em partes se necessário e edite para encaixar no tempo máximo.
-- Seja objetivo(a): cada segundo conta.
-- Evite termos técnicos excessivos — use linguagem clara e acessível.
-- Transmita entusiasmo e confiança no projeto.
+[Espaço reservado para inserção do vídeo de demonstração da aplicação]
