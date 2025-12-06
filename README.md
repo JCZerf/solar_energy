@@ -9,7 +9,7 @@
 Este projeto tem como objetivo conectar usuários e empresas do setor de energia solar, facilitando o acesso a informações, serviços e orçamentos.
 A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procurar empresas confiáveis que atendam sua região, promovendo comparação de propostas, transparência e segurança no processo de contratação.
 
-## 📋 Integrantes
+## Integrantes
 
 - José Carlos Miranda Leite
 - Juliano Barros Alvim
@@ -18,7 +18,7 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 - Igor José de Oliveira Araújo
 - Guilherme Lodron
 
-## 👨‍🏫 Orientador
+## Orientador
 
 - Neil Paiva Tizzo
 
@@ -42,7 +42,7 @@ A aplicação busca resolver a dificuldade que muitas pessoas enfrentam ao procu
 
 Para facilitar o desenvolvimento, usamos SQL Server no Docker e aplicação rodando localmente:
 
-### 🚀 Início Rápido
+### Início Rápido
 
 1. **Clone o repositório**
 
@@ -87,9 +87,10 @@ dotnet run
 
 **Cenário Preparado**: Pedro já solicitou um orçamento para sua padaria. A EcoSolar pode responder, consumir leads e iniciar o chat. Ideal para demonstrar o fluxo completo da aplicação.
 
-📖 **Documentação completa do Docker**: [DOCKER-SETUP.md](DOCKER-SETUP.md)
+**Documentação completa do Docker**: [DOCKER-SETUP.md](DOCKER-SETUP.md)  
+**Scripts de dados**: [database/seed-scripts/](database/seed-scripts/) - Scripts para popular e corrigir dados do banco
 
-## 💻 Desenvolvimento Local (sem Docker)
+## Desenvolvimento Local (sem Docker)
 
 ### Pré-requisitos
 
@@ -114,7 +115,7 @@ dotnet ef database update
 dotnet run
 ```
 
-## 🏗️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 ### Backend
 
@@ -136,9 +137,9 @@ dotnet run
 - **SQL Server 2022** (Container)
 - **Redis** (Cache e sessões)
 
-## ⚡ Principais Funcionalidades
+## Principais Funcionalidades
 
-### ✅ Implementadas (20/20 requisitos)
+### Implementadas (20/20 requisitos)
 
 | Módulo           | Funcionalidades                             |
 | ---------------- | ------------------------------------------- |
@@ -151,14 +152,14 @@ dotnet run
 | **Leads**        | Captura CPL, gestão de campanhas            |
 | **Propostas**    | Workflow de aprovação empresarial           |
 
-## 📊 Status do Projeto
+## Status do Projeto
 
-- 🟢 **Requisitos Funcionais**: 20/20 (100%)
-- 🟢 **Requisitos Não-Funcionais**: 10/10 (100%)
-- 🟢 **Casos de Uso**: Implementados
-- 🟢 **Testes**: Ambiente configurado
-- 🟢 **Documentação**: Atualizada
-- 🟢 **Ambiente Docker**: Configurado
+- **Requisitos Funcionais**: 20/20 (100%)
+- **Requisitos Não-Funcionais**: 10/10 (100%)
+- **Casos de Uso**: Implementados
+- **Testes**: Ambiente configurado
+- **Documentação**: Atualizada
+- **Ambiente Docker**: Configurado
 
 # Documentação
 
@@ -186,7 +187,7 @@ dotnet run
 
 <li><a href="docs/12-Apresentação do Projeto.md"> Apresentação do Projeto</a></li>
 
-## 🆘 Suporte e Desenvolvimento
+## Suporte e Desenvolvimento
 
 - **Documentação Docker**: [DOCKER-SETUP.md](DOCKER-SETUP.md)
 - **Issues**: Use as Issues do GitHub para reportar bugs
