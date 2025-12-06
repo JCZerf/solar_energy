@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SolarEnergy.Data;
 using SolarEnergy.Models;
+using SolarEnergy.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -60,6 +61,14 @@ builder.Services.AddScoped<SolarEnergy.Services.SimpleExportService>();
 builder.Services.AddScoped<SolarEnergy.Services.IExportService, SolarEnergy.Services.ExportService>();
 
 var app = builder.Build();
+
+// Check for seed argument and run seeder
+if (args.Length > 0 && args[0] == "seed")
+{
+    await DbSeeder.SeedAsync(app.Services);
+    Console.WriteLine("✅ Seed de dados executado com sucesso!");
+    return;
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

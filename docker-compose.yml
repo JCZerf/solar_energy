@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # SQL Server Database
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: solarenergy-sqlserver
+    hostname: sqlserver
+    environment:
+      SA_PASSWORD: "SolarEnergy123!"
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+      - ./database/init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - solarenergy-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P 'SolarEnergy123!' -Q 'SELECT 1'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Redis Cache (opcional para sessões e cache)
+  redis:
+    image: redis:7-alpine
+    container_name: solarenergy-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - solarenergy-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # Solar Energy Application
+  solarenergy-app:
+    build: 
+      context: ./src
+      dockerfile: Dockerfile
+    container_name: solarenergy-app
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080;https://+:8081
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=password
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=SolarEnergyDB;User Id=SA;Password=SolarEnergy123!;TrustServerCertificate=true;MultipleActiveResultSets=true
+      - ConnectionStrings__Redis=redis:6379
+    volumes:
+      - ~/.aspnet/https:/https:ro
+      - ./src:/app
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - solarenergy-network
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  solarenergy-network:
+    driver: bridge
