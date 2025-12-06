@@ -1,34 +1,35 @@
-# Use a imagem base do .NET 8
+# Base (runtime)
 FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
 WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
-# Use a imagem SDK para build
+# SDK para build
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
-# Copiar arquivo de projeto e restaurar dependências
-COPY ["SolarEnergy/SolarEnergy.csproj", "SolarEnergy/"]
-RUN dotnet restore "SolarEnergy/SolarEnergy.csproj"
+# Copia o .csproj e restaura
+COPY SolarEnergy/SolarEnergy.csproj SolarEnergy/
+RUN dotnet restore SolarEnergy/SolarEnergy.csproj
 
-# Copiar todo o código e fazer build
+# Copia o restante
 COPY . .
-WORKDIR "/src/SolarEnergy"
-RUN dotnet build "SolarEnergy.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+# Build
+WORKDIR /src/SolarEnergy
+RUN dotnet build SolarEnergy.csproj -c $BUILD_CONFIGURATION -o /app/build
 
 # Publish
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "SolarEnergy.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish SolarEnergy.csproj -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
-# Runtime
+# Final runtime
 FROM base AS final
 WORKDIR /app
 
-# Instalar ferramentas SQL
-USER root
+# Instalar ferramentas SQL como root
 RUN apt-get update && apt-get install -y \
     curl \
     apt-transport-https \
@@ -43,8 +44,7 @@ RUN apt-get update && apt-get install -y \
 # Adicionar ferramentas SQL ao PATH
 ENV PATH="$PATH:/opt/mssql-tools18/bin"
 
-USER app
+# Copiar arquivos publicados
 COPY --from=publish /app/publish .
 
-# Ponto de entrada
 ENTRYPOINT ["dotnet", "SolarEnergy.dll"]

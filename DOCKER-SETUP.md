@@ -5,7 +5,7 @@ Este documento descreve como configurar e usar o ambiente Docker para desenvolvi
 ## 📋 Pré-requisitos
 
 1. **Docker Desktop** instalado e rodando no Windows
-2. **.NET 8 SDK** (opcional, apenas se quiser desenvolver fora do container)
+2. **.NET 9 SDK** (opcional, apenas se quiser desenvolver fora do container)
 3. **Git** para versionamento
 
 ## 🚀 Início Rápido
@@ -39,7 +39,7 @@ O ambiente Docker é composto por:
 | Container         | Serviço         | Porta | Descrição                  |
 | ----------------- | --------------- | ----- | -------------------------- |
 | `sqlserver`       | SQL Server 2022 | 1433  | Banco de dados principal   |
-| `solarenergy-app` | .NET 8 App      | 8080  | Aplicação web Solar Energy |
+| `solarenergy-app` | .NET 9 App      | 8080  | Aplicação web Solar Energy |
 | `redis`           | Redis           | 6379  | Cache e sessões            |
 
 ### 💾 Volumes Persistentes
@@ -147,7 +147,7 @@ docker-compose exec solarenergy-app dotnet --version
 
 ```bash
 # Conectar ao SQL Server via container
-docker-compose exec sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!"
+docker-compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!" -C
 
 # Executar migrations
 docker-compose exec solarenergy-app dotnet ef database update
@@ -186,7 +186,7 @@ docker-compose down -v
 
 ```bash
 # Verificar se SQL Server está pronto
-docker-compose exec sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!" -Q "SELECT 1"
+docker-compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!" -Q "SELECT 1" -C
 
 # Executar migrations manualmente
 docker-compose exec solarenergy-app dotnet ef database update

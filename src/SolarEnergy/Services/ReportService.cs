@@ -182,9 +182,9 @@ namespace SolarEnergy.Services
                     .Take(5)
                     .Select(r => new ReviewSummary
                     {
-                        ClientName = r.Reviewer?.FullName ?? "Cliente Anônimo",
+                        ClientName = r.Reviewer?.FullName ?? "Cliente Anï¿½nimo",
                         Rating = r.Rating ?? 0,
-                        Comment = !string.IsNullOrWhiteSpace(r.Comment) ? r.Comment : "Sem comentário",
+                        Comment = !string.IsNullOrWhiteSpace(r.Comment) ? r.Comment : "Sem comentï¿½rio",
                         Date = r.CreatedAt,
                         ServiceType = "Energia Solar"
                     }).ToList()
@@ -214,7 +214,7 @@ namespace SolarEnergy.Services
                 TotalProposalsSent = proposals.Count,
                 AcceptedProposals = proposals.Count(p => p.Status == "Accepted"),
                 ProposalAcceptanceRate = proposals.Count > 0 ? Math.Round((decimal)proposals.Count(p => p.Status == "Accepted") / proposals.Count * 100, 1) : 0,
-                ActiveQuotes = quotes.Count(q => q.Status == "Em Análise"),
+                ActiveQuotes = quotes.Count(q => q.Status == "Em Anï¿½lise"),
                 CompletedProjects = proposals.Count(p => p.Status == "Completed"),
                 CustomerRetentionRate = 85 // This would need more complex logic based on repeat customers
             };
