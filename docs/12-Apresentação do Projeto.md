@@ -89,4 +89,4 @@ O projeto foi desenvolvido seguindo metodologias de engenharia de software e boa
 
 ## Vídeo de apresentação - Etapa 05
 
-[Espaço reservado para inserção do vídeo de demonstração da aplicação]
+https://github.com/user-attachments/assets/ec07dcef-6626-4e55-a805-1cb7e2a333f3
