@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   # SQL Server Database
@@ -19,7 +19,11 @@ services:
       - solarenergy-network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P 'SolarEnergy123!' -Q 'SELECT 1'"]
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P 'SolarEnergy123!' -Q 'SELECT 1'",
+        ]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -40,7 +44,7 @@ services:
 
   # Solar Energy Application
   solarenergy-app:
-    build: 
+    build:
       context: ./src
       dockerfile: Dockerfile
     container_name: solarenergy-app

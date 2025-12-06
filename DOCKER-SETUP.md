@@ -11,18 +11,21 @@ Este documento descreve como configurar e usar o ambiente Docker para desenvolvi
 ## 🚀 Início Rápido
 
 ### 1. Clone o repositório (se ainda não clonou)
+
 ```bash
 git clone <url-do-repositorio>
 cd pmv-ads-2025-2-e2-proj-int-t8-grupo-1-solar-energy
 ```
 
 ### 2. Execute o script de inicialização
+
 ```bash
 # No Windows (via Prompt de Comando ou PowerShell)
 .\start-dev.bat
 ```
 
 ### 3. Acesse a aplicação
+
 - **Aplicação**: http://localhost:8080
 - **SQL Server**: localhost:1433 (SA/SolarEnergy123!)
 - **Redis**: localhost:6379
@@ -33,11 +36,11 @@ O ambiente Docker é composto por:
 
 ### 📦 Containers
 
-| Container | Serviço | Porta | Descrição |
-|-----------|---------|--------|-----------|
-| `sqlserver` | SQL Server 2022 | 1433 | Banco de dados principal |
-| `solarenergy-app` | .NET 8 App | 8080 | Aplicação web Solar Energy |
-| `redis` | Redis | 6379 | Cache e sessões |
+| Container         | Serviço         | Porta | Descrição                  |
+| ----------------- | --------------- | ----- | -------------------------- |
+| `sqlserver`       | SQL Server 2022 | 1433  | Banco de dados principal   |
+| `solarenergy-app` | .NET 8 App      | 8080  | Aplicação web Solar Energy |
+| `redis`           | Redis           | 6379  | Cache e sessões            |
 
 ### 💾 Volumes Persistentes
 
@@ -53,16 +56,19 @@ O ambiente Docker é composto por:
 O ambiente inclui dados de teste pré-populados:
 
 ### Administradores
+
 - **Email**: admin@solarenergy.local
 - **Senha**: Admin123!
 - **Perfil**: Administrador do sistema
 
 ### Empresas
+
 - **SolarPro**: solarpro@empresa.local / Solar123!
 - **EcoSolar**: ecosolar@empresa.local / Solar123!
 - **SunPower**: sunpower@empresa.local / Solar123!
 
 ### Clientes
+
 - **João Silva**: joao.silva@cliente.local / Cliente123!
 - **Maria Santos**: maria.santos@cliente.local / Cliente123!
 - **Carlos Oliveira**: carlos.oliveira@cliente.local / Cliente123!
@@ -83,7 +89,9 @@ O ambiente vem com uma base de dados rica para testes:
 ## 🛠️ Scripts Disponíveis
 
 ### `start-dev.bat`
+
 Inicia todo o ambiente de desenvolvimento:
+
 - Para containers existentes
 - Faz build da aplicação
 - Inicia todos os serviços
@@ -99,7 +107,9 @@ Inicia todo o ambiente de desenvolvimento:
 ```
 
 ### `reset-dev.bat`
+
 Reset completo do ambiente:
+
 - Para todos os containers
 - Remove volumes e dados
 - Remove imagens locais
@@ -112,6 +122,7 @@ Reset completo do ambiente:
 ## 🔧 Comandos Úteis
 
 ### Docker Compose Básico
+
 ```bash
 # Iniciar serviços
 docker-compose up -d
@@ -133,6 +144,7 @@ docker-compose exec solarenergy-app dotnet --version
 ```
 
 ### Banco de Dados
+
 ```bash
 # Conectar ao SQL Server via container
 docker-compose exec sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!"
@@ -145,6 +157,7 @@ docker-compose exec solarenergy-app dotnet run --args="seed"
 ```
 
 ### Debug e Desenvolvimento
+
 ```bash
 # Entrar no container da aplicação
 docker-compose exec solarenergy-app bash
@@ -159,6 +172,7 @@ docker-compose restart solarenergy-app
 ## 🔍 Troubleshooting
 
 ### SQL Server não inicia
+
 ```bash
 # Verificar logs do SQL Server
 docker-compose logs sqlserver
@@ -169,6 +183,7 @@ docker-compose down -v
 ```
 
 ### Aplicação não conecta no banco
+
 ```bash
 # Verificar se SQL Server está pronto
 docker-compose exec sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "SolarEnergy123!" -Q "SELECT 1"
@@ -178,6 +193,7 @@ docker-compose exec solarenergy-app dotnet ef database update
 ```
 
 ### Erro de build da aplicação
+
 ```bash
 # Rebuild forçando sem cache
 docker-compose build --no-cache solarenergy-app
@@ -187,6 +203,7 @@ docker-compose build solarenergy-app --progress=plain
 ```
 
 ### Porta já está em uso
+
 ```bash
 # Verificar o que está usando a porta
 netstat -ano | findstr :8080
@@ -215,14 +232,16 @@ taskkill /PID <PID> /F
 ## 🔐 Configurações de Segurança
 
 ### Passwords Padrão (apenas desenvolvimento!)
+
 - **SQL Server SA**: SolarEnergy123!
 - **Admin do Sistema**: Admin123!
 - **Usuários de Teste**: Solar123! ou Cliente123!
 
-> ⚠️ **IMPORTANTE**: Estas senhas são apenas para desenvolvimento local. 
+> ⚠️ **IMPORTANTE**: Estas senhas são apenas para desenvolvimento local.
 > Nunca use essas credenciais em produção!
 
 ### Connection Strings
+
 ```json
 {
   "ConnectionStrings": {
@@ -249,4 +268,5 @@ Em caso de problemas:
 4. **Documente issues** encontradas para melhorar o ambiente
 
 ---
-*Este ambiente Docker foi criado para facilitar o desenvolvimento e testes do projeto Solar Energy, proporcionando um setup consistente e rápido para toda a equipe.*
+
+_Este ambiente Docker foi criado para facilitar o desenvolvimento e testes do projeto Solar Energy, proporcionando um setup consistente e rápido para toda a equipe._

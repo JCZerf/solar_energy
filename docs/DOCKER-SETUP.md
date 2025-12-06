@@ -12,6 +12,7 @@ Este ambiente Docker facilita o desenvolvimento e testes do projeto Solar Energy
 ## 🚀 Quick Start
 
 ### 1. Iniciar o Ambiente
+
 ```bash
 # Clone o repositório (se ainda não fez)
 git clone https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-grupo-1-solar-energy.git
@@ -25,6 +26,7 @@ docker-compose logs -f sqlserver
 ```
 
 ### 2. Popular o Banco com Dados de Seed
+
 ```bash
 # Execute o script de seed
 docker-compose exec solarenergy-app dotnet run --seed-data
@@ -36,6 +38,7 @@ dotnet run --args="seed"
 ```
 
 ### 3. Acessar a Aplicação
+
 - **Aplicação Web**: http://localhost:8080
 - **SQL Server**: `localhost:1433` (SA/SolarEnergy123!)
 - **Redis**: `localhost:6379`
@@ -44,35 +47,39 @@ dotnet run --args="seed"
 
 ### 👥 Usuários de Teste
 
-| Tipo | Email | Senha | Descrição |
-|------|-------|--------|-----------|
-| **Admin** | admin@solarenergy.local | Admin123! | Administrador do sistema |
-| **Empresa 1** | solarpro@empresa.local | Solar123! | SolarPro Ltda - São Paulo |
-| **Empresa 2** | suntech@empresa.local | Solar123! | SunTech Energy - Rio de Janeiro |
-| **Empresa 3** | greenenergy@empresa.local | Solar123! | Green Energy - Belo Horizonte |
-| **Cliente 1** | joao.silva@cliente.local | Cliente123! | João Silva - Consumidor |
-| **Cliente 2** | maria.santos@cliente.local | Cliente123! | Maria Santos - Consumidor |
-| **Cliente 3** | carlos.oliveira@cliente.local | Cliente123! | Carlos Oliveira - Consumidor |
+| Tipo          | Email                         | Senha       | Descrição                       |
+| ------------- | ----------------------------- | ----------- | ------------------------------- |
+| **Admin**     | admin@solarenergy.local       | Admin123!   | Administrador do sistema        |
+| **Empresa 1** | solarpro@empresa.local        | Solar123!   | SolarPro Ltda - São Paulo       |
+| **Empresa 2** | suntech@empresa.local         | Solar123!   | SunTech Energy - Rio de Janeiro |
+| **Empresa 3** | greenenergy@empresa.local     | Solar123!   | Green Energy - Belo Horizonte   |
+| **Cliente 1** | joao.silva@cliente.local      | Cliente123! | João Silva - Consumidor         |
+| **Cliente 2** | maria.santos@cliente.local    | Cliente123! | Maria Santos - Consumidor       |
+| **Cliente 3** | carlos.oliveira@cliente.local | Cliente123! | Carlos Oliveira - Consumidor    |
 
 ### 🏢 Empresas com Dados Completos
+
 - **3 empresas** diferentes estados (SP, RJ, MG)
 - **Avaliações** e comentários realistas
 - **Parâmetros configurados** para simulações
 - **Histórico de leads** e conversões
 
 ### 💰 Sistema CPL Configurado
+
 - **Planos de leads** ativos para cada empresa
 - **Saldo de créditos** para testes
 - **Histórico de compras** de leads
 - **Leads desbloqueados** e bloqueados
 
 ### 📋 Orçamentos e Propostas
+
 - **15+ orçamentos** em diferentes status
 - **Propostas detalhadas** com valores realistas
 - **Chat messages** entre empresas e clientes
 - **Histórico completo** de interações
 
 ### 📊 Dados para Relatórios
+
 - **Dados mensais** dos últimos 6 meses
 - **Métricas de conversão** realistas
 - **Gráficos** com dados variados
@@ -81,6 +88,7 @@ dotnet run --args="seed"
 ## 🛠️ Comandos Úteis
 
 ### Docker Compose
+
 ```bash
 # Iniciar todos os serviços
 docker-compose up -d
@@ -102,6 +110,7 @@ docker-compose up -d
 ```
 
 ### Banco de Dados
+
 ```bash
 # Conectar ao SQL Server via Docker
 docker-compose exec sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P 'SolarEnergy123!'
@@ -114,6 +123,7 @@ docker-compose exec sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P 
 ```
 
 ### Development
+
 ```bash
 # Executar migrations
 cd src/SolarEnergy
@@ -132,13 +142,16 @@ dotnet run --args="seed"
 ## 🔧 Configuração Personalizada
 
 ### Modificar Connection String
+
 Edite o arquivo `docker-compose.yml` na seção `environment` da aplicação:
+
 ```yaml
 environment:
   - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=SeuBanco;User Id=SA;Password=SuaSenha!;TrustServerCertificate=true
 ```
 
 ### Modificar Dados de Seed
+
 Os dados de seed estão em `src/SolarEnergy/Data/DbSeeder.cs`. Para modificar:
 
 1. Edite o arquivo `DbSeeder.cs`
@@ -147,12 +160,13 @@ Os dados de seed estão em `src/SolarEnergy/Data/DbSeeder.cs`. Para modificar:
 4. Execute o seed: `docker-compose exec solarenergy-app dotnet run --args="reseed"`
 
 ### Adicionar Novos Serviços
+
 Para adicionar novos serviços (ex: Elasticsearch, MinIO), edite o `docker-compose.yml`:
 
 ```yaml
 services:
   # ... serviços existentes
-  
+
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.8.0
     container_name: solarenergy-elasticsearch
@@ -168,6 +182,7 @@ services:
 ## 🐛 Troubleshooting
 
 ### SQL Server não inicia
+
 ```bash
 # Verificar logs
 docker-compose logs sqlserver
@@ -179,6 +194,7 @@ docker-compose up -d sqlserver
 ```
 
 ### Aplicação não conecta ao banco
+
 ```bash
 # Verificar se o SQL Server está rodando
 docker-compose ps
@@ -188,6 +204,7 @@ docker-compose exec sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P 
 ```
 
 ### Porta já está em uso
+
 ```bash
 # Verificar quais portas estão em uso
 netstat -an | findstr :1433
@@ -197,6 +214,7 @@ netstat -an | findstr :8080
 ```
 
 ### Resetar ambiente completamente
+
 ```bash
 # CUIDADO: Remove TODOS os dados
 docker-compose down -v
@@ -234,9 +252,10 @@ Este ambiente Docker também pode ser adaptado para produção:
 5. **Configurar SSL/TLS** adequado
 
 ### Exemplo para Produção
+
 ```yaml
 # docker-compose.prod.yml
-version: '3.8'
+version: "3.8"
 services:
   solarenergy-app:
     build: ./src
