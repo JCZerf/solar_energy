@@ -129,7 +129,9 @@ Uma plataforma completa que oferece:
 
 ### 🎥 Vídeo de Demonstração
 
-**[ESPAÇO RESERVADO PARA VÍDEO]**
+
+https://github.com/user-attachments/assets/6c8059f5-aff2-4679-8e32-6d7d1789b9af
+
 
 _Demonstração completa das funcionalidades da plataforma Solar Energy_
 
