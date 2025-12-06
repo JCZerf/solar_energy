@@ -56,15 +56,15 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-007  | A aplicação deve permitir que empresas respondam solicitações de orçamento e enviem propostas.         | ALTA      |
 |RF-008  | A aplicação deve permitir que o usuário visualize o tempo estimado de retorno do investimento.         | MÉDIA     |
 |RF-009  | A aplicação deve permitir que administradores moderem avaliações e verifiquem documentos das empresas. | MÉDIA     |
-|RF-010  | A aplicação deve integrar mapas/geolocalização para exibir cobertura das empresas e facilitar buscas.  | ALTA      |
+|RF-010  | A aplicação deve permitir busca de empresas por texto (nome, localização) com sistema de autocomplete de cidades brasileiras. | ALTA |
 |RF-011  | A aplicação deve permitir a recuperação de senha para usuários e empresas.                             | MÉDIA     |
 |RF-012  | A aplicação deve permitir que o usuário visualize o histórico de solicitações de orçamento realizadas. | MÉDIA     |
 |RF-013  | A aplicação deve permitir que usuários e empresas recebam notificações sobre o status das solicitações.| MÉDIA     |
 | RF-014 | A aplicação deve permitir a geração de relatório mensal da empresa, exibindo a quantidade de leads recebidos, leads convertidos e taxa de conversão. | ALTA |
 | RF-015 | A aplicação deve permitir que o administrador gerencie **leads (CPL)**, incluindo registro, atribuição e acompanhamento. | ALTA |
 | RF-016 | A aplicação deve permitir que o administrador **gerencie planos CPL e usuários**, podendo criar, editar, suspender e excluir. | ALTA |
-| RF-017 | A aplicação deve permitir **calcular a cobertura geográfica** de empresas, integrando dados do sistema de mapas. | ALTA |
-| RF-018 | A aplicação deve permitir que o usuário **agende uma visita técnica** com a empresa selecionada. | MÉDIA |
+| RF-017 | A aplicação deve permitir **chat em tempo real** entre empresas e clientes para comunicação sobre orçamentos. | ALTA |
+| RF-018 | A aplicação deve permitir **simulação de investimento em energia solar** com cálculos de payback e economia. | MÉDIA |
 | RF-019 | A aplicação deve permitir a **comparação detalhada de orçamentos** recebidos de diferentes empresas. | ALTA |
 | RF-020 | A aplicação deve permitir que empresas **enviem propostas detalhadas** em resposta às solicitações de orçamento. | ALTA |
 
